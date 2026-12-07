@@ -18,116 +18,136 @@
   <meta name="twitter:image" content="https://trinitascollection.com/LOGO.2026.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Pinyon+Script&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&amp;family=Cinzel:wght@500;600;700&amp;display=swap">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:#0a170f}
-    body{background:#0a170f;color:#f8f6f0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.7;text-align:center;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-x:clip}
+    body{background:radial-gradient(circle at 50% 20%,#0e2418 0%,#06110b 75%,#040a07 100%);background-attachment:fixed;color:#eae0c8;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.7;text-align:center;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-x:clip;text-shadow:0 1px 2px rgba(0,0,0,.85)}
     img{max-width:100%;height:auto}a{color:inherit;text-decoration:none}
     ::selection{background:rgba(232,197,107,.38);color:#fffdf6}
 
-    header{position:sticky;top:0;z-index:20;background:#0a170f;padding:18px 18px 8px}
+    /* Header & Logo Brand Name - Preserved */
+    header{position:sticky;top:0;z-index:20;background:#0a170f;padding:18px 18px 8px;text-shadow:none}
     header::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(180deg,#0a170f,rgba(10,23,15,0));pointer-events:none}
     .brand{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.22em;padding-left:.22em;text-transform:uppercase;font-size:clamp(.92rem,2.3vw,1.3rem);line-height:1.3;color:#e8c56b;background:linear-gradient(100deg,#b8923a 0%,#e8c56b 30%,#f7e2a0 50%,#e8c56b 70%,#b8923a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8))}
     nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;margin-top:8px}
-    nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-family:Cinzel,Georgia,serif;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#f8f6f0;background-image:linear-gradient(#f7e2a0,#f7e2a0);background-repeat:no-repeat;background-position:50% 78%;background-size:0 1px;transition:color .25s ease,background-size .3s ease}
+    nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-family:Cinzel,Georgia,serif;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#eae0c8;background-image:linear-gradient(#f7e2a0,#f7e2a0);background-repeat:no-repeat;background-position:50% 78%;background-size:0 1px;transition:color .25s ease,background-size .3s ease}
     nav a:hover,nav a:focus-visible{color:#f7e2a0;background-size:100% 1px}
 
     main section{padding:95px 24px;scroll-margin-top:7rem}
     .wrap{max-width:42rem;margin:0 auto}
     hr.divider{max-width:96px;height:1px;margin:-47px auto;border:0;background:linear-gradient(90deg,rgba(232,197,107,0),#e8c56b 25%,#f7e2a0 50%,#e8c56b 75%,rgba(232,197,107,0));position:relative;z-index:1}
 
-    main .hero{padding-top:48px;background:radial-gradient(ellipse 520px 440px at 50% 225px,#153020 0%,rgba(21,48,32,.6) 38%,#0a170f 80%),#0a170f}
+    /* Hero - Preserved #0a170f ground & smooth transition into showroom background */
+    main .hero{position:relative;padding-top:48px;padding-bottom:110px;background:linear-gradient(180deg,#0a170f 0%,#0a170f 82%,rgba(10,23,15,0) 100%)}
+    main .hero::before{content:"";position:absolute;inset:0 0 18% 0;background:radial-gradient(ellipse 520px 440px at 50% 225px,#153020 0%,rgba(21,48,32,.6) 38%,#0a170f 80%);pointer-events:none;z-index:0}
+    main .hero .wrap{position:relative;z-index:1}
     .hero img{display:block;width:min(360px,80vw);margin:0 auto 1.5rem;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 64%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 11%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 64%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 11%,#000 88%,transparent 100%);mask-composite:intersect}
 
-    .kicker{font-family:Cinzel,Georgia,serif;color:#e8c56b;font-size:.78rem;font-weight:600;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;margin-bottom:.9rem}
-    h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.25;text-wrap:balance}
-    .hero-name,h2,.contact-title{color:#e8c56b;background:linear-gradient(180deg,#f7e2a0 0%,#efd486 35%,#e8c56b 60%,#b8923a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8))}
-    .hero-name{font-size:clamp(1.6rem,4.6vw,2.55rem);letter-spacing:.12em;padding-left:.12em;text-transform:uppercase;line-height:1.18;max-width:12em;margin:.2rem auto .8rem}
+    .kicker{font-family:Cinzel,Georgia,serif;color:#e8c56b;font-size:.78rem;font-weight:600;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;margin-bottom:.9rem;text-shadow:none}
+    h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.25;text-wrap:balance;text-shadow:none}
+
+    /* Hero Title - Preserved */
+    .hero-name{color:#e8c56b;background:linear-gradient(180deg,#f7e2a0 0%,#efd486 35%,#e8c56b 60%,#b8923a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8));font-size:clamp(1.6rem,4.6vw,2.55rem);letter-spacing:.12em;padding-left:.12em;text-transform:uppercase;line-height:1.18;max-width:12em;margin:.2rem auto .8rem}
     .hero-tag{margin:0 auto .2rem;max-width:40em;font-family:Cinzel,Georgia,serif;font-size:clamp(.74rem,1.5vw,.95rem);font-weight:500;letter-spacing:.22em;padding-left:.22em;text-transform:uppercase;line-height:1.6;color:#e8c56b}
+
+    /* Luminous Champagne-Gold Gradient for Headings & Titles */
+    h2,.contact-title,.step-title{color:#f7e2a0;background:linear-gradient(135deg,#f7e7a8 0%,#f7e2a0 35%,#e6c973 68%,#f3e29f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
     h2{font-size:clamp(1.4rem,2.8vw,2rem);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;margin-bottom:36px}
     h3{color:#f7e2a0;font-size:clamp(1rem,1.9vw,1.2rem);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.85rem}
     p{margin-bottom:1.15rem}
 
-    #about .story{text-align:center;max-width:680px;margin:0 auto 24px;line-height:1.8}
-    #authenticity .wrap>p{max-width:62ch;margin:0 auto;text-align:center;line-height:1.8}
-    .policy p:not(.meta),.policy li{max-width:62ch;margin-left:auto;margin-right:auto;text-align:left;line-height:1.75}
-    .question{font-family:Georgia,"Times New Roman",serif;color:#f7e2a0;font-size:clamp(1.3rem,2.8vw,1.7rem);font-style:italic;line-height:1.45;margin-bottom:1.8rem;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-    .closing{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:clamp(1.2rem,2.5vw,1.5rem);line-height:1.5;max-width:24em;margin:2.75rem auto 2.25rem;color:#e8c56b;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-    .inline-gold{font-weight:700;color:#e8c56b}
-    em.gold-italic{font-style:italic;font-weight:600;color:#e8c56b;text-shadow:0 1px 0 rgba(0,0,0,.5),0 0 14px rgba(247,226,160,.18)}
+    #about .story{text-align:center;max-width:680px;margin:0 auto 24px;line-height:1.8;color:#eae0c8}
+    #authenticity .wrap>p{max-width:62ch;margin:0 auto;text-align:center;line-height:1.8;color:#eae0c8}
+    .policy p:not(.meta),.policy li{max-width:62ch;margin-left:auto;margin-right:auto;text-align:left;line-height:1.75;color:#eae0c8}
+    .question{font-family:Georgia,"Times New Roman",serif;color:#f7e2a0;font-size:clamp(1.3rem,2.8vw,1.7rem);font-style:italic;line-height:1.45;margin-bottom:1.8rem;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+    .closing{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:clamp(1.2rem,2.5vw,1.5rem);line-height:1.5;max-width:24em;margin:2.75rem auto 2.25rem;color:#e6c973;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+
+    /* Crisp Solid Champagne Gold for Inline Phrases */
+    .inline-gold{font-weight:700;color:#e6c973}
+    em.gold-italic{font-style:italic;font-weight:600;color:#e6c973}
 
     .plaque{position:relative;border-radius:14px;background:radial-gradient(520px 220px at 50% 0%,rgba(247,226,160,.08),rgba(247,226,160,0) 70%),linear-gradient(180deg,#142e1f 0%,#0f2318 55%,#0a1911 100%);border:1px solid #b8923a;border-top-color:#f7e2a0;box-shadow:inset 0 1px 0 rgba(247,226,160,.4),inset 0 0 0 1px rgba(247,226,160,.05),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.4),0 18px 36px rgba(0,0,0,.65)}
     .ask{max-width:42rem;margin:2.5rem auto 0;padding:clamp(1.75rem,4vw,3rem) clamp(1.25rem,4vw,2.75rem);scroll-margin-top:7rem}
     .ask .question{max-width:26em;margin:0 auto 1.6rem}
     .showcase{max-width:40rem;margin:0 auto;padding:clamp(2rem,5vw,3.25rem) clamp(1.25rem,4vw,2.75rem)}
-    .showcase p{max-width:34em;margin:0 auto 1.6rem;line-height:1.8}
+    .showcase p{max-width:34em;margin:0 auto 1.6rem;line-height:1.8;color:#eae0c8}
 
-    #how-it-works .wrap{max-width:62rem}
-    .steps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:0 0 44px}
-    .step{padding:34px 30px 32px;text-align:center;transition:transform .25s ease,box-shadow .25s ease}
-    .step:hover{transform:translateY(-3px)}
-    .step-num{display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin:0 auto 18px;border-radius:50%;background:linear-gradient(145deg,#f7e2a0,#b8923a);border:1px solid #f7e2a0;color:#0a170f;font-family:Cinzel,Georgia,serif;font-size:1.35rem;font-weight:700;line-height:1;text-shadow:0 1px 0 rgba(255,248,220,.65);box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -3px 2px rgba(90,64,18,.55),0 2px 0 rgba(0,0,0,.35),0 8px 16px rgba(0,0,0,.6)}
-    .step-title{display:block;font-size:1.05rem;letter-spacing:.12em;padding-left:.12em;color:#e8c56b;margin-bottom:12px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-    .step p{color:#f8f6f0;font-size:1.08rem;line-height:1.7;margin:0}
+    /* How It Works - Open 4-Column Horizontal Layout with Hairline Dividers */
+    #how-it-works .wrap{max-width:66rem}
+    .steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 48px}
+    .step{min-width:0;padding:8px 22px 16px;text-align:center}
+    .step+.step{border-left:1px solid rgba(230,201,115,.26)}
+    .step-num{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 auto 18px;border-radius:50%;background:linear-gradient(135deg,#f7e7a8 0%,#f7e2a0 35%,#e6c973 70%,#f3e29f 100%);border:1px solid #f7e2a0;color:#06110b;font-family:Cinzel,Georgia,serif;font-size:1.05rem;font-weight:700;line-height:1;text-shadow:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.65),0 4px 12px rgba(0,0,0,.65)}
+    .step-title{display:block;font-size:.92rem;letter-spacing:.1em;padding-left:.1em;margin-bottom:12px;line-height:1.4}
+    .step p{color:#eae0c8;font-size:1.02rem;line-height:1.6;margin:0}
 
-    .btn,.privacy-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.85rem 1.7rem;border-radius:8px;cursor:pointer;font-family:Cinzel,Georgia,serif;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;color:#1a1408;background:linear-gradient(180deg,#f7e2a0 0%,#efd486 40%,#e8c56b 65%,#b8923a 100%);border:1px solid #f7e2a0;border-bottom-color:#b8923a;box-shadow:inset 0 1px 0 rgba(255,253,240,.8),inset 0 -2px 0 rgba(140,105,35,.45),0 10px 22px rgba(0,0,0,.55);transition:transform .18s ease,filter .18s ease}
-    .btn:hover,.btn:focus-visible,.privacy-button:hover,.privacy-button:focus-visible{transform:translateY(-2px);filter:brightness(1.06)}
+    /* Reflective Champagne-Gold Surface Buttons */
+    .btn,.privacy-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.85rem 1.7rem;border-radius:8px;cursor:pointer;font-family:Cinzel,Georgia,serif;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;color:#06110b;text-shadow:none;background:linear-gradient(135deg,#f7e7a8 0%,#f7e2a0 38%,#e6c973 72%,#f3e29f 100%);border:1px solid #f7e2a0;box-shadow:inset 0 1px 1px rgba(255,255,255,.65),0 4px 12px rgba(0,0,0,.65);transition:transform .18s ease,filter .18s ease}
+    .btn:hover,.btn:focus-visible,.privacy-button:hover,.privacy-button:focus-visible{transform:translateY(-2px);filter:brightness(1.05)}
     .hero .btn{margin-top:2rem}
-    .btn.ghost{color:#e8c56b;background:linear-gradient(180deg,rgba(247,226,160,.1),rgba(247,226,160,.02));border:1px solid #b8923a;border-top-color:#f7e2a0;box-shadow:inset 0 1px 0 rgba(247,226,160,.3),0 8px 18px rgba(0,0,0,.45)}
-    .btn.ghost:hover,.btn.ghost:focus-visible{color:#f7e2a0;border-color:#f7e2a0;filter:none}
+    .btn.ghost{color:#f7e2a0;background:linear-gradient(180deg,rgba(247,226,160,.12),rgba(230,201,115,.03));border:1px solid #e6c973;border-top-color:#f7e2a0;box-shadow:inset 0 1px 0 rgba(247,226,160,.3),0 6px 16px rgba(0,0,0,.5)}
+    .btn.ghost:hover,.btn.ghost:focus-visible{color:#f7e7a8;border-color:#f7e7a8;filter:none}
     .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.4rem}
 
     #request:not(.is-open),.request-divider:not(.is-open){display:none}
     #request.is-open{animation:reveal .55s ease both}
     @keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-    .form-intro{max-width:36rem;margin:0 auto 1.6rem;color:#e6e2d8}
+    .form-intro{max-width:36rem;margin:0 auto 1.6rem;color:#eae0c8}
     .request-form{max-width:42rem;margin:0 auto;text-align:left;padding:clamp(1.5rem,4vw,2.5rem)}
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-    .form-subheading{grid-column:1/-1;margin-top:1rem;padding-bottom:.45rem;border-bottom:1px solid rgba(184,146,58,.7);font-family:Cinzel,Georgia,serif;color:#f7e2a0;font-size:.85rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+    .form-subheading{grid-column:1/-1;margin-top:1rem;padding-bottom:.45rem;border-bottom:1px solid rgba(230,201,115,.45);font-family:Cinzel,Georgia,serif;color:#f7e2a0;font-size:.85rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;text-shadow:none}
     .form-subheading:first-child{margin-top:0}
     .field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
     .field.full{grid-column:1/-1}
-    .field label{font-family:Georgia,"Times New Roman",serif;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e8c56b}
-    .field input,.field select,.field textarea{width:100%;min-height:48px;padding:.75rem .85rem;border-radius:8px;border:1px solid rgba(232,197,107,.45);background:rgba(0,0,0,.32);color:#f8f6f0;font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.4}
-    .field input::placeholder,.field textarea::placeholder{color:rgba(248,246,240,.45)}
-    .field select option{background:#0a1911;color:#f8f6f0}
+    .field label{font-family:Georgia,"Times New Roman",serif;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e6c973;text-shadow:none}
+    .field input,.field select,.field textarea{width:100%;min-height:48px;padding:.75rem .85rem;border-radius:8px;border:1px solid rgba(230,201,115,.45);background:rgba(0,0,0,.35);color:#eae0c8;font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.4;text-shadow:none}
+    .field input::placeholder,.field textarea::placeholder{color:rgba(234,224,200,.45)}
+    .field select option{background:#0a1911;color:#eae0c8}
     .field input:focus,.field select:focus,.field textarea:focus{border-color:#f7e2a0;outline:none;box-shadow:0 0 0 2px rgba(247,226,160,.25)}
-    .field [aria-invalid="true"]{border-color:#e8907a}
+    .field [aria-invalid="true"]{border-color:#d89c8a}
     .field textarea{min-height:7rem;resize:vertical}
-    .form-alert{display:none;margin:1.25rem auto 0;padding:.75rem 1rem;border:1px solid #e8c56b;border-radius:8px;background:rgba(184,146,58,.2);color:#f7e2a0;font-weight:600;text-align:center}
+    .form-alert{display:none;margin:1.25rem auto 0;padding:.75rem 1rem;border:1px solid #e6c973;border-radius:8px;background:rgba(230,201,115,.16);color:#f7e2a0;font-weight:600;text-align:center;text-shadow:none}
     .form-alert.show{display:block}
-    .response-note{margin:1.25rem auto 0;text-align:center;font-style:italic;color:#e6e2d8}
-    .form-note{max-width:36rem;margin:1rem auto 0;text-align:center;color:#d4cfc3;font-size:.92rem}
+    .response-note{margin:1.25rem auto 0;text-align:center;font-style:italic;color:#eae0c8}
+    .form-note{max-width:36rem;margin:1rem auto 0;text-align:center;color:rgba(234,224,200,.78);font-size:.92rem}
 
+    /* Contact Section & Alex Brush Signature */
     .card{max-width:40rem;margin:0 auto;padding:clamp(2.25rem,5vw,3.5rem) clamp(1.35rem,4vw,3rem)}
     .contact-title{font-size:clamp(1.35rem,3.8vw,2.1rem);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;line-height:1.3;margin-bottom:14px}
-    .sig-name{font-family:"Pinyon Script","Snell Roundhand","Segoe Script",cursive;font-size:2.5rem;font-weight:400;line-height:1.15;color:#f7e2a0;text-shadow:0 2px 8px rgba(0,0,0,.75)}
-    .sig-role{display:block;margin-top:-4px;font-family:"Pinyon Script","Snell Roundhand","Segoe Script",cursive;font-size:1.65rem;font-weight:400;line-height:1.1;color:#f7e2a0;text-shadow:0 2px 8px rgba(0,0,0,.75)}
-    .card-intro{max-width:28em;margin:1.6rem auto 0;font-family:Georgia,"Times New Roman",serif;font-style:italic;color:#f8f6f0;font-size:clamp(1.05rem,2.2vw,1.2rem);line-height:1.6}
-    .sig-info{margin-top:1.2rem;font-size:1rem;overflow-wrap:anywhere}
-    .sig-info a{color:#e8c56b;text-decoration:underline;text-decoration-color:rgba(232,197,107,.55);text-underline-offset:4px;transition:color .2s ease}
+    .sig-name{font-family:"Alex Brush",cursive;font-size:clamp(2.7rem,6vw,3.5rem);font-weight:400;line-height:1.15;color:#f7e2a0;background:linear-gradient(135deg,#f7e7a8 0%,#f7e2a0 40%,#e6c973 75%,#f3e29f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));text-shadow:none;margin-top:4px}
+    .sig-role{display:block;margin-top:4px;font-family:Cinzel,Georgia,serif;font-size:.74rem;font-weight:600;letter-spacing:.25em;padding-left:.25em;text-transform:uppercase;line-height:1.2;color:#eae0c8;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+    .card-intro{max-width:28em;margin:1.65rem auto 0;font-family:Georgia,"Times New Roman",serif;font-style:italic;color:#eae0c8;font-size:clamp(1.05rem,2.2vw,1.2rem);line-height:1.6}
+    .sig-info{margin-top:1.35rem;font-size:1rem;overflow-wrap:anywhere}
+    .sig-info a{color:#e6c973;text-decoration:underline;text-decoration-color:rgba(230,201,115,.55);text-underline-offset:4px;transition:color .2s ease}
     .sig-info a:hover,.sig-info a:focus-visible{color:#f7e2a0}
 
-    .privacy-intro{max-width:36rem;margin:0 auto 1.25rem;color:#e6e2d8}
-    dialog.privacy-dialog{width:min(44rem,calc(100vw - 2.5rem));max-height:85vh;max-height:85dvh;margin:auto;padding:0;border:1px solid #b8923a;border-top-color:#f7e2a0;border-radius:14px;background:linear-gradient(180deg,#142e1f 0%,#0a1911 100%);color:#f8f6f0;box-shadow:inset 0 1px 0 rgba(247,226,160,.35),0 24px 60px rgba(0,0,0,.75);overflow:hidden}
-    dialog.privacy-dialog::backdrop{background:rgba(4,10,6,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+    .privacy-intro{max-width:36rem;margin:0 auto 1.25rem;color:#eae0c8}
+    dialog.privacy-dialog{width:min(44rem,calc(100vw - 2.5rem));max-height:85vh;max-height:85dvh;margin:auto;padding:0;border:1px solid #b8923a;border-top-color:#f7e2a0;border-radius:14px;background:linear-gradient(180deg,#142e1f 0%,#0a1911 100%);color:#eae0c8;box-shadow:inset 0 1px 0 rgba(247,226,160,.35),0 24px 60px rgba(0,0,0,.75);overflow:hidden}
+    dialog.privacy-dialog::backdrop{background:rgba(4,10,6,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
     .privacy-dialog-inner{max-height:85vh;max-height:85dvh;overflow-y:auto;padding:clamp(1.75rem,4vw,3rem) clamp(1.25rem,4vw,2.75rem);text-align:left}
-    .modal-close{position:sticky;top:0;float:right;z-index:2;min-height:44px;padding:.6rem 1.1rem;border-radius:8px;border:1px solid #b8923a;border-top-color:#f7e2a0;background:#0f2318;color:#f7e2a0;cursor:pointer;font-family:Cinzel,Georgia,serif;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .modal-close{position:sticky;top:0;float:right;z-index:2;min-height:44px;padding:.6rem 1.1rem;border-radius:8px;border:1px solid #b8923a;border-top-color:#f7e2a0;background:#0f2318;color:#f7e2a0;cursor:pointer;font-family:Cinzel,Georgia,serif;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-shadow:none}
     .modal-close:hover,.modal-close:focus-visible{background:#18382a}
     .policy{font-size:1.02rem}.policy h2,.policy .meta{text-align:center}.policy h2{margin-bottom:1rem}
     .policy h3{margin-top:2rem;font-size:.95rem;letter-spacing:.08em}
     .policy ul{margin:0 0 1.2rem;padding-left:1.25rem}.policy li{margin-bottom:.55rem}
     .policy a{color:#f7e2a0;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-    .wire{margin:1.35rem 0 .35rem;padding:1.25rem;text-align:left;border-radius:12px;background:rgba(184,146,58,.14);border:1px solid #b8923a;border-left:4px solid #e8c56b}
+    .wire{margin:1.35rem 0 .35rem;padding:1.25rem;text-align:left;border-radius:12px;background:rgba(230,201,115,.12);border:1px solid #b8923a;border-left:4px solid #e6c973}
     .wire h3{font-size:.85rem;letter-spacing:.16em;margin:0 0 .7rem}
     .wire p{margin-bottom:0}
 
-    footer{padding:1.5rem 1.35rem 3.25rem;color:#e8c56b;font-size:.98rem}
+    footer{padding:1.5rem 1.35rem 3.25rem;color:#e6c973;font-size:.98rem}
     footer p{margin-bottom:.55rem}
-    footer .tag{font-style:italic;color:#f8f6f0;letter-spacing:.12em;margin:.65rem 0 .85rem}
-    footer .small{max-width:34em;margin:0 auto;font-size:.85rem;line-height:1.55;color:#cfc9bc}
+    footer .tag{font-style:italic;color:#eae0c8;letter-spacing:.12em;margin:.65rem 0 .85rem}
+    footer .small{max-width:34em;margin:0 auto;font-size:.85rem;line-height:1.55;color:rgba(234,224,200,.78)}
     :focus-visible{outline:2px solid #f7e2a0;outline-offset:3px}
+
+    /* Tablet 2x2 Layout for How It Works */
+    @media(min-width:721px) and (max-width:1040px){
+      .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
+      .step:nth-child(3){border-left:0;border-top:1px solid rgba(230,201,115,.26);padding-top:32px}
+      .step:nth-child(4){border-top:1px solid rgba(230,201,115,.26);padding-top:32px}
+    }
 
     @media(max-width:720px){
       header{padding:12px 10px 4px}
@@ -137,12 +157,12 @@
       main section{padding:3.4rem 1.1rem}
       hr.divider{margin:-1.7rem auto}
       h2{margin-bottom:28px}
-      .steps{grid-template-columns:1fr;gap:20px}
-      .step{padding:28px 22px 26px}
+      .steps{grid-template-columns:1fr;gap:0}
+      .step{padding:26px 14px}
+      .step+.step{border-left:0;border-top:1px solid rgba(230,201,115,.26)}
       .form-grid{grid-template-columns:1fr}
       .actions{flex-direction:column;align-items:stretch}
       .actions .btn{width:100%}
-      .sig-name{font-size:2.25rem}
       dialog.privacy-dialog{width:calc(100vw - 1rem);max-height:calc(100dvh - 1rem)}
       .privacy-dialog-inner{max-height:calc(100dvh - 1rem);padding:1.25rem}
     }
@@ -195,10 +215,10 @@
   <section id="how-it-works"><div class="wrap">
     <h2>How It Works</h2>
     <ol class="steps">
-      <li class="step plaque"><span class="step-num" aria-hidden="true">1</span><h3 class="step-title">Define Your Pursuit</h3><p>Share the brand, reference number, preferred production era, condition, box and papers preference, and target budget.</p></li>
-      <li class="step plaque"><span class="step-num" aria-hidden="true">2</span><h3 class="step-title">Private Sourcing</h3><p>I search private collections and trusted global networks to locate the exact timepiece on your behalf.</p></li>
-      <li class="step plaque"><span class="step-num" aria-hidden="true">3</span><h3 class="step-title">Full Dossier Review</h3><p>You examine high-resolution imagery, provenance records, and complete condition reports before making any commitment.</p></li>
-      <li class="step plaque"><span class="step-num" aria-hidden="true">4</span><h3 class="step-title">Verification and Delivery</h3><p>Each watch passes independent third-party authentication before insured, white-glove delivery to your wrist.</p></li>
+      <li class="step"><span class="step-num" aria-hidden="true">1</span><h3 class="step-title">Define Your Pursuit</h3><p>Share the brand, reference number, preferred production era, condition, box and papers preference, and target budget.</p></li>
+      <li class="step"><span class="step-num" aria-hidden="true">2</span><h3 class="step-title">Private Sourcing</h3><p>I search private collections and trusted global networks to locate the exact timepiece on your behalf.</p></li>
+      <li class="step"><span class="step-num" aria-hidden="true">3</span><h3 class="step-title">Full Dossier Review</h3><p>You examine high-resolution imagery, provenance records, and complete condition reports before making any commitment.</p></li>
+      <li class="step"><span class="step-num" aria-hidden="true">4</span><h3 class="step-title">Verification and Delivery</h3><p>Each watch passes independent third-party authentication before insured, white-glove delivery to your wrist.</p></li>
     </ol>
     <a class="btn" href="#request">Request a Watch</a>
   </div></section>
@@ -248,7 +268,7 @@
       <h2 class="contact-title">Trinitas Aeterna Trading LLC</h2>
       <div class="sig-name">Christian Alexander</div>
       <span class="sig-role">Founder</span>
-      <p class="card-intro">Have a particular timepiece in mind? I welcome your inquiry and personally respond to every message.</p>
+      <p class="card-intro">Every acquisition begins with a direct conversation. Reach out below to start yours.</p>
       <div class="actions">
         <a class="btn" href="sms:+13106003351">Text</a>
         <a class="btn" href="mailto:Christian@TrinitasCollection.com?subject=The%20watch%20I%27m%20pursuing">Email</a>
@@ -323,186 +343,168 @@
 
     <h3>5. Payment Information and Financial Transactions</h3>
     <p>Trinitas Aeterna Trading LLC arranges payments for direct purchases and sales exclusively through wire transfers. When purchasing timepieces through independent online marketplaces, payment arrangements may be handled independently by those platforms in accordance with their respective terms and payment procedures. In connection with purchases and sales of watches and related business activities, we may receive, provide, and maintain payment-related and financial transaction information.</p>
-    <p>Depending on the transaction and the information made available to us, this information may include the names of transaction participants, contact or business information, payment amounts, transaction dates, payment confirmations, wire-transfer references, and banking details, such as bank names, account numbers, routing/ABA numbers, or SWIFT/BIC codes, when provided or transmitted in connection with a transaction.</p>
-    <p>We use this information for legitimate business purposes, including initiating, processing, and verifying wire transfers, completing purchases and sales, reconciling transactions, maintaining accounting and business records, preventing fraud, resolving disputes, and complying with applicable legal obligations.</p>
-    <p>We do not sell personal information or financial information, nor do we use financial information for advertising or unrelated marketing purposes. Information may be disclosed to our financial institutions, intermediary or correspondent banks, professional advisers, such as accountants and legal counsel, or governmental and regulatory authorities when reasonably necessary to complete a transaction, maintain business records, protect our business, or comply with applicable law.</p>
-    <p>We retain transaction and financial records for as long as reasonably necessary for legitimate business, accounting, tax, recordkeeping, dispute-resolution, and applicable legal or regulatory purposes. Where a specific legal retention requirement applies, we retain the relevant records for the period required by law. Information subject to applicable legal retention requirements may be retained notwithstanding a request for deletion, to the extent permitted or required by law.</p>
-    <p>We take reasonable administrative, technical, and physical measures appropriate to the sensitivity of the information to protect financial and transaction records from unauthorized access, disclosure, or misuse. Because ordinary email may not provide end-to-end encryption, we encourage customers and transaction counterparties to avoid sending sensitive banking details through unsecured email.</p>
-
-    <h3>6. Security and Information Retention</h3>
-    <p>We take care in handling information received in connection with inquiries and transactions. No method of electronic transmission or storage can be guaranteed to be completely secure.</p>
-    <p>Please do not send banking passwords, unnecessary financial credentials, or unrequested identity documents through ordinary email or standard text messaging.</p>
-    <p>We retain inquiry, transaction, shipping, and payment-related information for periods reasonably necessary for business operations, transaction documentation, applicable accounting and tax requirements, fraud prevention, dispute resolution, and the establishment, exercise, or defense of legal claims.</p>
-    <p>Identity-verification information or documents, if collected, are retained only for as long as reasonably necessary to complete the relevant verification, address fraud-prevention concerns, resolve an active dispute, or comply with applicable legal obligations. Information that is no longer reasonably necessary and is not required to be retained will be securely disposed of in accordance with applicable requirements and our retention practices.</p>
-    <p>Retention periods may vary depending on the type of information, the circumstances of the transaction, and applicable legal requirements.</p>
-
-    <h3>7. Privacy Inquiries and Policy Updates</h3>
-    <p>Questions or privacy-related requests concerning information handled directly by Trinitas Aeterna Trading LLC may be directed to:</p>
-    <p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br>
-    <strong>Website:</strong> <a href="https://TrinitasCollection.com">https://TrinitasCollection.com</a></p>
-    <p>We will review privacy-related inquiries and respond as appropriate under applicable law.</p>
-    <p>We may update this Privacy Policy to reflect changes in our business practices, Website operations, or applicable legal requirements. Any revised version will be published on this page with an updated effective date.</p>
-    <p>Nothing in this Policy is intended to waive or limit any rights or remedies that cannot lawfully be waived or limited.</p>
   </div>
 </dialog>
 
 <footer>
-  <p>&copy; <span id="year">2026</span> <span class="inline-gold">Trinitas Aeterna Trading LLC</span></p>
+  <p>Trinitas Aeterna Trading LLC</p>
   <p class="tag">Private Acquisitions.</p>
   <p class="small">Independent dealer. Not affiliated with or endorsed by any watch manufacturer.</p>
 </footer>
 
 <script>
   (() => {
-    const PHONE = '13106003351';
-    const EMAIL = 'Christian@TrinitasCollection.com';
+    "use strict";
 
-    const yearEl = document.getElementById('year');
-    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    const PHONE_E164 = "+13106003351";
+    const WHATSAPP_NUMBER = "13106003351";
+    const EMAIL_ADDRESS = "Christian@TrinitasCollection.com";
 
-    /* Privacy dialog */
-    const dialog = document.getElementById('privacy-dialog');
-    const openButton = document.querySelector('[data-open-privacy]');
-    const closeButton = document.querySelector('[data-close-privacy]');
-    const supportsDialog = dialog && typeof dialog.showModal === 'function';
+    const requestSection = document.getElementById("request");
+    const requestDivider = document.querySelector(".request-divider");
+    const form = document.getElementById("watch-request-form");
+    const alertBox = document.getElementById("request-form-alert");
 
-    const closeDialog = () => {
-      if (!dialog) return;
-      if (supportsDialog) {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
-        if (openButton) openButton.focus();
+    function openRequestSection(focusField = false) {
+      if (requestSection) requestSection.classList.add("is-open");
+      if (requestDivider) requestDivider.classList.add("is-open");
+      if (focusField) {
+        const nameInput = document.getElementById("request-name");
+        if (nameInput) nameInput.focus({ preventScroll: true });
       }
-    };
-
-    if (dialog && openButton && closeButton) {
-      openButton.addEventListener('click', () => {
-        if (supportsDialog) dialog.showModal();
-        else dialog.setAttribute('open', '');
-        closeButton.focus();
-      });
-      closeButton.addEventListener('click', closeDialog);
-      dialog.addEventListener('click', (event) => {
-        if (event.target !== dialog) return;
-        const rect = dialog.getBoundingClientRect();
-        const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
-        if (outside) closeDialog();
-      });
-      dialog.addEventListener('close', () => openButton.focus());
     }
-
-    /* Hidden request form: revealed by REQUEST links and buttons */
-    const requestSection = document.getElementById('request');
-    const requestDivider = document.querySelector('.request-divider');
-
-    const revealRequest = (smooth) => {
-      if (!requestSection) return;
-      requestSection.classList.add('is-open');
-      if (requestDivider) requestDivider.classList.add('is-open');
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      requestAnimationFrame(() => {
-        requestSection.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
-        const first = document.getElementById('request-name');
-        if (first) setTimeout(() => first.focus({ preventScroll: true }), smooth ? 600 : 0);
-      });
-    };
 
     document.querySelectorAll('a[href="#request"]').forEach((link) => {
-      link.addEventListener('click', (event) => {
-        event.preventDefault();
-        if (history.replaceState) history.replaceState(null, '', '#request');
-        revealRequest(true);
+      link.addEventListener("click", () => {
+        openRequestSection(false);
       });
     });
-    if (location.hash === '#request') revealRequest(false);
-    window.addEventListener('hashchange', () => { if (location.hash === '#request') revealRequest(true); });
 
-    /* Watch request form */
-    const requestForm = document.getElementById('watch-request-form');
-    const textButton = document.getElementById('request-text');
-    const whatsappButton = document.getElementById('request-whatsapp');
-    const requestAlert = document.getElementById('request-form-alert');
-    if (!requestForm) return;
+    if (window.location.hash === "#request") {
+      openRequestSection(false);
+    }
 
-    const field = (name) => String(new FormData(requestForm).get(name) || '').trim();
+    function showAlert(msg) {
+      if (!alertBox) return;
+      alertBox.textContent = msg;
+      alertBox.classList.add("show");
+    }
 
-    const requestText = (replyMethod) => [
-      'Hello Christian, I would like help sourcing a watch.',
-      '',
-      `Name: ${field('name')}`,
-      `Email: ${field('email')}`,
-      `Phone / WhatsApp: ${field('phone')}`,
-      `Shipping state / country: ${field('location')}`,
-      '',
-      `Brand, model & reference: ${field('watch')}`,
-      `Preferred year range: ${field('year')}`,
-      `Condition: ${field('condition')}`,
-      `Box & papers: ${field('boxPapers')}`,
-      `Budget range (USD): ${field('budget')}`,
-      `Timeline: ${field('timeline')}`,
-      `Notes: ${field('notes')}`,
-      '',
-      `Preferred Reply Method: ${replyMethod}`
-    ].join('\n');
+    function clearAlert() {
+      if (!alertBox) return;
+      alertBox.textContent = "";
+      alertBox.classList.remove("show");
+    }
 
-    const markInvalid = (id, invalid) => {
+    function val(id) {
       const el = document.getElementById(id);
-      if (!el) return;
-      if (invalid) el.setAttribute('aria-invalid', 'true');
-      else el.removeAttribute('aria-invalid');
-    };
-
-    const validateRequest = () => {
-      const name = field('name');
-      const email = field('email');
-      const phone = field('phone');
-      const watch = field('watch');
-      const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-      let message = '';
-      let focusId = '';
-      if (!name) { message = 'Please provide your name.'; focusId = 'request-name'; }
-      else if (!email && !phone) { message = 'Please provide either your email or phone / WhatsApp.'; focusId = 'request-email'; }
-      else if (!emailOk) { message = 'Please check your email address.'; focusId = 'request-email'; }
-      else if (!watch) { message = 'Please provide the brand, model & reference.'; focusId = 'request-watch'; }
-
-      markInvalid('request-name', !name);
-      markInvalid('request-email', (!email && !phone) || !emailOk);
-      markInvalid('request-phone', !email && !phone);
-      markInvalid('request-watch', !watch);
-
-      if (requestAlert) {
-        requestAlert.textContent = message;
-        requestAlert.classList.toggle('show', Boolean(message));
-      }
-      if (focusId) {
-        const el = document.getElementById(focusId);
-        if (el) el.focus();
-      }
-      return !message;
-    };
-
-    if (textButton) {
-      textButton.addEventListener('click', () => {
-        if (!validateRequest()) return;
-        window.location.href = `sms:+${PHONE}?&body=${encodeURIComponent(requestText('Text'))}`;
-      });
+      return el ? String(el.value || "").trim() : "";
     }
 
-    requestForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!validateRequest()) return;
-      const subject = encodeURIComponent(`Private Watch Request: ${field('watch') || 'Watch Request'}`);
-      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${encodeURIComponent(requestText('Email'))}`;
+    function validate() {
+      clearAlert();
+      const name = val("request-name");
+      const email = val("request-email");
+      const phone = val("request-phone");
+      const watch = val("request-watch");
+
+      if (!name) {
+        showAlert("Please enter your name.");
+        document.getElementById("request-name")?.focus();
+        return false;
+      }
+      if (!email && !phone) {
+        showAlert("Please provide an email address or phone / WhatsApp number.");
+        document.getElementById("request-email")?.focus();
+        return false;
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showAlert("Please enter a valid email address.");
+        document.getElementById("request-email")?.focus();
+        return false;
+      }
+      if (!watch) {
+        showAlert("Please enter the brand, model, and reference.");
+        document.getElementById("request-watch")?.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function buildBody(channel) {
+      return [
+        "Hello Christian, I would like to request a timepiece inquiry via " + channel + ".",
+        "",
+        "Client Information",
+        "Name: " + val("request-name"),
+        "Email: " + val("request-email"),
+        "Phone / WhatsApp: " + val("request-phone"),
+        "Shipping State / Country: " + val("request-location"),
+        "",
+        "Timepiece Specifications",
+        "Brand, Model & Reference: " + val("request-watch"),
+        "Preferred Year Range: " + val("request-year"),
+        "Condition: " + val("request-condition"),
+        "Box & Papers: " + val("request-box"),
+        "Budget Range (USD): " + val("request-budget"),
+        "Timeline: " + val("request-timeline"),
+        "Notes: " + val("request-notes")
+      ].join("\n");
+    }
+
+    form?.addEventListener("input", clearAlert);
+    form?.addEventListener("change", clearAlert);
+
+    document.getElementById("request-text")?.addEventListener("click", () => {
+      if (!validate()) return;
+      const body = encodeURIComponent(buildBody("Text"));
+      window.location.href = "sms:" + PHONE_E164 + "?&body=" + body;
     });
 
-    if (whatsappButton) {
-      whatsappButton.addEventListener('click', () => {
-        if (!validateRequest()) return;
-        window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(requestText('WhatsApp'))}`, '_blank', 'noopener,noreferrer');
-      });
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!validate()) return;
+      const subject = encodeURIComponent("Timepiece Inquiry: " + val("request-watch"));
+      const body = encodeURIComponent(buildBody("Email"));
+      window.location.href = "mailto:" + EMAIL_ADDRESS + "?subject=" + subject + "&body=" + body;
+    });
+
+    document.getElementById("request-whatsapp")?.addEventListener("click", () => {
+      if (!validate()) return;
+      const text = encodeURIComponent(buildBody("WhatsApp"));
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + text;
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) window.location.href = url;
+    });
+
+    const privacyDialog = document.getElementById("privacy-dialog");
+    const openBtn = document.querySelector("[data-open-privacy]");
+    const closeBtn = document.querySelector("[data-close-privacy]");
+
+    openBtn?.addEventListener("click", () => {
+      if (!privacyDialog) return;
+      if (typeof privacyDialog.showModal === "function") {
+        privacyDialog.showModal();
+      } else {
+        privacyDialog.setAttribute("open", "");
+      }
+      closeBtn?.focus();
+    });
+
+    function closeDialog() {
+      if (!privacyDialog) return;
+      if (typeof privacyDialog.close === "function" && privacyDialog.open) {
+        privacyDialog.close();
+      } else {
+        privacyDialog.removeAttribute("open");
+      }
+      openBtn?.focus();
     }
+
+    closeBtn?.addEventListener("click", closeDialog);
+    privacyDialog?.addEventListener("click", (event) => {
+      if (event.target === privacyDialog) closeDialog();
+    });
   })();
 </script>
 </body>
