@@ -63,14 +63,14 @@ nav{font-size:.9rem;letter-spacing:.1em}
 .sig-role{display:block;font:13px/1.7 Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--text);opacity:.9}
 .sig-company{display:block;margin-top:6px;font:700 clamp(.76rem,3.7vw,1rem)/1.5 Georgia,serif;letter-spacing:.1em;text-transform:uppercase}
 .sig-info{font:16px/2 Georgia,serif;overflow-wrap:anywhere}
-.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin-top:34px}
-.actions a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:16px 12px;border:1px solid rgba(223,192,125,.45);border-radius:3px;font:600 13px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--text);transition:background .25s ease,color .25s ease,border-color .25s ease}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:34px}
+.actions a{display:flex;align-items:center;justify-content:center;padding:.65rem 1.35rem;border:1px solid rgba(223,192,125,.35);border-radius:2px;font:600 .78rem Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--text);transition:background .25s ease,color .25s ease,border-color .25s ease}
 .actions a:hover,.actions a:focus-visible{background:linear-gradient(180deg,#E5C57E,#B88A3D);border-color:#DFC079;color:#0A2418}
-@media(max-width:560px){nav{font-size:.72rem;letter-spacing:.06em;gap:6px 14px}.actions{grid-template-columns:1fr 1fr;gap:12px}}
-.policy{max-width:680px;margin:auto;text-align:left;font-size:1rem}
+@media(max-width:560px){nav{font-size:.72rem;letter-spacing:.06em;gap:6px 14px}}
+.policy{max-width:640px;margin:auto;text-align:left;font-size:1rem}
 .policy h2{text-align:center}
 .policy h3{margin-top:34px}
-.policy ul{margin:0 0 20px 1.3em}
+.policy ul{max-width:640px;margin:0 auto 1.5rem;padding-left:1.3em}
 .policy li{margin-bottom:8px}
 .policy a{color:var(--gold);text-decoration:underline;overflow-wrap:anywhere}
 .policy .meta{text-align:center}
@@ -90,8 +90,14 @@ nav,nav a{font-family:Georgia,serif}
 .showcase h3{font-size:clamp(1.1rem,3vw,1.5rem);letter-spacing:.14em;margin-bottom:18px}
 .showcase p{max-width:30em;margin:0 auto 14px}
 #about .wrap{max-width:700px}
-#about .wrap>p:not(.question):not(.closing){line-height:1.75}
 .closing{white-space:normal;font-style:italic;font-weight:600;font-size:clamp(1.15rem,3vw,1.6rem);line-height:1.5;max-width:24em;margin:52px auto 60px;text-wrap:balance}
+.inline-gold{color:#DFC079;font-weight:600;white-space:nowrap}
+#about .wrap>p:not(.question):not(.closing),#authenticity .wrap>p,.policy p:not(.meta){max-width:640px;margin:0 auto 1.5rem;text-align:left;font-size:clamp(1rem,1.15vw,1.125rem);line-height:1.8;color:#F4EFE6}
+.policy li{text-align:left;font-size:clamp(1rem,1.15vw,1.125rem);line-height:1.8;color:#F4EFE6}
+.ask .question{font-style:italic;font-weight:400;line-height:1.55;color:#DFC079;margin:0 auto 1.75rem}
+.sig-info a{color:#F4EFE6;text-decoration:underline;text-decoration-color:rgba(223,192,125,.45);text-underline-offset:4px;transition:color .25s ease}
+.sig-info a:hover,.sig-info a:focus-visible{color:#DFC079}
+@media(max-width:640px){.actions{display:grid;grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -112,8 +118,8 @@ nav,nav a{font-family:Georgia,serif}
 <h2 class="brand-gold-3d name-line">Trinitas Aeterna Trading LLC</h2>
 <p class="question">Some things are made to outlast us.</p>
 <p>A great watch does more than keep time. It marks the quiet milestones of a life, earned through discipline, worn through decades, and eventually passed down from the wrist that built the story to the wrist that will carry it forward. An object built to endure across generations deserves to change hands with the same level of reverence.</p>
-<p>That conviction is woven into our name. In Latin, <em>Trinitas Aeterna</em> translates to <span class="brand-gold-3d">Eternal Trinity</span>, a tribute to the Father, the Son, and the Divine Spirit. It serves as the foundation of this house: every negotiation, every piece, and every handshake is anchored in faith, integrity, and absolute transparency.</p>
-<p>I&rsquo;m Christian Alexander, founder of <span class="brand-gold-3d">Trinitas Aeterna Trading LLC</span>. I do not maintain a public storefront. Instead, I work privately with each client to source the exact timepiece you are looking for, with full transparency on condition and provenance.</p>
+<p>That conviction is woven into our name. In Latin, <em>Trinitas Aeterna</em> translates to <span class="inline-gold">Eternal Trinity</span>, a tribute to the Father, the Son, and the Divine Spirit. It serves as the foundation of this house: every negotiation, every piece, and every handshake is anchored in faith, integrity, and absolute transparency.</p>
+<p>I&rsquo;m Christian Alexander, founder of <span class="inline-gold">Trinitas Aeterna Trading LLC</span>. I do not maintain a public storefront. Instead, I work privately with each client to source the exact timepiece you are looking for, with full transparency on condition and provenance.</p>
 <p class="closing brand-gold-3d">Because some timepieces are not merely bought. They are pursued.</p>
 <div id="pursuit" class="ask">
 <p class="question">&ldquo;What is the one watch you&rsquo;ve been pursuing that nobody else has been able to put on your wrist?&rdquo;</p>
@@ -151,11 +157,11 @@ nav,nav a{font-family:Georgia,serif}
 </section>
 <section id="privacy" class="band"><div class="wrap policy">
 <h2>Privacy Policy</h2>
-<p class="meta"><strong><span class="brand-gold-3d">Trinitas Aeterna Trading LLC</span></strong></p>
+<p class="meta"><strong><span class="inline-gold">Trinitas Aeterna Trading LLC</span></strong></p>
 <p class="meta"><strong>Effective Date: December 6, 2026</strong></p>
 
 <h3>1. Purpose and Scope</h3>
-<p><span class="brand-gold-3d">Trinitas Aeterna Trading LLC</span> (&quot;Trinitas Aeterna,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates TrinitasCollection.com (the &quot;Website&quot;) as an informational online presence for our pre-owned luxury timepiece business.</p>
+<p><span class="inline-gold">Trinitas Aeterna Trading LLC</span> (&quot;Trinitas Aeterna,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates TrinitasCollection.com (the &quot;Website&quot;) as an informational online presence for our pre-owned luxury timepiece business.</p>
 <p>The Website provides information about our business and ways to contact us. It does not offer customer account registration, shopping carts, or direct online checkout.</p>
 <p>This Privacy Policy explains what information we may receive through our Website, direct communications, and business transactions, how that information is used, and how we approach its handling and protection.</p>
 
@@ -187,7 +193,7 @@ nav,nav a{font-family:Georgia,serif}
 <li>Preventing fraud and resolving transaction disputes.</li>
 <li>Complying with applicable legal obligations and protecting legitimate business interests.</li>
 </ul>
-<p><span class="brand-gold-3d">Trinitas Aeterna Trading LLC</span> does not sell personal information or visitor data. We do not sell, rent, or license personal information to data brokers, advertisers, or other parties for their independent commercial use. We do not operate a business model based on selling or monetizing personal information.</p>
+<p><span class="inline-gold">Trinitas Aeterna Trading LLC</span> does not sell personal information or visitor data. We do not sell, rent, or license personal information to data brokers, advertisers, or other parties for their independent commercial use. We do not operate a business model based on selling or monetizing personal information.</p>
 <p>Information may be disclosed when reasonably necessary to complete a transaction or provide a requested service. For example, shipping information may be provided to a carrier to deliver a purchased timepiece. These operational disclosures are distinct from selling personal information.</p>
 
 <h3>4. Third-Party Services and Transactions</h3>
@@ -204,8 +210,8 @@ nav,nav a{font-family:Georgia,serif}
 <p>Retention periods may vary depending on the type of information, the circumstances of the transaction, and applicable legal requirements.</p>
 
 <h3>6. Privacy Inquiries and Policy Updates</h3>
-<p>Questions or privacy-related requests concerning information handled directly by <span class="brand-gold-3d">Trinitas Aeterna Trading LLC</span> may be directed to:</p>
-<p><strong><span class="brand-gold-3d">Trinitas Aeterna Trading LLC</span></strong></p>
+<p>Questions or privacy-related requests concerning information handled directly by <span class="inline-gold">Trinitas Aeterna Trading LLC</span> may be directed to:</p>
+<p><strong><span class="inline-gold">Trinitas Aeterna Trading LLC</span></strong></p>
 <p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a></p>
 <p><strong>Website:</strong> <a href="https://TrinitasCollection.com">https://TrinitasCollection.com</a></p>
 <p>We will review privacy-related inquiries and respond as appropriate under applicable law.</p>
@@ -214,7 +220,7 @@ nav,nav a{font-family:Georgia,serif}
 </div></section>
 </main>
 <footer>
-<p>&copy; 2027 <span class="brand-gold-3d">Trinitas Aeterna Trading LLC</span> &bull; Direct Online Platform &amp; Marketplace Integration</p>
+<p>&copy; 2027 <span class="inline-gold">Trinitas Aeterna Trading LLC</span> &bull; Direct Online Platform &amp; Marketplace Integration</p>
 <p class="small">Independent dealer. Not affiliated with or endorsed by any watch manufacturer.</p>
 </footer>
 </body>
