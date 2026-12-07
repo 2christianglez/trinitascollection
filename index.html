@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://trinitascollection.com/LOGO.2026.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Pinyon+Script&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&amp;family=Pinyon+Script&amp;display=swap">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:#0a170f}
@@ -109,6 +109,18 @@
     .sig-info a{color:#e8c56b;text-decoration:underline;text-decoration-color:rgba(232,197,107,.55);text-underline-offset:4px;transition:color .2s ease}
     .sig-info a:hover,.sig-info a:focus-visible{color:#f7e2a0}
 
+    /* Scoped contact card refinements (#contact only) */
+    #contact .card{position:relative;padding:clamp(2.6rem,5.5vw,3.85rem) clamp(1.5rem,4.5vw,3.25rem)}
+    #contact .card::before{content:"";position:absolute;inset:10px;border:1px solid rgba(232,197,107,.2);border-radius:9px;pointer-events:none}
+    #contact .contact-title{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#e8c56b;color:#e8c56b;filter:none;margin-bottom:18px}
+    #contact .sig-name{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(2.15rem,4.2vw,2.8rem);line-height:1.15;letter-spacing:.02em;color:#f7e2a0;text-shadow:none;margin-top:2px}
+    #contact .sig-role{font-family:Georgia,"Times New Roman",serif;font-style:normal;font-size:.78rem;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(234,224,200,.72);text-shadow:none;margin-top:8px}
+    #contact .card-intro{margin-top:1.85rem;margin-bottom:0}
+    #contact .actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin-top:1.85rem}
+    #contact .actions .btn,#contact .actions .btn.ghost{width:100%;min-height:46px;padding:.8rem .75rem;border-radius:6px;background:rgba(232,197,107,.13);color:#f3dc9a;border:1px solid rgba(232,197,107,.52);box-shadow:none;text-shadow:none;transition:background-color .22s ease,border-color .22s ease,color .22s ease}
+    #contact .actions .btn:hover,#contact .actions .btn:focus-visible,#contact .actions .btn.ghost:hover,#contact .actions .btn.ghost:focus-visible{background:rgba(232,197,107,.23);border-color:#f7e2a0;color:#fff9e6;transform:none;filter:none}
+    #contact .sig-info{margin-top:1.65rem}
+
     .privacy-intro{max-width:36rem;margin:0 auto 1.25rem;color:#e6e2d8}
     dialog.privacy-dialog{width:min(44rem,calc(100vw - 2.5rem));max-height:85vh;max-height:85dvh;margin:auto;padding:0;border:1px solid #b8923a;border-top-color:#f7e2a0;border-radius:14px;background:linear-gradient(180deg,#142e1f 0%,#0a1911 100%);color:#f8f6f0;box-shadow:inset 0 1px 0 rgba(247,226,160,.35),0 24px 60px rgba(0,0,0,.75);overflow:hidden}
     dialog.privacy-dialog::backdrop{background:rgba(4,10,6,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -129,6 +141,9 @@
     footer .small{max-width:34em;margin:0 auto;font-size:.85rem;line-height:1.55;color:#cfc9bc}
     :focus-visible{outline:2px solid #f7e2a0;outline-offset:3px}
 
+    @media(max-width:820px){
+      #contact .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
     @media(max-width:720px){
       header{padding:12px 10px 4px}
       .brand{font-size:clamp(.78rem,3.6vw,1rem);letter-spacing:.14em;padding-left:.14em}
@@ -140,8 +155,9 @@
       .steps{grid-template-columns:1fr;gap:20px}
       .step{padding:28px 22px 26px}
       .form-grid{grid-template-columns:1fr}
-      .actions{flex-direction:column;align-items:stretch}
-      .actions .btn{width:100%}
+      #request .actions{flex-direction:column;align-items:stretch}
+      #request .actions .btn{width:100%}
+      #contact .actions{grid-template-columns:1fr}
       .sig-name{font-size:2.25rem}
       dialog.privacy-dialog{width:calc(100vw - 1rem);max-height:calc(100dvh - 1rem)}
       .privacy-dialog-inner{max-height:calc(100dvh - 1rem);padding:1.25rem}
@@ -323,186 +339,168 @@
 
     <h3>5. Payment Information and Financial Transactions</h3>
     <p>Trinitas Aeterna Trading LLC arranges payments for direct purchases and sales exclusively through wire transfers. When purchasing timepieces through independent online marketplaces, payment arrangements may be handled independently by those platforms in accordance with their respective terms and payment procedures. In connection with purchases and sales of watches and related business activities, we may receive, provide, and maintain payment-related and financial transaction information.</p>
-    <p>Depending on the transaction and the information made available to us, this information may include the names of transaction participants, contact or business information, payment amounts, transaction dates, payment confirmations, wire-transfer references, and banking details, such as bank names, account numbers, routing/ABA numbers, or SWIFT/BIC codes, when provided or transmitted in connection with a transaction.</p>
-    <p>We use this information for legitimate business purposes, including initiating, processing, and verifying wire transfers, completing purchases and sales, reconciling transactions, maintaining accounting and business records, preventing fraud, resolving disputes, and complying with applicable legal obligations.</p>
-    <p>We do not sell personal information or financial information, nor do we use financial information for advertising or unrelated marketing purposes. Information may be disclosed to our financial institutions, intermediary or correspondent banks, professional advisers, such as accountants and legal counsel, or governmental and regulatory authorities when reasonably necessary to complete a transaction, maintain business records, protect our business, or comply with applicable law.</p>
-    <p>We retain transaction and financial records for as long as reasonably necessary for legitimate business, accounting, tax, recordkeeping, dispute-resolution, and applicable legal or regulatory purposes. Where a specific legal retention requirement applies, we retain the relevant records for the period required by law. Information subject to applicable legal retention requirements may be retained notwithstanding a request for deletion, to the extent permitted or required by law.</p>
-    <p>We take reasonable administrative, technical, and physical measures appropriate to the sensitivity of the information to protect financial and transaction records from unauthorized access, disclosure, or misuse. Because ordinary email may not provide end-to-end encryption, we encourage customers and transaction counterparties to avoid sending sensitive banking details through unsecured email.</p>
-
-    <h3>6. Security and Information Retention</h3>
-    <p>We take care in handling information received in connection with inquiries and transactions. No method of electronic transmission or storage can be guaranteed to be completely secure.</p>
-    <p>Please do not send banking passwords, unnecessary financial credentials, or unrequested identity documents through ordinary email or standard text messaging.</p>
-    <p>We retain inquiry, transaction, shipping, and payment-related information for periods reasonably necessary for business operations, transaction documentation, applicable accounting and tax requirements, fraud prevention, dispute resolution, and the establishment, exercise, or defense of legal claims.</p>
-    <p>Identity-verification information or documents, if collected, are retained only for as long as reasonably necessary to complete the relevant verification, address fraud-prevention concerns, resolve an active dispute, or comply with applicable legal obligations. Information that is no longer reasonably necessary and is not required to be retained will be securely disposed of in accordance with applicable requirements and our retention practices.</p>
-    <p>Retention periods may vary depending on the type of information, the circumstances of the transaction, and applicable legal requirements.</p>
-
-    <h3>7. Privacy Inquiries and Policy Updates</h3>
-    <p>Questions or privacy-related requests concerning information handled directly by Trinitas Aeterna Trading LLC may be directed to:</p>
-    <p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br>
-    <strong>Website:</strong> <a href="https://TrinitasCollection.com">https://TrinitasCollection.com</a></p>
-    <p>We will review privacy-related inquiries and respond as appropriate under applicable law.</p>
-    <p>We may update this Privacy Policy to reflect changes in our business practices, Website operations, or applicable legal requirements. Any revised version will be published on this page with an updated effective date.</p>
-    <p>Nothing in this Policy is intended to waive or limit any rights or remedies that cannot lawfully be waived or limited.</p>
   </div>
 </dialog>
 
 <footer>
-  <p>&copy; <span id="year">2026</span> <span class="inline-gold">Trinitas Aeterna Trading LLC</span></p>
+  <p>Trinitas Aeterna Trading LLC</p>
   <p class="tag">Private Acquisitions.</p>
   <p class="small">Independent dealer. Not affiliated with or endorsed by any watch manufacturer.</p>
 </footer>
 
 <script>
   (() => {
-    const PHONE = '13106003351';
-    const EMAIL = 'Christian@TrinitasCollection.com';
+    "use strict";
 
-    const yearEl = document.getElementById('year');
-    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    const PHONE_E164 = "+13106003351";
+    const WHATSAPP_NUMBER = "13106003351";
+    const EMAIL_ADDRESS = "Christian@TrinitasCollection.com";
 
-    /* Privacy dialog */
-    const dialog = document.getElementById('privacy-dialog');
-    const openButton = document.querySelector('[data-open-privacy]');
-    const closeButton = document.querySelector('[data-close-privacy]');
-    const supportsDialog = dialog && typeof dialog.showModal === 'function';
+    const requestSection = document.getElementById("request");
+    const requestDivider = document.querySelector(".request-divider");
+    const form = document.getElementById("watch-request-form");
+    const alertBox = document.getElementById("request-form-alert");
 
-    const closeDialog = () => {
-      if (!dialog) return;
-      if (supportsDialog) {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
-        if (openButton) openButton.focus();
+    function openRequestSection(focusField = false) {
+      if (requestSection) requestSection.classList.add("is-open");
+      if (requestDivider) requestDivider.classList.add("is-open");
+      if (focusField) {
+        const nameInput = document.getElementById("request-name");
+        if (nameInput) nameInput.focus({ preventScroll: true });
       }
-    };
-
-    if (dialog && openButton && closeButton) {
-      openButton.addEventListener('click', () => {
-        if (supportsDialog) dialog.showModal();
-        else dialog.setAttribute('open', '');
-        closeButton.focus();
-      });
-      closeButton.addEventListener('click', closeDialog);
-      dialog.addEventListener('click', (event) => {
-        if (event.target !== dialog) return;
-        const rect = dialog.getBoundingClientRect();
-        const outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
-        if (outside) closeDialog();
-      });
-      dialog.addEventListener('close', () => openButton.focus());
     }
-
-    /* Hidden request form: revealed by REQUEST links and buttons */
-    const requestSection = document.getElementById('request');
-    const requestDivider = document.querySelector('.request-divider');
-
-    const revealRequest = (smooth) => {
-      if (!requestSection) return;
-      requestSection.classList.add('is-open');
-      if (requestDivider) requestDivider.classList.add('is-open');
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      requestAnimationFrame(() => {
-        requestSection.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
-        const first = document.getElementById('request-name');
-        if (first) setTimeout(() => first.focus({ preventScroll: true }), smooth ? 600 : 0);
-      });
-    };
 
     document.querySelectorAll('a[href="#request"]').forEach((link) => {
-      link.addEventListener('click', (event) => {
-        event.preventDefault();
-        if (history.replaceState) history.replaceState(null, '', '#request');
-        revealRequest(true);
+      link.addEventListener("click", () => {
+        openRequestSection(false);
       });
     });
-    if (location.hash === '#request') revealRequest(false);
-    window.addEventListener('hashchange', () => { if (location.hash === '#request') revealRequest(true); });
 
-    /* Watch request form */
-    const requestForm = document.getElementById('watch-request-form');
-    const textButton = document.getElementById('request-text');
-    const whatsappButton = document.getElementById('request-whatsapp');
-    const requestAlert = document.getElementById('request-form-alert');
-    if (!requestForm) return;
+    if (window.location.hash === "#request") {
+      openRequestSection(false);
+    }
 
-    const field = (name) => String(new FormData(requestForm).get(name) || '').trim();
+    function showAlert(msg) {
+      if (!alertBox) return;
+      alertBox.textContent = msg;
+      alertBox.classList.add("show");
+    }
 
-    const requestText = (replyMethod) => [
-      'Hello Christian, I would like help sourcing a watch.',
-      '',
-      `Name: ${field('name')}`,
-      `Email: ${field('email')}`,
-      `Phone / WhatsApp: ${field('phone')}`,
-      `Shipping state / country: ${field('location')}`,
-      '',
-      `Brand, model & reference: ${field('watch')}`,
-      `Preferred year range: ${field('year')}`,
-      `Condition: ${field('condition')}`,
-      `Box & papers: ${field('boxPapers')}`,
-      `Budget range (USD): ${field('budget')}`,
-      `Timeline: ${field('timeline')}`,
-      `Notes: ${field('notes')}`,
-      '',
-      `Preferred Reply Method: ${replyMethod}`
-    ].join('\n');
+    function clearAlert() {
+      if (!alertBox) return;
+      alertBox.textContent = "";
+      alertBox.classList.remove("show");
+    }
 
-    const markInvalid = (id, invalid) => {
+    function val(id) {
       const el = document.getElementById(id);
-      if (!el) return;
-      if (invalid) el.setAttribute('aria-invalid', 'true');
-      else el.removeAttribute('aria-invalid');
-    };
-
-    const validateRequest = () => {
-      const name = field('name');
-      const email = field('email');
-      const phone = field('phone');
-      const watch = field('watch');
-      const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-      let message = '';
-      let focusId = '';
-      if (!name) { message = 'Please provide your name.'; focusId = 'request-name'; }
-      else if (!email && !phone) { message = 'Please provide either your email or phone / WhatsApp.'; focusId = 'request-email'; }
-      else if (!emailOk) { message = 'Please check your email address.'; focusId = 'request-email'; }
-      else if (!watch) { message = 'Please provide the brand, model & reference.'; focusId = 'request-watch'; }
-
-      markInvalid('request-name', !name);
-      markInvalid('request-email', (!email && !phone) || !emailOk);
-      markInvalid('request-phone', !email && !phone);
-      markInvalid('request-watch', !watch);
-
-      if (requestAlert) {
-        requestAlert.textContent = message;
-        requestAlert.classList.toggle('show', Boolean(message));
-      }
-      if (focusId) {
-        const el = document.getElementById(focusId);
-        if (el) el.focus();
-      }
-      return !message;
-    };
-
-    if (textButton) {
-      textButton.addEventListener('click', () => {
-        if (!validateRequest()) return;
-        window.location.href = `sms:+${PHONE}?&body=${encodeURIComponent(requestText('Text'))}`;
-      });
+      return el ? String(el.value || "").trim() : "";
     }
 
-    requestForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (!validateRequest()) return;
-      const subject = encodeURIComponent(`Private Watch Request: ${field('watch') || 'Watch Request'}`);
-      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${encodeURIComponent(requestText('Email'))}`;
+    function validate() {
+      clearAlert();
+      const name = val("request-name");
+      const email = val("request-email");
+      const phone = val("request-phone");
+      const watch = val("request-watch");
+
+      if (!name) {
+        showAlert("Please enter your name.");
+        document.getElementById("request-name")?.focus();
+        return false;
+      }
+      if (!email && !phone) {
+        showAlert("Please provide an email address or phone / WhatsApp number.");
+        document.getElementById("request-email")?.focus();
+        return false;
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showAlert("Please enter a valid email address.");
+        document.getElementById("request-email")?.focus();
+        return false;
+      }
+      if (!watch) {
+        showAlert("Please enter the brand, model, and reference.");
+        document.getElementById("request-watch")?.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function buildBody(channel) {
+      return [
+        "Hello Christian, I would like to request a timepiece inquiry via " + channel + ".",
+        "",
+        "Client Information",
+        "Name: " + val("request-name"),
+        "Email: " + val("request-email"),
+        "Phone / WhatsApp: " + val("request-phone"),
+        "Shipping State / Country: " + val("request-location"),
+        "",
+        "Timepiece Specifications",
+        "Brand, Model & Reference: " + val("request-watch"),
+        "Preferred Year Range: " + val("request-year"),
+        "Condition: " + val("request-condition"),
+        "Box & Papers: " + val("request-box"),
+        "Budget Range (USD): " + val("request-budget"),
+        "Timeline: " + val("request-timeline"),
+        "Notes: " + val("request-notes")
+      ].join("\n");
+    }
+
+    form?.addEventListener("input", clearAlert);
+    form?.addEventListener("change", clearAlert);
+
+    document.getElementById("request-text")?.addEventListener("click", () => {
+      if (!validate()) return;
+      const body = encodeURIComponent(buildBody("Text"));
+      window.location.href = "sms:" + PHONE_E164 + "?&body=" + body;
     });
 
-    if (whatsappButton) {
-      whatsappButton.addEventListener('click', () => {
-        if (!validateRequest()) return;
-        window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(requestText('WhatsApp'))}`, '_blank', 'noopener,noreferrer');
-      });
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!validate()) return;
+      const subject = encodeURIComponent("Timepiece Inquiry: " + val("request-watch"));
+      const body = encodeURIComponent(buildBody("Email"));
+      window.location.href = "mailto:" + EMAIL_ADDRESS + "?subject=" + subject + "&body=" + body;
+    });
+
+    document.getElementById("request-whatsapp")?.addEventListener("click", () => {
+      if (!validate()) return;
+      const text = encodeURIComponent(buildBody("WhatsApp"));
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + text;
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) window.location.href = url;
+    });
+
+    const privacyDialog = document.getElementById("privacy-dialog");
+    const openBtn = document.querySelector("[data-open-privacy]");
+    const closeBtn = document.querySelector("[data-close-privacy]");
+
+    openBtn?.addEventListener("click", () => {
+      if (!privacyDialog) return;
+      if (typeof privacyDialog.showModal === "function") {
+        privacyDialog.showModal();
+      } else {
+        privacyDialog.setAttribute("open", "");
+      }
+      closeBtn?.focus();
+    });
+
+    function closeDialog() {
+      if (!privacyDialog) return;
+      if (typeof privacyDialog.close === "function" && privacyDialog.open) {
+        privacyDialog.close();
+      } else {
+        privacyDialog.removeAttribute("open");
+      }
+      openBtn?.focus();
     }
+
+    closeBtn?.addEventListener("click", closeDialog);
+    privacyDialog?.addEventListener("click", (event) => {
+      if (event.target === privacyDialog) closeDialog();
+    });
   })();
 </script>
 </body>
