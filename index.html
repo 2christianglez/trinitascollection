@@ -18,122 +18,131 @@
   <meta name="twitter:image" content="https://trinitascollection.com/LOGO.2026.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Pinyon+Script&amp;display=swap">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:#0a170f}
-    body{background:#0a170f;color:#ede8de;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.7;text-align:center;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-x:clip}
+    body{background:#0a170f;color:#f8f6f0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.7;text-align:center;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-x:clip}
     img{max-width:100%;height:auto}a{color:inherit;text-decoration:none}
-    ::selection{background:rgba(207,162,72,.38);color:#fffaf0}
+    ::selection{background:rgba(232,197,107,.38);color:#fffdf6}
 
     header{position:sticky;top:0;z-index:20;background:#0a170f;padding:18px 18px 8px}
     header::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(180deg,#0a170f,rgba(10,23,15,0));pointer-events:none}
-    .brand{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.22em;text-transform:uppercase;font-size:clamp(.92rem,2.3vw,1.3rem);line-height:1.3;color:#cfa248;background:linear-gradient(100deg,#b88c35 0%,#cfa248 30%,#f2d58a 50%,#cfa248 70%,#b88c35 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8))}
+    .brand{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.22em;padding-left:.22em;text-transform:uppercase;font-size:clamp(.92rem,2.3vw,1.3rem);line-height:1.3;color:#e8c56b;background:linear-gradient(100deg,#b8923a 0%,#e8c56b 30%,#f7e2a0 50%,#e8c56b 70%,#b8923a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8))}
     nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;margin-top:8px}
-    nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-family:Cinzel,Georgia,serif;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#ede8de;background-image:linear-gradient(#f2d58a,#f2d58a);background-repeat:no-repeat;background-position:50% 78%;background-size:0 1px;transition:color .25s ease,background-size .3s ease}
-    nav a:hover,nav a:focus-visible{color:#f2d58a;background-size:100% 1px}
+    nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-family:Cinzel,Georgia,serif;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#f8f6f0;background-image:linear-gradient(#f7e2a0,#f7e2a0);background-repeat:no-repeat;background-position:50% 78%;background-size:0 1px;transition:color .25s ease,background-size .3s ease}
+    nav a:hover,nav a:focus-visible{color:#f7e2a0;background-size:100% 1px}
 
-    main section{padding:4.5rem 1.35rem;scroll-margin-top:7rem}
+    main section{padding:95px 24px;scroll-margin-top:7rem}
     .wrap{max-width:42rem;margin:0 auto}
-    hr.divider{max-width:96px;height:1px;margin:-2.35rem auto;border:0;background:linear-gradient(90deg,rgba(207,162,72,0),#cfa248 25%,#f2d58a 50%,#cfa248 75%,rgba(207,162,72,0));position:relative;z-index:1}
+    hr.divider{max-width:96px;height:1px;margin:-47px auto;border:0;background:linear-gradient(90deg,rgba(232,197,107,0),#e8c56b 25%,#f7e2a0 50%,#e8c56b 75%,rgba(232,197,107,0));position:relative;z-index:1}
 
-    .hero{padding-top:3rem;background:radial-gradient(ellipse 520px 440px at 50% 225px,#153020 0%,rgba(21,48,32,.6) 38%,#0a170f 80%),#0a170f}
+    main .hero{padding-top:48px;background:radial-gradient(ellipse 520px 440px at 50% 225px,#153020 0%,rgba(21,48,32,.6) 38%,#0a170f 80%),#0a170f}
     .hero img{display:block;width:min(360px,80vw);margin:0 auto 1.5rem;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 64%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 11%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 64%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 11%,#000 88%,transparent 100%);mask-composite:intersect}
 
-    .kicker{font-family:Cinzel,Georgia,serif;color:#cfa248;font-size:.78rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;margin-bottom:.9rem}
+    .kicker{font-family:Cinzel,Georgia,serif;color:#e8c56b;font-size:.78rem;font-weight:600;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;margin-bottom:.9rem}
     h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.25;text-wrap:balance}
-    .gold,.hero-name,h2,.contact-title{color:#cfa248;background:linear-gradient(180deg,#f2d58a 0%,#e2bd68 38%,#cfa248 62%,#a77c2e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8))}
-    .hero-name{font-size:clamp(1.6rem,4.6vw,2.55rem);letter-spacing:.12em;text-transform:uppercase;line-height:1.18;max-width:12em;margin:.2rem auto .8rem}
-    .hero-tag{margin:0 auto .2rem;max-width:40em;font-family:Cinzel,Georgia,serif;font-size:clamp(.74rem,1.5vw,.95rem);font-weight:500;letter-spacing:.22em;text-transform:uppercase;line-height:1.6;color:#cfa248}
-    h2{font-size:clamp(1.4rem,2.8vw,2rem);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.4rem}
-    h3{color:#f2d58a;font-size:clamp(1rem,1.9vw,1.2rem);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.85rem}
+    .hero-name,h2,.contact-title{color:#e8c56b;background:linear-gradient(180deg,#f7e2a0 0%,#efd486 35%,#e8c56b 60%,#b8923a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8))}
+    .hero-name{font-size:clamp(1.6rem,4.6vw,2.55rem);letter-spacing:.12em;padding-left:.12em;text-transform:uppercase;line-height:1.18;max-width:12em;margin:.2rem auto .8rem}
+    .hero-tag{margin:0 auto .2rem;max-width:40em;font-family:Cinzel,Georgia,serif;font-size:clamp(.74rem,1.5vw,.95rem);font-weight:500;letter-spacing:.22em;padding-left:.22em;text-transform:uppercase;line-height:1.6;color:#e8c56b}
+    h2{font-size:clamp(1.4rem,2.8vw,2rem);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;margin-bottom:36px}
+    h3{color:#f7e2a0;font-size:clamp(1rem,1.9vw,1.2rem);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.85rem}
     p{margin-bottom:1.15rem}
 
-    #about .wrap>p:not(.question):not(.closing),#authenticity .wrap>p,.policy p:not(.meta),.policy li{max-width:62ch;margin-left:auto;margin-right:auto;text-align:left;line-height:1.75}
-    .question{font-family:"Cormorant Garamond",Georgia,serif;color:#f2d58a;font-size:clamp(1.55rem,3.4vw,2.1rem);font-style:italic;font-weight:500;line-height:1.35;margin-bottom:1.6rem}
-    .closing{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(1.45rem,3vw,1.85rem);line-height:1.4;max-width:22em;margin:2.75rem auto 2.25rem;color:#cfa248;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-    .inline-gold{font-weight:700;color:#cfa248}
-    em.gold-italic{font-style:italic;font-weight:600;color:#cfa248}
+    #about .story{text-align:center;max-width:680px;margin:0 auto 24px;line-height:1.8}
+    #authenticity .wrap>p{max-width:62ch;margin:0 auto;text-align:center;line-height:1.8}
+    .policy p:not(.meta),.policy li{max-width:62ch;margin-left:auto;margin-right:auto;text-align:left;line-height:1.75}
+    .question{font-family:Georgia,"Times New Roman",serif;color:#f7e2a0;font-size:clamp(1.3rem,2.8vw,1.7rem);font-style:italic;line-height:1.45;margin-bottom:1.8rem;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+    .closing{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:600;font-size:clamp(1.2rem,2.5vw,1.5rem);line-height:1.5;max-width:24em;margin:2.75rem auto 2.25rem;color:#e8c56b;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+    .inline-gold{font-weight:700;color:#e8c56b}
+    em.gold-italic{font-style:italic;font-weight:600;color:#e8c56b;text-shadow:0 1px 0 rgba(0,0,0,.5),0 0 14px rgba(247,226,160,.18)}
 
-    .plaque{position:relative;border-radius:14px;background:radial-gradient(520px 220px at 50% 0%,rgba(242,213,138,.07),rgba(242,213,138,0) 70%),linear-gradient(180deg,#132b1c 0%,#0f2216 55%,#0b1910 100%);border:1px solid #7d5616;border-top-color:#cfa248;box-shadow:inset 0 1px 0 rgba(242,213,138,.32),inset 0 0 0 1px rgba(242,213,138,.05),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.4),0 18px 36px rgba(0,0,0,.65)}
+    .plaque{position:relative;border-radius:14px;background:radial-gradient(520px 220px at 50% 0%,rgba(247,226,160,.08),rgba(247,226,160,0) 70%),linear-gradient(180deg,#142e1f 0%,#0f2318 55%,#0a1911 100%);border:1px solid #b8923a;border-top-color:#f7e2a0;box-shadow:inset 0 1px 0 rgba(247,226,160,.4),inset 0 0 0 1px rgba(247,226,160,.05),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.4),0 18px 36px rgba(0,0,0,.65)}
     .ask{max-width:42rem;margin:2.5rem auto 0;padding:clamp(1.75rem,4vw,3rem) clamp(1.25rem,4vw,2.75rem);scroll-margin-top:7rem}
     .ask .question{max-width:26em;margin:0 auto 1.6rem}
     .showcase{max-width:40rem;margin:0 auto;padding:clamp(2rem,5vw,3.25rem) clamp(1.25rem,4vw,2.75rem)}
-    .showcase p{max-width:34em;margin:0 auto 1.4rem}
-    .steps{list-style:none;max-width:34em;margin:0 auto 1.6rem;text-align:left;counter-reset:step}
-    .steps li{position:relative;padding:1rem 0 1rem 2.9rem;border-bottom:1px solid rgba(125,86,22,.55);counter-increment:step}
-    .steps li:last-child{border-bottom:0}
-    .steps li::before{content:counter(step);position:absolute;left:0;top:1.05rem;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #7d5616;border-top-color:#cfa248;font-family:Cinzel,Georgia,serif;font-size:.85rem;font-weight:700;color:#f2d58a;background:linear-gradient(180deg,#183522,#0b1910)}
-    .steps strong{font-family:Cinzel,Georgia,serif;font-weight:600;letter-spacing:.06em;color:#f2d58a}
+    .showcase p{max-width:34em;margin:0 auto 1.6rem;line-height:1.8}
 
-    .btn,.privacy-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.85rem 1.7rem;border-radius:8px;cursor:pointer;font-family:Cinzel,Georgia,serif;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;color:#1a1206;background:linear-gradient(180deg,#f2d58a 0%,#e0bb64 40%,#cfa248 65%,#a77c2e 100%);border:1px solid #f2d58a;border-bottom-color:#7d5616;box-shadow:inset 0 1px 0 rgba(255,250,230,.75),inset 0 -2px 0 rgba(125,86,22,.45),0 10px 22px rgba(0,0,0,.55);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+    #how-it-works .wrap{max-width:62rem}
+    .steps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:0 0 44px}
+    .step{padding:34px 30px 32px;text-align:center;transition:transform .25s ease,box-shadow .25s ease}
+    .step:hover{transform:translateY(-3px)}
+    .step-num{display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin:0 auto 18px;border-radius:50%;background:linear-gradient(145deg,#f7e2a0,#b8923a);border:1px solid #f7e2a0;color:#0a170f;font-family:Cinzel,Georgia,serif;font-size:1.35rem;font-weight:700;line-height:1;text-shadow:0 1px 0 rgba(255,248,220,.65);box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -3px 2px rgba(90,64,18,.55),0 2px 0 rgba(0,0,0,.35),0 8px 16px rgba(0,0,0,.6)}
+    .step-title{display:block;font-size:1.05rem;letter-spacing:.12em;padding-left:.12em;color:#e8c56b;margin-bottom:12px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+    .step p{color:#f8f6f0;font-size:1.08rem;line-height:1.7;margin:0}
+
+    .btn,.privacy-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.85rem 1.7rem;border-radius:8px;cursor:pointer;font-family:Cinzel,Georgia,serif;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;color:#1a1408;background:linear-gradient(180deg,#f7e2a0 0%,#efd486 40%,#e8c56b 65%,#b8923a 100%);border:1px solid #f7e2a0;border-bottom-color:#b8923a;box-shadow:inset 0 1px 0 rgba(255,253,240,.8),inset 0 -2px 0 rgba(140,105,35,.45),0 10px 22px rgba(0,0,0,.55);transition:transform .18s ease,filter .18s ease}
     .btn:hover,.btn:focus-visible,.privacy-button:hover,.privacy-button:focus-visible{transform:translateY(-2px);filter:brightness(1.06)}
     .hero .btn{margin-top:2rem}
-    .btn.ghost{color:#ede8de;background:linear-gradient(180deg,rgba(242,213,138,.1),rgba(242,213,138,.02));border:1px solid #7d5616;border-top-color:#cfa248;box-shadow:inset 0 1px 0 rgba(242,213,138,.25),0 8px 18px rgba(0,0,0,.45)}
-    .btn.ghost:hover,.btn.ghost:focus-visible{color:#f2d58a;border-color:#cfa248}
+    .btn.ghost{color:#e8c56b;background:linear-gradient(180deg,rgba(247,226,160,.1),rgba(247,226,160,.02));border:1px solid #b8923a;border-top-color:#f7e2a0;box-shadow:inset 0 1px 0 rgba(247,226,160,.3),0 8px 18px rgba(0,0,0,.45)}
+    .btn.ghost:hover,.btn.ghost:focus-visible{color:#f7e2a0;border-color:#f7e2a0;filter:none}
     .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.4rem}
 
     #request:not(.is-open),.request-divider:not(.is-open){display:none}
     #request.is-open{animation:reveal .55s ease both}
     @keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-    .form-intro{max-width:36rem;margin:0 auto 1.6rem;color:#d8d1c3}
+    .form-intro{max-width:36rem;margin:0 auto 1.6rem;color:#e6e2d8}
     .request-form{max-width:42rem;margin:0 auto;text-align:left;padding:clamp(1.5rem,4vw,2.5rem)}
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-    .form-subheading{grid-column:1/-1;margin-top:1rem;padding-bottom:.45rem;border-bottom:1px solid rgba(125,86,22,.7);font-family:Cinzel,Georgia,serif;color:#f2d58a;font-size:.85rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+    .form-subheading{grid-column:1/-1;margin-top:1rem;padding-bottom:.45rem;border-bottom:1px solid rgba(184,146,58,.7);font-family:Cinzel,Georgia,serif;color:#f7e2a0;font-size:.85rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
     .form-subheading:first-child{margin-top:0}
     .field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
     .field.full{grid-column:1/-1}
-    .field label{font-family:Georgia,"Times New Roman",serif;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#cfa248}
-    .field input,.field select,.field textarea{width:100%;min-height:48px;padding:.75rem .85rem;border-radius:8px;border:1px solid rgba(207,162,72,.45);background:rgba(0,0,0,.32);color:#ede8de;font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.4}
-    .field input::placeholder,.field textarea::placeholder{color:rgba(237,232,222,.45)}
-    .field select option{background:#0b1910;color:#ede8de}
-    .field input:focus,.field select:focus,.field textarea:focus{border-color:#f2d58a;outline:none;box-shadow:0 0 0 2px rgba(242,213,138,.25)}
+    .field label{font-family:Georgia,"Times New Roman",serif;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#e8c56b}
+    .field input,.field select,.field textarea{width:100%;min-height:48px;padding:.75rem .85rem;border-radius:8px;border:1px solid rgba(232,197,107,.45);background:rgba(0,0,0,.32);color:#f8f6f0;font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.4}
+    .field input::placeholder,.field textarea::placeholder{color:rgba(248,246,240,.45)}
+    .field select option{background:#0a1911;color:#f8f6f0}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#f7e2a0;outline:none;box-shadow:0 0 0 2px rgba(247,226,160,.25)}
     .field [aria-invalid="true"]{border-color:#e8907a}
     .field textarea{min-height:7rem;resize:vertical}
-    .form-alert{display:none;margin:1.25rem auto 0;padding:.75rem 1rem;border:1px solid #cfa248;border-radius:8px;background:rgba(125,86,22,.25);color:#f2d58a;font-weight:600;text-align:center}
+    .form-alert{display:none;margin:1.25rem auto 0;padding:.75rem 1rem;border:1px solid #e8c56b;border-radius:8px;background:rgba(184,146,58,.2);color:#f7e2a0;font-weight:600;text-align:center}
     .form-alert.show{display:block}
-    .response-note{margin:1.25rem auto 0;text-align:center;font-style:italic;color:#d8d1c3}
-    .form-note{max-width:36rem;margin:1rem auto 0;text-align:center;color:#c9c1b1;font-size:.92rem}
+    .response-note{margin:1.25rem auto 0;text-align:center;font-style:italic;color:#e6e2d8}
+    .form-note{max-width:36rem;margin:1rem auto 0;text-align:center;color:#d4cfc3;font-size:.92rem}
 
     .card{max-width:40rem;margin:0 auto;padding:clamp(2.25rem,5vw,3.5rem) clamp(1.35rem,4vw,3rem)}
-    .contact-title{font-size:clamp(1.15rem,3.4vw,1.75rem);letter-spacing:.14em;text-transform:uppercase;line-height:1.3;margin-bottom:1.1rem}
-    .sig-name{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1rem,2.4vw,1.2rem);font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:#ede8de}
-    .sig-role{display:block;margin-top:.45rem;font-family:Georgia,"Times New Roman",serif;font-variant:small-caps;text-transform:lowercase;font-size:1rem;letter-spacing:.2em;color:#b5ad9c}
-    .card-intro{max-width:28em;margin:1.6rem auto 0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;color:#f2d58a;font-size:clamp(1.2rem,2.6vw,1.4rem);line-height:1.5}
+    .contact-title{font-size:clamp(1.35rem,3.8vw,2.1rem);letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;line-height:1.3;margin-bottom:14px}
+    .sig-name{font-family:"Pinyon Script","Snell Roundhand","Segoe Script",cursive;font-size:2.5rem;font-weight:400;line-height:1.15;color:#f7e2a0;text-shadow:0 2px 8px rgba(0,0,0,.75)}
+    .sig-role{display:block;margin-top:-4px;font-family:"Pinyon Script","Snell Roundhand","Segoe Script",cursive;font-size:1.65rem;font-weight:400;line-height:1.1;color:#f7e2a0;text-shadow:0 2px 8px rgba(0,0,0,.75)}
+    .card-intro{max-width:28em;margin:1.6rem auto 0;font-family:Georgia,"Times New Roman",serif;font-style:italic;color:#f8f6f0;font-size:clamp(1.05rem,2.2vw,1.2rem);line-height:1.6}
     .sig-info{margin-top:1.2rem;font-size:1rem;overflow-wrap:anywhere}
-    .sig-info a{text-decoration:underline;text-decoration-color:rgba(207,162,72,.6);text-underline-offset:4px}
-    .sig-info a:hover{color:#f2d58a}
+    .sig-info a{color:#e8c56b;text-decoration:underline;text-decoration-color:rgba(232,197,107,.55);text-underline-offset:4px;transition:color .2s ease}
+    .sig-info a:hover,.sig-info a:focus-visible{color:#f7e2a0}
 
-    .privacy-intro{max-width:36rem;margin:0 auto 1.25rem;color:#d8d1c3}
-    dialog.privacy-dialog{width:min(44rem,calc(100vw - 2.5rem));max-height:85vh;max-height:85dvh;margin:auto;padding:0;border:1px solid #7d5616;border-top-color:#cfa248;border-radius:14px;background:linear-gradient(180deg,#132b1c 0%,#0b1910 100%);color:#ede8de;box-shadow:inset 0 1px 0 rgba(242,213,138,.3),0 24px 60px rgba(0,0,0,.75);overflow:hidden}
+    .privacy-intro{max-width:36rem;margin:0 auto 1.25rem;color:#e6e2d8}
+    dialog.privacy-dialog{width:min(44rem,calc(100vw - 2.5rem));max-height:85vh;max-height:85dvh;margin:auto;padding:0;border:1px solid #b8923a;border-top-color:#f7e2a0;border-radius:14px;background:linear-gradient(180deg,#142e1f 0%,#0a1911 100%);color:#f8f6f0;box-shadow:inset 0 1px 0 rgba(247,226,160,.35),0 24px 60px rgba(0,0,0,.75);overflow:hidden}
     dialog.privacy-dialog::backdrop{background:rgba(4,10,6,.8);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
     .privacy-dialog-inner{max-height:85vh;max-height:85dvh;overflow-y:auto;padding:clamp(1.75rem,4vw,3rem) clamp(1.25rem,4vw,2.75rem);text-align:left}
-    .modal-close{position:sticky;top:0;float:right;z-index:2;min-height:44px;padding:.6rem 1.1rem;border-radius:8px;border:1px solid #7d5616;border-top-color:#cfa248;background:#0f2216;color:#f2d58a;cursor:pointer;font-family:Cinzel,Georgia,serif;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-    .modal-close:hover,.modal-close:focus-visible{background:#183522}
+    .modal-close{position:sticky;top:0;float:right;z-index:2;min-height:44px;padding:.6rem 1.1rem;border-radius:8px;border:1px solid #b8923a;border-top-color:#f7e2a0;background:#0f2318;color:#f7e2a0;cursor:pointer;font-family:Cinzel,Georgia,serif;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .modal-close:hover,.modal-close:focus-visible{background:#18382a}
     .policy{font-size:1.02rem}.policy h2,.policy .meta{text-align:center}.policy h2{margin-bottom:1rem}
     .policy h3{margin-top:2rem;font-size:.95rem;letter-spacing:.08em}
     .policy ul{margin:0 0 1.2rem;padding-left:1.25rem}.policy li{margin-bottom:.55rem}
-    .policy a{color:#f2d58a;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-    .wire{margin:1.35rem 0 .35rem;padding:1.25rem;text-align:left;border-radius:12px;background:rgba(125,86,22,.16);border:1px solid #7d5616;border-left:4px solid #cfa248}
+    .policy a{color:#f7e2a0;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+    .wire{margin:1.35rem 0 .35rem;padding:1.25rem;text-align:left;border-radius:12px;background:rgba(184,146,58,.14);border:1px solid #b8923a;border-left:4px solid #e8c56b}
     .wire h3{font-size:.85rem;letter-spacing:.16em;margin:0 0 .7rem}
     .wire p{margin-bottom:0}
 
-    footer{padding:1.5rem 1.35rem 3.25rem;color:#cfa248;font-size:.98rem}
+    footer{padding:1.5rem 1.35rem 3.25rem;color:#e8c56b;font-size:.98rem}
     footer p{margin-bottom:.55rem}
-    footer .tag{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.15rem;color:#ede8de;font-style:italic;letter-spacing:.12em;margin:.65rem 0 .85rem}
-    footer .small{max-width:34em;margin:0 auto;font-size:.85rem;line-height:1.55;color:#b5ad9c}
-    :focus-visible{outline:2px solid #f2d58a;outline-offset:3px}
+    footer .tag{font-style:italic;color:#f8f6f0;letter-spacing:.12em;margin:.65rem 0 .85rem}
+    footer .small{max-width:34em;margin:0 auto;font-size:.85rem;line-height:1.55;color:#cfc9bc}
+    :focus-visible{outline:2px solid #f7e2a0;outline-offset:3px}
 
     @media(max-width:720px){
       header{padding:12px 10px 4px}
-      .brand{font-size:clamp(.78rem,3.6vw,1rem);letter-spacing:.14em}
+      .brand{font-size:clamp(.78rem,3.6vw,1rem);letter-spacing:.14em;padding-left:.14em}
       nav{gap:0 14px}
       nav a{font-size:.68rem;letter-spacing:.12em}
-      main section{padding:3.15rem 1.1rem}
-      hr.divider{margin:-1.55rem auto}
+      main section{padding:3.4rem 1.1rem}
+      hr.divider{margin:-1.7rem auto}
+      h2{margin-bottom:28px}
+      .steps{grid-template-columns:1fr;gap:20px}
+      .step{padding:28px 22px 26px}
       .form-grid{grid-template-columns:1fr}
       .actions{flex-direction:column;align-items:stretch}
       .actions .btn{width:100%}
+      .sig-name{font-size:2.25rem}
       dialog.privacy-dialog{width:calc(100vw - 1rem);max-height:calc(100dvh - 1rem)}
       .privacy-dialog-inner{max-height:calc(100dvh - 1rem);padding:1.25rem}
     }
@@ -163,9 +172,9 @@
     <div class="kicker">Our Foundation</div>
     <h2>Enduring Legacy</h2>
     <p class="question">Some things are made to outlast us.</p>
-    <p>A great watch does more than keep time. It marks the quiet milestones of a life, earned through discipline, worn through decades, and eventually passed down to the next wearer. An object built to endure across generations deserves to change hands with the same level of reverence.</p>
-    <p>That conviction is woven into our name. In Latin, <span class="inline-gold">Trinitas Aeterna</span> translates to <em class="gold-italic">Eternal Trinity</em>, a tribute to <em class="gold-italic">the Father, the Son, and the Holy Spirit</em>. It serves as the foundation of this house. Every relationship, acquisition, and transaction is guided by faith, integrity, and a commitment to transparency.</p>
-    <p>I&rsquo;m Christian Alexander, founder of <span class="inline-gold">Trinitas Aeterna Trading LLC</span>. I do not maintain a public storefront. Instead, I work privately with each client to source the exact timepiece you are looking for, with full transparency on condition and provenance.</p>
+    <p class="story">A great watch does more than keep time. It marks the quiet milestones of a life, earned through discipline, worn through decades, and eventually passed down to the next wearer. An object built to endure across generations deserves to change hands with the same level of reverence.</p>
+    <p class="story">That conviction is woven into our name. In Latin, <span class="inline-gold">Trinitas Aeterna</span> translates to <em class="gold-italic">Eternal Trinity</em>, a tribute to <em class="gold-italic">the Father, the Son, and the Holy Spirit</em>. It serves as the foundation of this house. Every relationship, acquisition, and transaction is guided by faith, integrity, and a commitment to transparency.</p>
+    <p class="story">I&rsquo;m Christian Alexander, founder of <span class="inline-gold">Trinitas Aeterna Trading LLC</span>. I do not maintain a public storefront. Instead, I work privately with each client to source the exact timepiece you are looking for, with full transparency on condition and provenance.</p>
     <p class="closing">Because some timepieces are not merely bought. They are pursued.</p>
     <div id="pursuit" class="ask plaque">
       <p class="question">&ldquo;What is the one watch you&rsquo;ve been pursuing that nobody else has been able to put on your wrist?&rdquo;</p>
@@ -185,15 +194,13 @@
 
   <section id="how-it-works"><div class="wrap">
     <h2>How It Works</h2>
-    <div class="showcase plaque">
-      <ol class="steps">
-        <li><strong>Define Your Pursuit.</strong> Share the brand, reference number, preferred production era, condition, box and papers preference, and target budget.</li>
-        <li><strong>Private Sourcing.</strong> I search private collections and trusted global networks to locate the exact timepiece on your behalf.</li>
-        <li><strong>Full Dossier Review.</strong> You examine high-resolution imagery, provenance records, and complete condition reports before making any commitment.</li>
-        <li><strong>Verification and Delivery.</strong> Each watch passes independent third-party authentication before insured, white-glove delivery to your wrist.</li>
-      </ol>
-      <a class="btn" href="#request">Request a Watch</a>
-    </div>
+    <ol class="steps">
+      <li class="step plaque"><span class="step-num" aria-hidden="true">1</span><h3 class="step-title">Define Your Pursuit</h3><p>Share the brand, reference number, preferred production era, condition, box and papers preference, and target budget.</p></li>
+      <li class="step plaque"><span class="step-num" aria-hidden="true">2</span><h3 class="step-title">Private Sourcing</h3><p>I search private collections and trusted global networks to locate the exact timepiece on your behalf.</p></li>
+      <li class="step plaque"><span class="step-num" aria-hidden="true">3</span><h3 class="step-title">Full Dossier Review</h3><p>You examine high-resolution imagery, provenance records, and complete condition reports before making any commitment.</p></li>
+      <li class="step plaque"><span class="step-num" aria-hidden="true">4</span><h3 class="step-title">Verification and Delivery</h3><p>Each watch passes independent third-party authentication before insured, white-glove delivery to your wrist.</p></li>
+    </ol>
+    <a class="btn" href="#request">Request a Watch</a>
   </div></section>
   <hr class="divider">
 
