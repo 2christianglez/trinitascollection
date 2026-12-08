@@ -12,10 +12,10 @@
   <meta property="og:description" content="Curated Horology &amp; Fine Timepieces.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://trinitascollection.com/">
-  <meta property="og:image" content="https://trinitascollection.com/LOGO.2026.jpg">
+  <meta property="og:image" content="https://trinitascollection.com/3LOGO.2026.png">
   <meta property="og:image:alt" content="Trinitas Aeterna Trading LLC logo">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="https://trinitascollection.com/LOGO.2026.jpg">
+  <meta name="twitter:image" content="https://trinitascollection.com/3LOGO.2026.png">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:#0a170f}
@@ -35,7 +35,7 @@
     hr.divider{max-width:96px;height:1px;margin:-47px auto;border:0;background:linear-gradient(90deg,rgba(232,197,107,0),#e8c56b 25%,#f7e2a0 50%,#e8c56b 75%,rgba(232,197,107,0));position:relative;z-index:1}
 
     main .hero{padding-top:48px;background:radial-gradient(ellipse 520px 440px at 50% 225px,#153020 0%,rgba(21,48,32,.6) 38%,#0a170f 80%),#0a170f}
-    .hero img{display:block;width:min(360px,80vw);margin:0 auto 1.5rem;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 64%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 11%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 64%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 11%,#000 88%,transparent 100%);mask-composite:intersect}
+    .hero img{display:block;width:min(360px,80vw);margin:0 auto 1.5rem;}
 
     .kicker{font-family:Georgia,"Times New Roman",serif;color:#e8c56b;font-size:.78rem;font-weight:600;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;margin-bottom:.9rem}
     h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.25;text-wrap:balance}
@@ -304,7 +304,6 @@
         -webkit-text-fill-color:transparent;
       }
     }
-    /* The original hero uses a soft, three-layer mask. Preserve it unchanged. */
     .card.plaque{
       max-width:42rem;
       padding:12px clamp(18px,5vw,48px) 24px;
@@ -316,10 +315,6 @@
     .card.plaque::before{inset:8px;border-color:rgba(197,168,104,.29)}
     .card .contact-logo{
       display:block;width:min(192px,72%);height:auto;margin:-5px auto -12px;
-      -webkit-mask-image:radial-gradient(ellipse 68% 68% at 50% 50%,#000 60%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 11%,#000 88%,transparent 100%);
-      -webkit-mask-composite:source-in;
-      mask-image:radial-gradient(ellipse 68% 68% at 50% 50%,#000 60%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 11%,#000 88%,transparent 100%);
-      mask-composite:intersect;
     }
     .card .sig-name{
       font-family:Georgia,"Times New Roman",serif;font-weight:500;
@@ -383,6 +378,65 @@
     /* Native fonts only; preserve the original gold finish. */
     .card .actions .btn.ghost:hover,.card .actions .btn.ghost:focus-visible{color:#211708;border-color:#fff0bd}
     @media (forced-colors:active){.brand,.hero-name,h2,.step-title,.sig-name,.sig-role{background:none!important;-webkit-text-fill-color:currentColor!important;filter:none!important}}
+
+    /* Targeted visual polish; no changes to site copy or behavior. */
+    :root{
+      --gold-face:linear-gradient(180deg,#fff0bb 0%,#f0d28a 24%,#dcb15e 51%,#f0cf83 70%,#b98132 100%);
+      --gold-button:linear-gradient(180deg,#fff0ba 0%,#f4da96 23%,#e7c16b 58%,#c99b43 89%,#b3812d 100%);
+    }
+    body{font-size:1.125rem;line-height:1.7;color:#f1eadb}
+    main p,main li,.policy p,.policy li,footer p,footer .small,.form-note,.response-note{font-size:1.125rem;line-height:1.7}
+    main section:not(.hero) .story,main section:not(.hero) p,.policy p,.policy li,footer .small{color:#f1eadb}
+    .policy{font-size:1.125rem}
+    main section:not(.hero) .question,main section:not(.hero) .closing{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.7;color:#f1d28d}
+    .hero-tag{font-size:1.125rem;line-height:1.7;letter-spacing:.14em}
+    .step p{font-size:1.125rem;line-height:1.7}
+    .hero .wrap{max-width:46rem}
+    
+    main .hero{background:radial-gradient(ellipse 420px 310px at 50% 220px,#14291d 0%,#102419 48%,#0a170f 100%),#0a170f}
+    .card.plaque{max-width:54rem;padding:16px clamp(18px,4vw,44px) 28px;
+      background:radial-gradient(ellipse 420px 260px at 50% 8%,#14291d 0%,transparent 90%),linear-gradient(180deg,#14291d 0%,#0e2418 55%,#091a11 100%);
+      border-color:#b79b60;border-top-color:#e9d29a;box-shadow:inset 0 1px 0 #e6ca8250,inset 0 -2px 0 #0007,0 22px 48px #0009}
+    .card .contact-logo{width:min(192px,72%);margin:0 auto -8px}
+    .card .sig-name{font-size:clamp(1.46rem,6.5vw,2.85rem);font-weight:600}
+    .card .sig-role{font-size:1.25rem}
+    #contact .card .card-intro{font-size:1.125rem;line-height:1.7;color:#f1d28d;margin:24px auto 28px;max-width:100%;text-shadow:0 1px 1px #0009}
+    .card-intro .quote-first,.card-intro .quote-rest{display:inline}
+    .card .sig-info{font-size:1.125rem;line-height:1.7}
+    .brand,h2,.step-title,.card .sig-name,.card .sig-role,.kicker{color:#e9c77e;text-shadow:none;filter:drop-shadow(0 1px 0 #80511f) drop-shadow(0 3px 2px #000a)}
+    @supports ((background-clip:text) or (-webkit-background-clip:text)){
+      .brand,h2,.step-title,.card .sig-name,.card .sig-role,.kicker{background:var(--gold-face);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    }
+    .btn,.privacy-button,.btn.ghost,.card .actions .btn,.card .actions .btn.ghost,.card .actions .btn:hover,.card .actions .btn:focus-visible,.btn.ghost:hover,.btn.ghost:focus-visible,.btn:hover,.btn:focus-visible,.privacy-button:hover,.privacy-button:focus-visible{
+      background:var(--gold-button);color:#211708;border:1px solid #eacb81;border-top-color:#fff2c2;border-bottom-color:#906321;
+      box-shadow:inset 0 2px 1px #fff9dddb,inset 0 -3px 1px #7e531b65,0 2px 0 #674719,0 8px 16px #0008;text-shadow:0 1px 0 #fff0b68c
+    }
+    .btn:active,.privacy-button:active,.card .actions .btn:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #50330973,0 1px 2px #0007}
+    .step-num{background:var(--gold-button);border-color:#e8cb86;border-top-color:#fff2c2;box-shadow:inset 0 2px 1px #fff9ddaa,inset 0 -3px 1px #79501e66,0 3px 0 #6b491d,0 6px 12px #0008}
+    .steps>.step,.steps>.step:nth-child(n){border-top-color:#e6cf91;box-shadow:inset 0 1px 0 #ffe8a42b,0 8px 18px #0005}
+    @media(max-width:720px){.card .sig-role{font-size:1rem}.card .contact-logo{width:min(180px,70%)}.hero-tag{letter-spacing:.08em}}
+    @media(forced-colors:active){.brand,h2,.step-title,.card .sig-name,.card .sig-role,.kicker{background:none!important;-webkit-text-fill-color:currentColor!important;filter:none!important}}
+
+    /* Final visual refinements: native fonts, seamless logos, raised gold. */
+    :root{
+      --gold-face:linear-gradient(180deg,#fff2c5 0%,#f4d58b 22%,#d6a74e 48%,#efce83 66%,#c69746 83%,#b17e32 100%);
+      --gold-button:linear-gradient(180deg,#fff1bf 0%,#f5dda0 16%,#eac974 48%,#d2a44e 80%,#b78835 97%,#9c7029 100%);
+    }
+    body{font-size:1.125rem;line-height:1.7}
+    #about .story,#authenticity .wrap>p,.policy p:not(.meta),.policy li,.showcase p,.step p,footer p,footer .small{font-size:1.125rem;line-height:1.7}
+    h1.hero-tag{font-size:1.125rem;font-weight:500;line-height:1.7;text-wrap:wrap}
+    .hero img,.card .contact-logo{
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+    }
+    main .hero{background:radial-gradient(ellipse 410px 310px at 50% 225px,#193223 0%,#11251a 50%,#0a170f 100%),#0a170f}
+    .card.plaque{background:radial-gradient(ellipse 300px 240px at 50% 110px,#193223 0%,transparent 100%),linear-gradient(180deg,#132b1e,#0d2317 55%,#091a11);border-top-color:#efd69a;border-bottom-color:#8e6a32}
+    .brand,h2,.step-title,.card .sig-name,.card .sig-role,.kicker{filter:drop-shadow(0 1px 0 #80551f) drop-shadow(0 2px 1px #442a10) drop-shadow(0 4px 3px #0009)}
+    .plaque,.steps>.step,.steps>.step:nth-child(n){border-top-color:#e8cd8d;border-bottom-color:#946d2f}
+    .btn,.privacy-button,.btn.ghost,.card .actions .btn,.card .actions .btn.ghost,.card .actions .btn:hover,.card .actions .btn:focus-visible,.btn.ghost:hover,.btn.ghost:focus-visible,.btn:hover,.btn:focus-visible,.privacy-button:hover,.privacy-button:focus-visible{
+      box-shadow:inset 0 2px 1px #fff8dcdf,inset 1px 0 0 #fff0ba70,inset -1px 0 0 #80521e50,inset 0 -3px 1px #80521e80,0 2px 0 #72501e,0 8px 16px #0008;
+    }
+    .btn:active,.privacy-button:active,.card .actions .btn:active{transform:translateY(2px);box-shadow:inset 0 2px 4px #50330973,0 1px 2px #0007}
+    @media(forced-colors:active){.brand,h2,.step-title,.card .sig-name,.card .sig-role,.kicker{filter:none!important;background:none!important;-webkit-text-fill-color:currentColor!important}}
   </style>
   <noscript><style>#request:not(.is-open),.request-divider:not(.is-open){display:block}</style></noscript>
 </head>
@@ -396,10 +450,8 @@
 
 <main>
   <section class="hero"><div class="wrap">
-    <img src="LOGO.2026.jpg" width="800" height="800" alt="Trinitas Aeterna Trading LLC logo" fetchpriority="high">
-    <div class="kicker">Welcome to</div>
-    <h1 class="hero-name">Trinitas Aeterna Trading LLC</h1>
-    <p class="hero-tag">Curated Horology &amp; Fine Timepieces</p>
+    <img src="3LOGO.2026.png" width="800" height="800" alt="Trinitas Aeterna Trading LLC logo" fetchpriority="high">
+    <h1 class="hero-tag">Curated Horology &amp; Fine Timepieces</h1>
     <a class="btn" href="#pursuit">Begin Your Pursuit</a>
   </div></section>
   <hr class="divider">
@@ -481,10 +533,10 @@
 
   <section id="contact">
     <div class="card plaque">
-      <img class="contact-logo" src="LOGO.2026.jpg" width="800" height="800" alt="Trinitas Aeterna Trading LLC" loading="lazy">
+      <img class="contact-logo" src="3LOGO.2026.png" width="800" height="800" alt="Trinitas Aeterna Trading LLC" loading="lazy">
       <div class="sig-name">Christian Alexander</div>
       <span class="sig-role">FOUNDER</span>
-      <p class="card-intro"><span class="quote-first">&ldquo;Have a particular timepiece in mind?</span><span class="quote-rest">Tell me what you are after. I review every request personally and reply directly within 24 hours.&rdquo;</span></p>
+      <p class="card-intro">Have a particular timepiece in mind?<br>&ldquo;Tell me what you are after.<br>I review every request personally and reply directly within 24 hours.&rdquo;</p>
       <div class="actions">
         <a class="btn" href="sms:+13106003351">Text</a>
         <a class="btn" href="mailto:Christian@TrinitasCollection.com?subject=The%20watch%20I%27m%20pursuing">Email</a>
