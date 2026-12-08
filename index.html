@@ -834,6 +834,55 @@
       #contact .card .actions .btn{background:ButtonFace!important;color:ButtonText!important;box-shadow:none!important}
     }
 
+    /* Brushed Pale Gold: authorized color-only refinement. */
+    #contact .card .card-intro,
+    #authenticity .wrap>p,
+    footer .tag,
+    footer .small{
+      color:#D6C299;
+    }
+
+    /* Copyright uses the same metallic gold face and shadow as navigation. */
+    footer>p:first-child{
+      color:#FFE8A3;
+      font-family:Georgia,"Times New Roman",serif;
+      font-weight:600;
+      letter-spacing:normal;
+      width:fit-content;
+      max-width:100%;
+      margin-inline:auto;
+      text-shadow:none;
+      filter:drop-shadow(0 1px 0 #70501b) drop-shadow(0 2px 3px rgba(0,0,0,.65));
+    }
+    footer>p:first-child .inline-gold{
+      color:inherit;
+      font-weight:inherit;
+      background:none;
+      -webkit-text-fill-color:inherit;
+      filter:none;
+      text-shadow:none;
+    }
+    @supports ((background-clip:text) or (-webkit-background-clip:text)){
+      footer>p:first-child{
+        background-image:var(--gold-face);
+        background-repeat:no-repeat;
+        background-position:center;
+        background-size:100% 100%;
+        -webkit-background-clip:text;
+        background-clip:text;
+        -webkit-text-fill-color:transparent;
+      }
+    }
+    @media(forced-colors:active){
+      footer>p:first-child,
+      footer>p:first-child .inline-gold{
+        background:none!important;
+        color:CanvasText!important;
+        -webkit-text-fill-color:currentColor!important;
+        filter:none!important;
+        text-shadow:none!important;
+      }
+    }
 </style>
   <noscript><style>#request:not(.is-open),.request-divider:not(.is-open){display:block}</style></noscript>
 </head>
