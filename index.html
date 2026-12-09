@@ -7,10 +7,8 @@
   <title>Trinitas Aeterna Trading LLC | Curated Horology &amp; Fine Timepieces</title>
   <meta name="description" content="Welcome to Trinitas Aeterna Trading LLC: curated horology and fine timepieces.">
   <meta name="theme-color" content="#0a170f">
-
   <link rel="icon" type="image/png" sizes="48x48" href="faviconLOGO2026.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-
   <meta property="og:title" content="Trinitas Aeterna Trading LLC">
   <meta property="og:description" content="Curated Horology &amp; Fine Timepieces.">
   <meta property="og:type" content="website">
@@ -21,2191 +19,2063 @@
   <meta name="twitter:image" content="https://trinitascollection.com/3LOGO.2026.png">
 
   <style>
-    /* =========================================================
-       TRINITAS AETERNA TRADING LLC
-       Private Horology — Interactive Maison
-       ========================================================= */
-
-    :root {
-      color-scheme: dark;
-      --bg: #0A170F;
-      --panel: #10271C;
-      --text: #F5E7C6;
-      --pale: #D6C299;
-      --gold: #E8C56B;
-      --line: #A98D50;
-      --hair: rgba(214,194,153,.24);
-
-      --metal: linear-gradient(
-        180deg,
-        #fff3cc 0%,
-        #e5c57c 35%,
-        #b89146 65%,
-        #f2d896 100%
-      );
-
-      --button: linear-gradient(
-        180deg,
-        #efdbab,
-        #d8b979 55%,
-        #c39a54
-      );
-
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: "Segoe UI", Arial, sans-serif;
-    }
-
-    /* Global foundation */
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      background: var(--bg);
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      font: 1.0625rem/1.65 var(--serif);
-      color: var(--pale);
-      background: radial-gradient(
-        ellipse at 50% 40%,
-        #193223 0%,
-        #102419 38%,
-        #0a170f 75%
-      );
-      text-align: center;
-    }
-
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select, textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    p {
-      margin: 0 0 1rem;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    h1, h2, h3 {
-      margin: 0;
-      font-weight: 500;
-      line-height: 1.25;
-      text-wrap: balance;
-      color: var(--gold);
-    }
-
-    :focus-visible {
-      outline: 2px solid #FFF2C2;
-      outline-offset: 4px;
-    }
-
-    ::selection {
-      background: #D6C299;
-      color: #0a170f;
-    }
-
-    /* Primary navigation */
-
-    header {
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--hair);
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0 clamp(10px,3vw,30px);
-      max-width: 900px;
-      margin: auto;
-    }
-
-    nav a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 0 6px;
-      font-size: .8rem;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--pale);
-      transition: color .18s;
-    }
-
-    nav a:hover,
-    nav a:focus-visible {
-      color: #FFF2C2;
-      text-decoration: underline;
-      text-underline-offset: 7px;
-    }
-
-    /* Single-screen landing */
-
-    main {
-      flex: 1;
-      display: grid;
-      place-items: center;
-      min-width: 0;
-      padding: clamp(24px,5vh,58px) 20px;
-    }
-
-    .hero .wrap {
-      max-width: 720px;
-      margin: auto;
-    }
-
-    .hero img {
-      width: min(280px,64vw,38svh);
-      margin: 0 auto 20px;
-      filter: drop-shadow(0 8px 18px #0006);
-    }
-
-    .hero-tag {
-      font-size: clamp(1rem,2.1vw,1.35rem);
-      font-weight: 500;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      line-height: 1.55;
-      color: var(--pale);
-      margin: 0 auto 24px;
-      max-width: 34em;
-    }
-
-    /* Restrained metallic gold buttons */
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      max-width: 100%;
-      padding: 12px 24px;
-      border: 1px solid #e7ce96;
-      border-radius: 5px;
-      background: var(--button);
-      color: #151b14;
-      font: 600 .78rem/1.4 var(--sans);
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      text-align: center;
-      box-shadow:
-        inset 0 1px 0 #fff1c4aa,
-        0 3px 8px #0003;
-      transition: filter .18s, transform .18s;
-    }
-
-    .btn:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    /* Footer */
-
-    footer {
-      border-top: 1px solid var(--hair);
-      padding: 17px 20px 22px;
-      color: var(--pale);
-      font-size: .84rem;
-      line-height: 1.55;
-    }
-
-    footer p {
-      margin: 0 0 4px;
-    }
-
-    footer > p:first-child {
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    footer .tag {
-      font-style: italic;
-      letter-spacing: .08em;
-    }
-
-    footer .small {
-      max-width: 50ch;
-      margin: 0 auto;
-      font-size: .79rem;
-    }
-
-    /* =========================================================
-       UNIVERSAL MODAL SYSTEM
-       ========================================================= */
-
-    .view {
-      width: min(760px,calc(100% - 40px));
-      max-width: none;
-      max-height: min(86vh,840px);
-      max-height: min(86dvh,840px);
-      margin: auto;
-      padding: 0;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: linear-gradient(
-        160deg,
-        #152e20,
-        var(--panel) 38%,
-        #0b1c13
-      );
-      color: var(--pale);
-      box-shadow: 0 24px 80px #0009;
-      overflow: hidden;
-      text-align: center;
-    }
-
-    .view.wide {
-      width: min(880px,calc(100% - 40px));
-    }
-
-    .portal .view:not([open]) {
-      display: none;
-    }
-
-    .portal .view[open] {
-      display: flex;
-      flex-direction: column;
-      animation: panel-in .22s ease both;
-    }
-
-    .view::backdrop {
-      background: rgba(3,10,6,.78);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      animation: backdrop-in .22s ease both;
-    }
-
-    .portal .view[open].closing {
-      animation: panel-out .18s ease both;
-    }
-
-    .view.closing::backdrop {
-      animation: backdrop-out .18s ease both;
-    }
-
-    @keyframes panel-in {
-      from {
-        opacity: 0;
-        transform: translateY(7px);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    @keyframes panel-out {
-      to {
-        opacity: 0;
-        transform: translateY(5px);
-      }
-    }
-
-    @keyframes backdrop-in {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes backdrop-out {
-      to { opacity: 0; }
-    }
-
-    .panel-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 18px;
-      border-bottom: 1px solid var(--hair);
-      background: #102419;
-      flex: none;
-    }
-
-    .panel-label {
-      font: 600 .72rem/1.4 var(--sans);
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      color: var(--pale);
-      text-align: left;
-    }
-
-    .modal-close {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 10px;
-      border: 1px solid transparent;
-      border-radius: 5px;
-      background: transparent;
-      color: var(--pale);
-      font: 500 .85rem/1 var(--sans);
+    :root{
+      color-scheme:dark;
+      --bg:#0A170F;
+      --panel:#10271C;
+      --text:#F5E7C6;
+      --pale:#D6C299;
+      --gold:#E8C56B;
+      --line:#A98D50;
+      --hair:rgba(214,194,153,.24);
+      --metal:linear-gradient(180deg,#fff3cc 0%,#e5c57c 35%,#b89146 65%,#f2d896 100%);
+      --button:linear-gradient(180deg,#efdbab,#d8b979 55%,#c39a54);
+      --serif:Georgia,"Times New Roman",serif;
+      --sans:"Segoe UI",Arial,sans-serif
+    }
+
+    *,*::before,*::after{box-sizing:border-box}
+    html{background:var(--bg);-webkit-text-size-adjust:100%}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      min-height:100svh;
+      display:flex;
+      flex-direction:column;
+      font:1.0625rem/1.65 var(--serif);
+      color:var(--pale);
+      background:radial-gradient(ellipse at 50% 40%,#193223 0%,#102419 38%,#0a170f 75%);
+      text-align:center
+    }
+
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    p{margin:0 0 1rem}
+    p:last-child{margin-bottom:0}
+    h1,h2,h3{margin:0;font-weight:500;line-height:1.25;text-wrap:balance;color:var(--gold)}
+    :focus-visible{outline:2px solid #FFF2C2;outline-offset:4px}
+    ::selection{background:#D6C299;color:#0a170f}
+
+    header{padding:14px 20px;border-bottom:1px solid var(--hair)}
+
+    nav{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:0 clamp(10px,3vw,30px);
+      max-width:900px;
+      margin:auto
+    }
+
+    nav a{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:44px;
+      padding:0 6px;
+      font-size:.8rem;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--pale);
+      transition:color .18s
+    }
+
+    nav a:hover,nav a:focus-visible{
+      color:#FFF2C2;
+      text-decoration:underline;
+      text-underline-offset:7px
+    }
+
+    main{
+      flex:1;
+      display:grid;
+      place-items:center;
+      min-width:0;
+      padding:clamp(24px,5vh,58px) 20px
+    }
+
+    .hero .wrap{max-width:720px;margin:auto}
+
+    .hero img{
+      width:min(280px,64vw,38svh);
+      margin:0 auto 20px;
+      filter:drop-shadow(0 8px 18px #0006)
+    }
+
+    .hero-tag{
+      font-size:clamp(1rem,2.1vw,1.35rem);
+      font-weight:500;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      line-height:1.55;
+      color:var(--pale);
+      margin:0 auto 24px;
+      max-width:34em
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:44px;
+      max-width:100%;
+      padding:12px 24px;
+      border:1px solid #e7ce96;
+      border-radius:5px;
+      background:var(--button);
+      color:#151b14;
+      font:600 .78rem/1.4 var(--sans);
+      letter-spacing:.09em;
+      text-transform:uppercase;
+      text-align:center;
+      box-shadow:inset 0 1px 0 #fff1c4aa,0 3px 8px #0003;
+      transition:filter .18s,transform .18s
+    }
+
+    .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .btn:active{transform:translateY(1px)}
+
+    footer{
+      border-top:1px solid var(--hair);
+      padding:17px 20px 22px;
+      color:var(--pale);
+      font-size:.84rem;
+      line-height:1.55
+    }
+
+    footer p{margin:0 0 4px}
+    footer>p:first-child{color:var(--gold);font-weight:600}
+    footer .tag{font-style:italic;letter-spacing:.08em}
+    footer .small{max-width:50ch;margin:0 auto;font-size:.79rem}
+
+    /* All content panels use the same native modal system. */
+
+    .view{
+      width:min(760px,calc(100% - 40px));
+      max-width:none;
+      max-height:min(86vh,840px);
+      max-height:min(86dvh,840px);
+      margin:auto;
+      padding:0;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:linear-gradient(160deg,#152e20,var(--panel) 38%,#0b1c13);
+      color:var(--pale);
+      box-shadow:0 24px 80px #0009;
+      overflow:hidden;
+      text-align:center
+    }
+
+    .view.wide{width:min(880px,calc(100% - 40px))}
+    .portal .view:not([open]){display:none}
+    .portal .view[open]{display:flex;flex-direction:column;animation:panel-in .22s ease both}
+
+    .view::backdrop{
+      background:rgba(3,10,6,.78);
+      backdrop-filter:blur(6px);
+      -webkit-backdrop-filter:blur(6px);
+      animation:backdrop-in .22s ease both
     }
 
-    .modal-close:hover {
-      border-color: var(--hair);
-      color: #fff2c2;
-    }
-
-    .modal-close span {
-      font-size: 1.4rem;
-      line-height: 1;
-    }
-
-    .panel-body {
-      min-height: 0;
-      overflow: auto;
-      overscroll-behavior: contain;
-      scrollbar-color: #a98d50 #102419;
-      padding: clamp(22px,4vw,38px);
-      scroll-padding: 16px;
-    }
-
-    .panel-body section {
-      width: 100%;
-      min-width: 0;
-    }
-
-    .wrap {
-      width: 100%;
-      max-width: 640px;
-      margin: auto;
-    }
-
-    .wide .wrap {
-      max-width: 760px;
-    }
-
-    .panel-body h2 {
-      font-size: clamp(1.55rem,3vw,2rem);
-      letter-spacing: .055em;
-      margin: 0 0 22px;
-    }
-
-    .panel-body h3 {
-      font-size: 1.1rem;
-    }
-
-    .kicker {
-      font: 600 .72rem/1.5 var(--sans);
-      letter-spacing: .2em;
-      text-transform: uppercase;
-      color: var(--pale);
-      margin-bottom: 9px;
-    }
-
-    html.modal-open,
-    html.modal-open body {
-      overflow: hidden;
-    }
-
-    /* Editorial typography */
-
-    .inline-gold,
-    .gold-italic,
-    .policy strong {
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .question,
-    .closing {
-      font-style: italic;
-      color: var(--gold);
-      font-size: clamp(1.18rem,2.5vw,1.42rem);
-      line-height: 1.5;
-    }
-
-    .closing {
-      margin-top: 22px;
-    }
-
-    .founder-introduction {
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--hair);
-      margin-bottom: 20px;
-    }
-
-    .story {
-      text-align: left;
-    }
-
-    .founder-introduction .story {
-      margin: 0;
-    }
-
-    .ask,
-    .showcase {
-      max-width: 610px;
-      margin: auto;
-    }
-
-    .ask .question {
-      margin-bottom: 24px;
-    }
-
-    .pursuit-line {
-      display: block;
-    }
-
-    .showcase p,
-    #authenticity p {
-      margin-bottom: 22px;
-    }
-
-    /* Four-step private sourcing process */
-
-    .steps {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 12px;
-      margin: 0 0 24px;
-      padding: 0;
-      text-align: left;
-    }
-
-    .step {
-      min-width: 0;
-      padding: 18px;
-      border: 1px solid var(--hair);
-      border-radius: 7px;
-      background: #0c2117;
-    }
-
-    .step-num {
-      display: grid;
-      place-items: center;
-      width: 32px;
-      height: 32px;
-      margin-bottom: 11px;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      color: var(--gold);
-      font-size: .95rem;
-    }
-
-    .step-title {
-      margin-bottom: 8px;
-    }
-
-    .step p {
-      font-size: 1rem;
-      line-height: 1.55;
-      margin: 0;
-    }
-
-    /* =========================================================
-       PRIVATE REQUEST FORM
-       ========================================================= */
-
-    .form-intro {
-      max-width: 62ch;
-      margin: 0 auto 22px;
-    }
-
-    .request-form {
-      text-align: left;
-    }
-
-    .request-form fieldset {
-      border: 0;
-      padding: 0;
-      margin: 0;
-      min-width: 0;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 14px 16px;
-    }
-
-    .form-subheading {
-      grid-column: 1/-1;
-      color: var(--gold);
-      font: 600 .8rem/1.4 var(--sans);
-      letter-spacing: .11em;
-      text-transform: uppercase;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--hair);
-    }
-
-    .form-subheading:first-child {
-      padding-top: 0;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      gap: 5px;
-    }
-
-    .field.full {
-      grid-column: 1/-1;
-    }
-
-    .field label {
-      font: 500 .84rem/1.4 var(--sans);
-      color: var(--pale);
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      min-width: 0;
-      min-height: 44px;
-      border: 1px solid #a98d5080;
-      border-radius: 5px;
-      background: #091a12;
-      color: var(--text);
-      padding: 10px 12px;
-      font: 16px/1.4 var(--sans);
-    }
-
-    .field input::placeholder,
-    .field textarea::placeholder {
-      color: #bcae91;
-      opacity: 1;
-    }
-
-    .field select option {
-      background: #0c2117;
-      color: var(--text);
-    }
-
-    .field textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
-
-    .field [aria-invalid="true"] {
-      border-color: #f2a18a;
-    }
-
-    .form-alert {
-      display: none;
-      margin: 14px 0 0;
-      padding: 10px 12px;
-      border: 1px solid #f2a18a;
-      border-radius: 5px;
-      color: #ffd0c4;
-      background: #38251d;
-    }
-
-    .form-alert.show {
-      display: block;
-    }
-
-    .response-note,
-    .form-note {
-      font-size: .9rem;
-      text-align: center;
-      color: var(--pale);
-      margin: 16px auto 0;
-      max-width: 66ch;
-    }
-
-    .form-note a {
-      text-decoration: underline;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin: 16px auto 0;
-    }
-
-    .request-form .actions .btn {
-      flex: 1 1 155px;
-    }
-
-    /* =========================================================
-       FOUNDER CONTACT PANEL
-       Original founder identity and metallic gold preserved.
-       ========================================================= */
-
-    .card {
-      max-width: 680px;
-      margin: auto;
-    }
+    .portal .view[open].closing{animation:panel-out .18s ease both}
+    .view.closing::backdrop{animation:backdrop-out .18s ease both}
 
-    .contact-logo {
-      width: min(155px,45vw);
-      margin: 0 auto 12px;
+    @keyframes panel-in{
+      from{opacity:0;transform:translateY(7px)}
+      to{opacity:1;transform:none}
     }
 
-    .sig-name {
-      font: 700 clamp(1.55rem,4.2vw,2.125rem)/1.15 var(--serif);
-      letter-spacing: .012em;
-      margin: 0 auto 12px;
-      color: #E5C57C;
+    @keyframes panel-out{
+      to{opacity:0;transform:translateY(5px)}
     }
 
-    .sig-role {
-      display: block;
-      font: 600 1.125rem/1.3 var(--serif);
-      letter-spacing: .18em;
-      margin: 0 auto 20px;
-      color: #E5C57C;
+    @keyframes backdrop-in{
+      from{opacity:0}
+      to{opacity:1}
     }
+
+    @keyframes backdrop-out{
+      to{opacity:0}
+    }
+
+    .panel-bar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:10px 18px;
+      border-bottom:1px solid var(--hair);
+      background:#102419;
+      flex:none
+    }
 
-    @supports (background-clip:text) or (-webkit-background-clip:text) {
-      .sig-name,
-      .sig-role {
-        width: fit-content;
-        max-width: 100%;
-        background: var(--metal);
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        filter:
-          drop-shadow(0 1px 0 #765321)
-          drop-shadow(0 2px 3px #000a);
+    .panel-label{
+      font:600 .72rem/1.4 var(--sans);
+      letter-spacing:.15em;
+      text-transform:uppercase;
+      color:var(--pale);
+      text-align:left
+    }
+
+    .modal-close{
+      min-height:44px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border:1px solid transparent;
+      border-radius:5px;
+      background:transparent;
+      color:var(--pale);
+      font:500 .85rem/1 var(--sans)
+    }
+
+    .modal-close:hover{border-color:var(--hair);color:#fff2c2}
+    .modal-close span{font-size:1.4rem;line-height:1}
+
+    .panel-body{
+      min-height:0;
+      overflow:auto;
+      overscroll-behavior:contain;
+      scrollbar-color:#a98d50 #102419;
+      padding:clamp(22px,4vw,38px);
+      scroll-padding:16px
+    }
+
+    .panel-body section{width:100%;min-width:0}
+    .wrap{width:100%;max-width:640px;margin:auto}
+    .wide .wrap{max-width:760px}
+
+    .panel-body h2{
+      font-size:clamp(1.55rem,3vw,2rem);
+      letter-spacing:.055em;
+      margin:0 0 22px
+    }
+
+    .panel-body h3{font-size:1.1rem}
+
+    .kicker{
+      font:600 .72rem/1.5 var(--sans);
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      color:var(--pale);
+      margin-bottom:9px
+    }
+
+    .inline-gold,.gold-italic,.policy strong{
+      color:var(--gold);
+      font-weight:600
+    }
+
+    .question,.closing{
+      font-style:italic;
+      color:var(--gold);
+      font-size:clamp(1.18rem,2.5vw,1.42rem);
+      line-height:1.5
+    }
+
+    .closing{margin-top:22px}
+
+    .founder-introduction{
+      padding-bottom:16px;
+      border-bottom:1px solid var(--hair);
+      margin-bottom:20px
+    }
+
+    .story{text-align:left}
+    .founder-introduction .story{margin:0}
+    .ask,.showcase{max-width:610px;margin:auto}
+    .ask .question{margin-bottom:24px}
+    .pursuit-line{display:block}
+    .showcase p{margin-bottom:22px}
+    #authenticity p{margin-bottom:22px}
+
+    .steps{
+      list-style:none;
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      margin:0 0 24px;
+      padding:0;
+      text-align:left
+    }
+
+    .step{
+      min-width:0;
+      padding:18px;
+      border:1px solid var(--hair);
+      border-radius:7px;
+      background:#0c2117
+    }
+
+    .step-num{
+      display:grid;
+      place-items:center;
+      width:32px;
+      height:32px;
+      margin-bottom:11px;
+      border:1px solid var(--line);
+      border-radius:50%;
+      color:var(--gold);
+      font-size:.95rem
+    }
+
+    .step-title{margin-bottom:8px}
+    .step p{font-size:1rem;line-height:1.55;margin:0}
+    .form-intro{max-width:62ch;margin:0 auto 22px}
+    .request-form{text-align:left}
+    .request-form fieldset{border:0;padding:0;margin:0;min-width:0}
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px 16px
+    }
+
+    .form-subheading{
+      grid-column:1/-1;
+      color:var(--gold);
+      font:600 .8rem/1.4 var(--sans);
+      letter-spacing:.11em;
+      text-transform:uppercase;
+      padding:8px 0;
+      border-bottom:1px solid var(--hair)
+    }
+
+    .form-subheading:first-child{padding-top:0}
+    .field{display:flex;flex-direction:column;min-width:0;gap:5px}
+    .field.full{grid-column:1/-1}
+    .field label{font:500 .84rem/1.4 var(--sans);color:var(--pale)}
+
+    .field input,.field select,.field textarea{
+      width:100%;
+      min-width:0;
+      min-height:44px;
+      border:1px solid #a98d5080;
+      border-radius:5px;
+      background:#091a12;
+      color:var(--text);
+      padding:10px 12px;
+      font:16px/1.4 var(--sans)
+    }
+
+    .field input::placeholder,.field textarea::placeholder{color:#bcae91;opacity:1}
+    .field select option{background:#0c2117;color:var(--text)}
+    .field textarea{min-height:90px;resize:vertical}
+    .field [aria-invalid="true"]{border-color:#f2a18a}
+
+    .form-alert{
+      display:none;
+      margin:14px 0 0;
+      padding:10px 12px;
+      border:1px solid #f2a18a;
+      border-radius:5px;
+      color:#ffd0c4;
+      background:#38251d
+    }
+
+    .form-alert.show{display:block}
+
+    .response-note,.form-note{
+      font-size:.9rem;
+      text-align:center;
+      color:var(--pale);
+      margin:16px auto 0;
+      max-width:66ch
+    }
+
+    .form-note a{text-decoration:underline}
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:10px;
+      margin:16px auto 0
+    }
+
+    .request-form .actions .btn{flex:1 1 155px}
+
+    /* Preserve Christian Alexander and FOUNDER metallic signature. */
+
+    .card{max-width:680px;margin:auto}
+    .contact-logo{width:min(155px,45vw);margin:0 auto 12px}
+
+    .sig-name{
+      font:700 clamp(1.55rem,4.2vw,2.125rem)/1.15 var(--serif);
+      letter-spacing:.012em;
+      margin:0 auto 12px;
+      color:#E5C57C
+    }
+
+    .sig-role{
+      display:block;
+      font:600 1.125rem/1.3 var(--serif);
+      letter-spacing:.18em;
+      margin:0 auto 20px;
+      color:#E5C57C
+    }
+
+    @supports (background-clip:text) or (-webkit-background-clip:text){
+      .sig-name,.sig-role{
+        width:fit-content;
+        max-width:100%;
+        background:var(--metal);
+        background-clip:text;
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+        filter:drop-shadow(0 1px 0 #765321) drop-shadow(0 2px 3px #000a)
       }
     }
 
-    #contact .founder-headline {
-      font-size: clamp(1.35rem,3vw,1.75rem);
-      letter-spacing: 0;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: #E6C882;
+    #contact .founder-headline{
+      font-size:clamp(1.35rem,3vw,1.75rem);
+      letter-spacing:0;
+      font-weight:700;
+      margin-bottom:10px;
+      color:#E6C882
     }
 
-    #contact .card-intro {
-      font: 1.0625rem/1.6 var(--sans);
-      color: var(--pale);
-      max-width: 58ch;
-      margin: 0 auto 20px;
+    #contact .card-intro{
+      font:1.0625rem/1.6 var(--sans);
+      color:var(--pale);
+      max-width:58ch;
+      margin:0 auto 20px
     }
 
-    #contact .actions {
-      max-width: 500px;
-      margin: 0 auto 18px;
-      gap: 10px;
+    #contact .actions{max-width:500px;margin:0 auto 18px;gap:10px}
+
+    #contact .actions .btn{
+      flex:1 1 100px;
+      letter-spacing:0;
+      text-transform:none;
+      font-size:.95rem
     }
 
-    #contact .actions .btn {
-      flex: 1 1 100px;
-      letter-spacing: 0;
-      text-transform: none;
-      font-size: .95rem;
+    #contact .sig-info{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      align-items:center;
+      gap:5px 12px;
+      font:1rem/1.6 var(--sans);
+      color:var(--pale);
+      overflow-wrap:anywhere
     }
 
-    #contact .sig-info {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 5px 12px;
-      font: 1rem/1.6 var(--sans);
-      color: var(--pale);
-      overflow-wrap: anywhere;
+    #contact .sig-info a{color:var(--pale)}
+    #contact .sig-info a:hover{text-decoration:underline;text-underline-offset:4px}
+    .contact-separator{color:var(--line)}
+
+    .policy{
+      text-align:left;
+      font-size:1rem;
+      line-height:1.7;
+      max-width:70ch;
+      margin:auto
     }
 
-    #contact .sig-info a {
-      color: var(--pale);
+    .policy h2,.policy .meta,.privacy-intro{text-align:center}
+    .policy .meta{margin-bottom:5px}
+    .policy h3{font-size:1.06rem;margin:24px 0 10px}
+    .policy ul{padding-left:22px;margin:0 0 16px}
+    .policy li{margin-bottom:7px}
+
+    .policy a{
+      color:var(--gold);
+      text-decoration:underline;
+      text-underline-offset:3px;
+      overflow-wrap:anywhere
     }
 
-    #contact .sig-info a:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
+    .wire{
+      margin:22px 0;
+      padding:16px;
+      border:1px solid var(--line);
+      border-left:3px solid var(--gold);
+      border-radius:5px;
+      background:#b8923a12
     }
 
-    .contact-separator {
-      color: var(--line);
+    .wire h3{margin:0 0 8px}
+    .privacy-intro{margin:0 auto 18px}
+    html.modal-open{overflow:hidden}
+    html.modal-open body{overflow:hidden}
+
+    /* Progressive fallback: all content remains readable without dialog support or JS. */
+
+    html:not(.portal) .view{
+      position:static;
+      display:block;
+      max-height:none;
+      width:min(880px,calc(100% - 32px));
+      margin:20px auto
     }
 
-    /* =========================================================
-       PRIVACY POLICY AND WIRE TRANSFER SAFETY
-       ========================================================= */
+    html:not(.portal) .panel-body{overflow:visible}
+    html:not(.portal) .panel-bar{display:none}
 
-    .policy {
-      text-align: left;
-      font-size: 1rem;
-      line-height: 1.7;
-      max-width: 70ch;
-      margin: auto;
+    @media(max-width:600px){
+      header{padding:7px 10px}
+      nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px}
+      nav a{font-size:.74rem;letter-spacing:.08em}
+      main{padding:22px 16px}
+      .hero-tag{letter-spacing:.09em}
+      .view,.view.wide{width:calc(100% - 20px);max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+      .panel-bar{padding:7px 12px}
+      .panel-body{padding:22px 18px}
+      .steps,.form-grid{grid-template-columns:1fr}
+      .step{padding:16px}
+      .sig-role{font-size:1rem}
+      .contact-separator{display:none}
+      #contact .sig-info{flex-direction:column;gap:4px}
+      .request-form .actions .btn{flex-basis:100%}
+      footer{padding:13px 14px 17px}
     }
 
-    .policy h2,
-    .policy .meta,
-    .privacy-intro {
-      text-align: center;
+    @media(max-width:360px){
+      #contact .actions .btn{flex-basis:100%}
+      .hero-tag{font-size:.95rem}
+      nav a{font-size:.69rem}
     }
 
-    .policy .meta {
-      margin-bottom: 5px;
+    @media(max-height:650px){
+      main{padding:16px 16px}
+      .hero img{width:min(220px,55vw,30svh);margin-bottom:12px}
+      .hero-tag{margin-bottom:16px}
+      footer{padding:10px 14px 12px}
     }
 
-    .policy h3 {
-      font-size: 1.06rem;
-      margin: 24px 0 10px;
+    @media(max-height:450px){
+      header{padding:2px 12px}
+      main{padding:10px 14px}
+      .hero img{width:min(145px,40vw,26svh);margin-bottom:8px}
+      .hero-tag{margin-bottom:10px;font-size:.95rem}
+      footer{padding:7px 12px;font-size:.78rem}
+      footer .small{font-size:.72rem}
     }
 
-    .policy ul {
-      padding-left: 22px;
-      margin: 0 0 16px;
-    }
-
-    .policy li {
-      margin-bottom: 7px;
-    }
-
-    .policy a {
-      color: var(--gold);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .wire {
-      margin: 22px 0;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--gold);
-      border-radius: 5px;
-      background: #b8923a12;
-    }
-
-    .wire h3 {
-      margin: 0 0 8px;
-    }
-
-    .privacy-intro {
-      margin: 0 auto 18px;
-    }
-
-    /* Progressive fallback without JavaScript or dialog support */
-
-    html:not(.portal) .view {
-      position: static;
-      display: block;
-      max-height: none;
-      width: min(880px,calc(100% - 32px));
-      margin: 20px auto;
-    }
-
-    html:not(.portal) .panel-body {
-      overflow: visible;
-    }
-
-    html:not(.portal) .panel-bar {
-      display: none;
-    }
-
-    /* =========================================================
-       RESPONSIVE LAYOUT
-       ========================================================= */
-
-    @media (max-width:600px) {
-      header {
-        padding: 7px 10px;
-      }
-
-      nav {
-        display: grid;
-        grid-template-columns: repeat(3,minmax(0,1fr));
-        gap: 0 4px;
-      }
-
-      nav a {
-        font-size: .74rem;
-        letter-spacing: .08em;
-      }
-
-      main {
-        padding: 22px 16px;
-      }
-
-      .hero-tag {
-        letter-spacing: .09em;
-      }
-
-      .view,
-      .view.wide {
-        width: calc(100% - 20px);
-        max-height: calc(100vh - 20px);
-        max-height: calc(100dvh - 20px);
-      }
-
-      .panel-bar {
-        padding: 7px 12px;
-      }
-
-      .panel-body {
-        padding: 22px 18px;
-      }
-
-      .steps,
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .step {
-        padding: 16px;
-      }
-
-      .sig-role {
-        font-size: 1rem;
-      }
-
-      .contact-separator {
-        display: none;
-      }
-
-      #contact .sig-info {
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .request-form .actions .btn {
-        flex-basis: 100%;
-      }
-
-      footer {
-        padding: 13px 14px 17px;
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+        scroll-behavior:auto!important
       }
     }
 
-    @media (max-width:360px) {
-      #contact .actions .btn {
-        flex-basis: 100%;
-      }
-
-      .hero-tag {
-        font-size: .95rem;
-      }
-
-      nav a {
-        font-size: .69rem;
-      }
+    @media(forced-colors:active){
+      .sig-name,.sig-role{background:none;-webkit-text-fill-color:currentColor;filter:none}
+      .btn{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}
+      .view{border:1px solid CanvasText}
     }
 
-    @media (max-height:650px) {
-      main {
-        padding: 16px 16px;
-      }
+    /* Targeted fit and consultation refinements. No changes to brand assets. */
 
-      .hero img {
-        width: min(220px,55vw,30svh);
-        margin-bottom: 12px;
-      }
+    [hidden]{display:none!important}
 
-      .hero-tag {
-        margin-bottom: 16px;
-      }
-
-      footer {
-        padding: 10px 14px 12px;
-      }
+    .view{
+      position:fixed;
+      inset:0;
+      max-height:calc(100vh - 24px);
+      max-height:calc(100dvh - 24px)
     }
 
-    @media (max-height:450px) {
-      header {
-        padding: 2px 12px;
-      }
+    .panel-bar{padding:3px 16px;min-height:51px}
+    .panel-leading{display:flex;align-items:center;gap:13px;min-width:0}
+    .panel-body{padding:22px 28px;scrollbar-width:thin}
+    .panel-body h2{margin-bottom:14px}
 
-      main {
-        padding: 10px 14px;
-      }
-
-      .hero img {
-        width: min(145px,40vw,26svh);
-        margin-bottom: 8px;
-      }
-
-      .hero-tag {
-        margin-bottom: 10px;
-        font-size: .95rem;
-      }
-
-      footer {
-        padding: 7px 12px;
-        font-size: .78rem;
-      }
-
-      footer .small {
-        font-size: .72rem;
-      }
+    .quiet{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:44px;
+      padding:7px 12px;
+      border:0;
+      background:transparent;
+      color:var(--pale);
+      font:500 .83rem/1.3 var(--sans);
+      text-decoration:underline;
+      text-underline-offset:4px;
+      cursor:pointer
     }
 
-    /* Accessibility */
+    .quiet:hover{color:#fff2c2}
+    .quiet:disabled{opacity:.45;cursor:default}
+    .resume-row{margin-top:5px}
+    .resume-row .quiet{font-size:.78rem}
 
-    @media (prefers-reduced-motion:reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
-      }
+    .panel-back{
+      padding:4px 8px;
+      text-decoration:none;
+      border-right:1px solid var(--hair);
+      border-radius:0
     }
 
-    @media (forced-colors:active) {
-      .sig-name,
-      .sig-role {
-        background: none;
-        -webkit-text-fill-color: currentColor;
-        filter: none;
+    .journey-actions{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:center;
+      gap:4px 12px;
+      margin-top:12px
+    }
+
+    .browse-note{
+      font:.82rem/1.4 var(--sans);
+      color:var(--pale);
+      margin:12px auto 0
+    }
+
+    #view-how-it-works{width:min(960px,calc(100% - 24px))}
+    #how-it-works .wrap{max-width:900px}
+    #how-it-works .steps{gap:10px;margin-bottom:10px}
+    #how-it-works .step{padding:13px 16px;text-align:left}
+
+    #how-it-works .step-num{
+      float:left;
+      width:27px;
+      height:27px;
+      margin:0 9px 4px 0;
+      font-size:.85rem
+    }
+
+    #how-it-works .step-title{font-size:1.06rem;line-height:1.35;margin:3px 0 10px}
+    #how-it-works .step p{clear:both;font-size:1rem;line-height:1.45}
+    .process-pager,.form-tabs,.compact-intro{display:none}
+
+    #view-request{width:min(1060px,calc(100% - 24px))}
+    #view-request .panel-body{padding:14px 24px 16px}
+    #request .wrap{max-width:1000px}
+    #request h2{margin:0 0 6px;font-size:clamp(1.5rem,2.7vw,1.9rem)}
+    .form-intro{max-width:95ch;margin:0 auto 4px;font-size:.94rem;line-height:1.4}
+    .optional-note{font:.88rem/1.4 var(--sans);margin:0 auto 8px;color:var(--pale)}
+    .optional-note a{text-decoration:underline;text-underline-offset:3px;color:var(--gold)}
+
+    .form-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:7px 12px}
+    .form-grid .field{grid-column:span 4;gap:3px}
+    .form-grid .field.client-page{grid-column:span 3}
+    .form-grid .field.full{grid-column:1/-1}
+    .form-subheading{font-size:.73rem;padding:3px 0;line-height:1.25}
+    .preference-heading{display:none}
+    .field label{font-size:.79rem;line-height:1.25}
+    .field input,.field select,.field textarea{min-height:44px;padding:8px 9px;font-size:16px}
+    .field textarea{min-height:48px;height:48px}
+    #request .actions{margin:8px auto 0;gap:8px}
+    #request .actions .btn{padding:8px 12px}
+    .response-note,.form-note{max-width:100%;margin:7px auto 0;font-size:.82rem;line-height:1.4}
+    .form-alert{margin:6px 0 0;padding:5px 8px;font-size:.85rem}
+
+    #view-contact .panel-body{padding:18px 26px 22px}
+    #contact .contact-logo{width:min(108px,30vw,19dvh);margin:0 auto 8px}
+    #contact .sig-name{margin-bottom:8px}
+    #contact .sig-role{margin-bottom:14px}
+    #contact .founder-headline{margin-bottom:9px}
+
+    #contact .card-intro{
+      max-width:64ch;
+      margin:0 auto 14px;
+      font-size:1rem;
+      line-height:1.5
+    }
+
+    #contact .actions{max-width:500px;gap:14px;margin-bottom:14px}
+
+    #contact .actions .btn{
+      background:transparent;
+      border:1px solid #a98d50;
+      color:var(--pale);
+      box-shadow:none;
+      border-radius:3px;
+      font-weight:500;
+      font-size:.93rem;
+      min-height:44px;
+      padding:8px 12px
+    }
+
+    #contact .actions .btn:hover{
+      background:#d6c29914;
+      border-color:var(--pale);
+      filter:none
+    }
+
+    #contact .sig-info,#contact .sig-info a{color:#D6C299}
+
+    .wire{
+      padding:18px 20px;
+      background:#d6c2990c;
+      border-left:3px solid var(--gold)
+    }
+
+    .wire h3{
+      font-size:1.3rem;
+      font-weight:700;
+      color:#FFE8A3;
+      margin-bottom:10px
+    }
+
+    .wire p{font-size:1.125rem;line-height:1.65;color:#F5E7C6}
+    .wire a{font-weight:700;color:#FFE8A3}
+
+    .email-instructions{font-size:1rem;line-height:1.5;margin-bottom:12px}
+    .email-recipient{overflow-wrap:anywhere;font:.92rem/1.4 var(--sans);margin-bottom:10px}
+    .email-options{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px}
+    .email-options .btn{padding:9px 14px}
+    .email-label{display:block;text-align:left;font:.8rem/1.4 var(--sans);margin-bottom:5px}
+
+    #email-draft{
+      width:100%;
+      background:#091a12;
+      color:var(--text);
+      border:1px solid var(--hair);
+      border-radius:4px;
+      padding:9px;
+      font:16px/1.4 var(--sans);
+      resize:vertical
+    }
+
+    #email-status,.email-small{font:.8rem/1.4 var(--sans);margin:5px 0 0}
+    html:not(.portal) #view-email{display:none}
+
+    @media(min-width:701px) and (max-height:670px){
+      #view-how-it-works .panel-body{padding:16px 24px}
+      #view-request .panel-body{padding:9px 18px 10px}
+      #request h2{font-size:1.55rem;margin-bottom:4px}
+      .form-grid{gap:5px 10px}
+      .form-intro{font-size:.88rem;line-height:1.35}
+      .optional-note{font-size:.82rem;margin-bottom:5px}
+      .response-note,.form-note{margin-top:5px;font-size:.78rem}
+    }
+
+    @media(max-width:700px),(max-height:550px){
+      .view,.view.wide,#view-request,#view-how-it-works{width:calc(100% - 16px)}
+      .panel-body,#view-request .panel-body{padding:14px 16px}
+      .panel-leading{gap:6px}
+      .panel-bar{padding:2px 9px}
+      .panel-label{font-size:.65rem;letter-spacing:.1em}
+
+      .portal .steps{display:block;min-height:0}
+      .portal .steps .step:not(.current-step){display:none}
+
+      .portal .process-pager{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:5px;
+        font:.82rem/1.4 var(--sans)
       }
 
-      .btn {
-        background: ButtonFace;
-        color: ButtonText;
-        border: 1px solid ButtonText;
+      .portal .form-tabs{
+        display:grid;
+        grid-template-columns:repeat(4,minmax(0,1fr));
+        gap:3px;
+        margin:8px 0 10px;
+        border-bottom:1px solid var(--hair)
       }
 
-      .view {
-        border: 1px solid CanvasText;
+      .form-tabs button{
+        min-height:44px;
+        padding:5px;
+        background:transparent;
+        border:0;
+        border-bottom:2px solid transparent;
+        color:var(--pale);
+        font:.82rem/1.3 var(--sans)
       }
+
+      .form-tabs button[aria-pressed=true]{
+        border-bottom-color:var(--gold);
+        color:#FFE8A3
+      }
+
+      .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+      .form-grid .field,.form-grid .field.client-page{grid-column:span 1}
+      .form-grid .field.full{grid-column:1/-1}
+      .portal .form-grid [class*="-page"]{display:none}
+
+      .portal #request[data-page="0"] .client-page,
+      .portal #request[data-page="1"] .specs-page,
+      .portal #request[data-page="2"] .preferences-page,
+      .portal #request[data-page="3"] .notes-page{display:flex}
+
+      .portal .form-grid .form-subheading{grid-column:1/-1}
+      #request .actions .btn{flex:1 1 90px;font-size:.68rem;padding:6px}
+      .form-intro{font-size:.88rem}
+      .optional-note{font-size:.8rem}
+      #contact .actions .btn{flex:1 1 70px;font-size:.85rem}
+      #contact .contact-logo{width:min(100px,28vw,16dvh)}
+      #contact .sig-info{font-size:.94rem;flex-direction:column;gap:3px}
+      #contact .contact-separator{display:none}
+      .wire{padding:14px}
+      .wire h3{font-size:1.22rem}
+      .wire p{font-size:1.125rem}
+    }
+
+    @media(max-width:360px){
+      .field label{font-size:.74rem}
+      .form-grid{gap:7px}
+      .panel-body,#view-request .panel-body{padding:12px}
+      .journey-actions{gap:0}
+      .journey-actions .quiet{font-size:.78rem}
+      .form-intro{font-size:.85rem}
+      .optional-note{font-size:.78rem}
+    }
+
+    @media(forced-colors:active){
+      #contact .actions .btn{border:1px solid ButtonText;color:ButtonText;background:ButtonFace}
+      .wire{border:2px solid CanvasText}
+      .wire h3,.wire p,.wire a{color:CanvasText}
+    }
+
+    @media(min-width:701px) and (min-height:551px) and (max-height:625px){
+      #view-request .panel-body{padding:7px 16px 8px}
+      #request .form-grid{gap:4px 10px}
+      #request .field{gap:2px}
+      #request .field textarea{height:44px;min-height:44px}
+      #request .response-note,#request .form-note{margin-top:4px}
+    }
+
+    @media(max-width:700px),(max-height:550px){
+      #request .form-intro{display:none}
+
+      .compact-intro{
+        display:block;
+        font:.8rem/1.4 var(--sans);
+        margin:0 auto 5px;
+        text-align:center
+      }
+
+      .compact-intro summary{
+        cursor:pointer;
+        color:var(--pale);
+        text-decoration:underline;
+        text-underline-offset:3px;
+        padding:4px
+      }
+
+      .compact-intro p{margin:6px 0 0;line-height:1.5}
+      #request .field textarea{min-height:80px;height:80px}
+      .portal .form-tabs{margin:5px 0 7px}
+
+      #request .actions{
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:5px
+      }
+
+      #request .actions .btn{white-space:normal;letter-spacing:0;font-size:.72rem;padding:5px 3px}
+      #request .response-note,#request .form-note{font-size:.77rem;margin-top:5px}
+    }
+
+    @media(max-width:360px){
+      #view-contact .panel-body{padding:12px 14px}
+      #contact .contact-logo{width:min(74px,23vw);margin-bottom:5px}
+      #contact .sig-name{margin-bottom:5px}
+      #contact .sig-role{margin-bottom:9px}
+      #contact .founder-headline{font-size:1.22rem;margin-bottom:7px}
+      #contact .card-intro{font-size:.94rem;line-height:1.45;margin-bottom:10px}
+      #contact .actions{gap:6px;margin-bottom:8px}
+      #contact .sig-info{font-size:.88rem}
+      #view-authenticity .panel-body{padding:12px 14px}
+      #authenticity p{font-size:1rem;line-height:1.5;margin-bottom:12px}
+      #authenticity h2{font-size:1.4rem;margin-bottom:10px}
+      #authenticity .browse-note{font-size:.78rem}
+      #request .form-tabs button{font-size:.73rem;padding:4px 1px}
+      #request .optional-note{font-size:.77rem}
+    }
+
+    @media(min-width:701px) and (max-height:550px){
+      #request .wrap{
+        display:grid;
+        grid-template-columns:minmax(0,1fr) minmax(0,3fr);
+        column-gap:14px;
+        align-items:start
+      }
+
+      #request h2,#request .compact-intro,#request .optional-note{grid-column:1}
+      #request h2{grid-row:1;font-size:1.35rem}
+      #request .optional-note{grid-row:2;margin:8px 0}
+      #request .compact-intro{grid-row:3}
+      #request .request-form{grid-column:2;grid-row:1 / span 4}
+      #request .form-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+      #request .form-grid .field{grid-column:span 1}
+      #request .form-grid .field.full{grid-column:1/-1}
+      #request .form-tabs{margin:0 0 4px}
+      #request .form-subheading{padding:2px 0}
+      #request .field label{font-size:.73rem}
+      #request .field input,#request .field select{padding:6px 5px}
+      #request .form-note,#request .response-note{font-size:.73rem}
+      #view-request .panel-body{padding:10px 14px}
+
+      #contact .card{
+        display:grid;
+        grid-template-columns:minmax(160px,1fr) minmax(0,2fr);
+        column-gap:18px;
+        align-items:center
+      }
+
+      #contact .contact-logo{grid-column:1;grid-row:1 / span 2;width:min(84px,19dvh);margin:auto}
+      #contact .sig-name{grid-column:1;grid-row:3;font-size:1.4rem;margin:3px auto}
+      #contact .sig-role{grid-column:1;grid-row:4;margin:3px auto}
+      #contact .founder-headline,#contact .card-intro,#contact .actions,#contact .sig-info{grid-column:2}
+      #contact .founder-headline{grid-row:1;font-size:1.35rem}
+      #contact .card-intro{grid-row:2;font-size:.93rem;margin-bottom:7px}
+      #contact .actions{grid-row:3;margin-bottom:7px;width:100%}
+      #contact .sig-info{grid-row:4;font-size:.87rem}
+      #view-contact .panel-body{padding:12px 18px}
     }
   </style>
 </head>
 
 <body>
 
-  <!-- Primary navigation -->
+<header>
+  <nav aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#pursuit">Pursuit</a>
+    <a href="#concierge">Concierge</a>
+    <a href="#how-it-works">Request</a>
+    <a href="#contact">Contact</a>
+    <a href="#privacy">Privacy</a>
+  </nav>
+</header>
 
-  <header>
-    <nav aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#pursuit">Pursuit</a>
-      <a href="#concierge">Concierge</a>
-      <a href="#how-it-works">Request</a>
-      <a href="#contact">Contact</a>
-      <a href="#privacy">Privacy</a>
-    </nav>
-  </header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <img src="3LOGO.2026.png" width="800" height="800" alt="Trinitas Aeterna Trading LLC logo" fetchpriority="high">
+      <h1 class="hero-tag">Curated Horology &amp; Fine Timepieces</h1>
+      <a class="btn" href="#pursuit">Begin Your Pursuit</a>
+      <div class="resume-row" id="resume-row" hidden>
+        <a class="quiet" id="resume-view" href="#pursuit">Continue where you left off</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-  <!-- Landing screen -->
+<!-- ABOUT -->
 
-  <main>
-    <section class="hero">
+<dialog open class="view" id="view-about" aria-labelledby="title-about">
+  <div class="panel-bar">
+    <div class="panel-leading">
+      <button type="button" class="panel-back quiet" data-back hidden aria-label="Return to previous view">&#8592; Back</button>
+      <span class="panel-label" id="label-about" tabindex="-1">About</span>
+    </div>
+    <button type="button" class="modal-close" data-close aria-label="Close About"><span aria-hidden="true">&times;</span> Close</button>
+  </div>
+
+  <div class="panel-body">
+    <section id="about">
       <div class="wrap">
-        <img
-          src="3LOGO.2026.png"
-          width="800"
-          height="800"
-          alt="Trinitas Aeterna Trading LLC logo"
-          fetchpriority="high"
-        >
+        <div class="kicker">Our Foundation</div>
+        <h2 id="title-about" tabindex="-1">Enduring Legacy</h2>
 
-        <h1 class="hero-tag">
-          Curated Horology &amp; Fine Timepieces
-        </h1>
+        <div class="founder-introduction">
+          <p class="story">I&rsquo;m <strong class="inline-gold founder-intro-name">Christian Alexander</strong>, founder of <span class="inline-gold">Trinitas Aeterna Trading LLC</span>. Rather than operate a public storefront, I work privately and directly with you to source the exact timepiece you are pursuing, offering personal attention and transparency about condition and available provenance at every stage.</p>
+        </div>
 
-        <a class="btn" href="#pursuit">
-          Begin Your Pursuit
-        </a>
+        <p class="question">Some things are made to outlast us.</p>
+
+        <p class="story">A great watch does more than keep time. It marks the quiet milestones of a life, earned through discipline, worn through decades, and eventually passed down to the next wearer. An object built to endure across generations deserves to change hands with the same level of reverence.</p>
+
+        <p class="story">That conviction is woven into our name. In Latin, <span class="inline-gold">Trinitas Aeterna</span> translates to <em class="gold-italic">Eternal Trinity</em>, a tribute to <em class="gold-italic">the Father, the Son, and the Holy Spirit</em>. It serves as the foundation of this house. Every relationship, acquisition, and transaction is guided by faith, integrity, and a commitment to transparency.</p>
+
+        <p class="closing">&ldquo;Because some timepieces are not merely bought. They are pursued.&rdquo;</p>
       </div>
     </section>
-  </main>
+  </div>
+</dialog>
 
-  <!-- =====================================================
-       ABOUT
-       ===================================================== -->
+<!-- PURSUIT -->
 
-  <dialog
-    open
-    class="view"
-    id="view-about"
-    aria-labelledby="title-about"
-  >
-    <div class="panel-bar">
-      <span class="panel-label" id="label-about" tabindex="-1">
-        About
-      </span>
-
-      <button
-        type="button"
-        class="modal-close"
-        data-close
-        aria-label="Close About"
-      >
-        <span aria-hidden="true">&times;</span> Close
-      </button>
+<dialog open class="view" id="view-pursuit" aria-labelledby="label-pursuit">
+  <div class="panel-bar">
+    <div class="panel-leading">
+      <button type="button" class="panel-back quiet" data-back hidden aria-label="Return to previous view">&#8592; Back</button>
+      <span class="panel-label" id="label-pursuit" tabindex="-1">Pursuit</span>
     </div>
+    <button type="button" class="modal-close" data-close aria-label="Close Pursuit"><span aria-hidden="true">&times;</span> Close</button>
+  </div>
 
-    <div class="panel-body">
-      <section id="about">
-        <div class="wrap">
-
-          <div class="kicker">Our Foundation</div>
-
-          <h2 id="title-about" tabindex="-1">
-            Enduring Legacy
-          </h2>
-
-          <div class="founder-introduction">
-            <p class="story">I&rsquo;m <strong class="inline-gold founder-intro-name">Christian Alexander</strong>, founder of <span class="inline-gold">Trinitas Aeterna Trading LLC</span>. Rather than operate a public storefront, I work privately and directly with you to source the exact timepiece you are pursuing, offering personal attention and transparency about condition and available provenance at every stage.</p>
-          </div>
-
-          <p class="question">Some things are made to outlast us.</p>
-
-          <p class="story">A great watch does more than keep time. It marks the quiet milestones of a life, earned through discipline, worn through decades, and eventually passed down to the next wearer. An object built to endure across generations deserves to change hands with the same level of reverence.</p>
-
-          <p class="story">That conviction is woven into our name. In Latin, <span class="inline-gold">Trinitas Aeterna</span> translates to <em class="gold-italic">Eternal Trinity</em>, a tribute to <em class="gold-italic">the Father, the Son, and the Holy Spirit</em>. It serves as the foundation of this house. Every relationship, acquisition, and transaction is guided by faith, integrity, and a commitment to transparency.</p>
-
-          <p class="closing">&ldquo;Because some timepieces are not merely bought. They are pursued.&rdquo;</p>
-
+  <div class="panel-body">
+    <section id="pursuit">
+      <div class="wrap">
+        <div class="ask plaque">
+          <p class="question"><span class="pursuit-line">&ldquo;What is the one watch you&rsquo;ve been pursuing</span><span class="pursuit-line">that nobody else has been able to put on your wrist?&rdquo;</span></p>
+          <a class="btn" href="#how-it-works">Tell Me the Watch</a>
         </div>
-      </section>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<!-- CONCIERGE -->
+
+<dialog open class="view" id="view-concierge" aria-labelledby="title-concierge">
+  <div class="panel-bar">
+    <div class="panel-leading">
+      <button type="button" class="panel-back quiet" data-back hidden aria-label="Return to previous view">&#8592; Back</button>
+      <span class="panel-label" id="label-concierge" tabindex="-1">Concierge</span>
     </div>
-  </dialog>
+    <button type="button" class="modal-close" data-close aria-label="Close Concierge"><span aria-hidden="true">&times;</span> Close</button>
+  </div>
 
-  <!-- =====================================================
-       PURSUIT
-       ===================================================== -->
+  <div class="panel-body">
+    <section id="concierge">
+      <div class="wrap">
+        <h2 id="title-concierge" tabindex="-1">Concierge</h2>
 
-  <dialog
-    open
-    class="view"
-    id="view-pursuit"
-    aria-labelledby="label-pursuit"
-  >
-    <div class="panel-bar">
-      <span class="panel-label" id="label-pursuit" tabindex="-1">
-        Pursuit
-      </span>
+        <div class="showcase plaque">
+          <p>Every timepiece is acquired exclusively on commission. With no public showroom and no static inventory, you receive dedicated private representation focused entirely on authenticity, condition, provenance, and completeness.</p>
 
-      <button
-        type="button"
-        class="modal-close"
-        data-close
-        aria-label="Close Pursuit"
-      >
-        <span aria-hidden="true">&times;</span> Close
-      </button>
-    </div>
-
-    <div class="panel-body">
-      <section id="pursuit">
-        <div class="wrap">
-          <div class="ask plaque">
-
-            <p class="question"><span class="pursuit-line">&ldquo;What is the one watch you&rsquo;ve been pursuing</span><span class="pursuit-line">that nobody else has been able to put on your wrist?&rdquo;</span></p>
-
-            <a class="btn" href="#how-it-works">
-              Tell Me the Watch
-            </a>
-
+          <div class="journey-actions">
+            <a class="btn" href="#request">Request a Watch</a>
+            <a class="quiet" href="#contact">Complimentary Consultation</a>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<!-- HOW IT WORKS -->
+
+<dialog open class="view wide" id="view-how-it-works" aria-labelledby="title-how-it-works">
+  <div class="panel-bar">
+    <div class="panel-leading">
+      <button type="button" class="panel-back quiet" data-back hidden aria-label="Return to previous view">&#8592; Back</button>
+      <span class="panel-label" id="label-how-it-works" tabindex="-1">Request</span>
     </div>
-  </dialog>
+    <button type="button" class="modal-close" data-close aria-label="Close Request"><span aria-hidden="true">&times;</span> Close</button>
+  </div>
 
-  <!-- =====================================================
-       CONCIERGE
-       ===================================================== -->
+  <div class="panel-body">
+    <section id="how-it-works">
+      <div class="wrap">
+        <h2 id="title-how-it-works" tabindex="-1">How It Works</h2>
 
-  <dialog
-    open
-    class="view"
-    id="view-concierge"
-    aria-labelledby="title-concierge"
-  >
-    <div class="panel-bar">
-      <span class="panel-label" id="label-concierge" tabindex="-1">
-        Concierge
-      </span>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3 class="step-title">Define Your Pursuit</h3>
+            <p>Your search begins with a personal review and a direct reply within 24 hours.</p>
+          </li>
 
-      <button
-        type="button"
-        class="modal-close"
-        data-close
-        aria-label="Close Concierge"
-      >
-        <span aria-hidden="true">&times;</span> Close
-      </button>
-    </div>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3 class="step-title">Private Sourcing</h3>
+            <p>I search discreetly through available private and dealer channels to locate the exact timepiece on your behalf, and I will tell you plainly what I find.</p>
+          </li>
 
-    <div class="panel-body">
-      <section id="concierge">
-        <div class="wrap">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3 class="step-title">Timepiece Review</h3>
+            <p>You review the imagery, provenance information, and condition details available for each timepiece before making any commitment.</p>
+          </li>
 
-          <h2 id="title-concierge" tabindex="-1">
-            Concierge
-          </h2>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3 class="step-title">Authentication and Fulfillment</h3>
+            <p>Every timepiece is authenticated by an independent third party before it is delivered to you. Shipping is arranged with insurance and signature required, and the exact terms are confirmed with you in advance.</p>
+          </li>
+        </ol>
 
-          <div class="showcase plaque">
-
-            <p>Every timepiece is acquired exclusively on commission. With no public showroom and no static inventory, you receive dedicated private representation focused entirely on authenticity, condition, provenance, and completeness.</p>
-
-            <a class="btn" href="#request">
-              Request a Watch
-            </a>
-
-          </div>
+        <div class="process-pager" aria-label="Process steps">
+          <button type="button" class="quiet" data-process-prev>Previous</button>
+          <span id="process-status" aria-live="polite">Step 1 of 4</span>
+          <button type="button" class="quiet" data-process-next>Next</button>
         </div>
-      </section>
-    </div>
-  </dialog>
 
-  <!-- =====================================================
-       HOW IT WORKS
-       ===================================================== -->
-
-  <dialog
-    open
-    class="view wide"
-    id="view-how-it-works"
-    aria-labelledby="title-how-it-works"
-  >
-    <div class="panel-bar">
-      <span class="panel-label" id="label-how-it-works" tabindex="-1">
-        Request
-      </span>
-
-      <button
-        type="button"
-        class="modal-close"
-        data-close
-        aria-label="Close Request"
-      >
-        <span aria-hidden="true">&times;</span> Close
-      </button>
-    </div>
-
-    <div class="panel-body">
-      <section id="how-it-works">
-        <div class="wrap">
-
-          <h2 id="title-how-it-works" tabindex="-1">
-            How It Works
-          </h2>
-
-          <ol class="steps">
-
-            <li class="step">
-              <span class="step-num" aria-hidden="true">1</span>
-              <h3 class="step-title">Define Your Pursuit</h3>
-              <p>Your search begins with a personal review and a direct reply within 24 hours.</p>
-            </li>
-
-            <li class="step">
-              <span class="step-num" aria-hidden="true">2</span>
-              <h3 class="step-title">Private Sourcing</h3>
-              <p>I search discreetly through available private and dealer channels to locate the exact timepiece on your behalf, and I will tell you plainly what I find.</p>
-            </li>
-
-            <li class="step">
-              <span class="step-num" aria-hidden="true">3</span>
-              <h3 class="step-title">Timepiece Review</h3>
-              <p>You review the imagery, provenance information, and condition details available for each timepiece before making any commitment.</p>
-            </li>
-
-            <li class="step">
-              <span class="step-num" aria-hidden="true">4</span>
-              <h3 class="step-title">Authentication and Fulfillment</h3>
-              <p>Every timepiece is authenticated by an independent third party before it is delivered to you. Shipping is arranged with insurance and signature required, and the exact terms are confirmed with you in advance.</p>
-            </li>
-
-          </ol>
-
-          <a class="btn" href="#authenticity">
-            Our Standard of Verification
-          </a>
-
+        <div class="journey-actions">
+          <a class="btn" href="#authenticity">Our Standard of Verification</a>
+          <a class="quiet" href="#request">Request a Watch</a>
+          <a class="quiet" href="#contact">Complimentary Consultation</a>
         </div>
-      </section>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<!-- STANDARD OF VERIFICATION -->
+
+<dialog open class="view" id="view-authenticity" aria-labelledby="title-authenticity">
+  <div class="panel-bar">
+    <div class="panel-leading">
+      <button type="button" class="panel-back quiet" data-back hidden aria-label="Return to previous view">&#8592; Back</button>
+      <span class="panel-label" id="label-authenticity" tabindex="-1">Verification</span>
     </div>
-  </dialog>
+    <button type="button" class="modal-close" data-close aria-label="Close Verification"><span aria-hidden="true">&times;</span> Close</button>
+  </div>
 
-  <!-- =====================================================
-       STANDARD OF VERIFICATION
-       ===================================================== -->
+  <div class="panel-body">
+    <section id="authenticity">
+      <div class="wrap">
+        <h2 id="title-authenticity" tabindex="-1">Our Standard of Verification</h2>
 
-  <dialog
-    open
-    class="view"
-    id="view-authenticity"
-    aria-labelledby="title-authenticity"
-  >
-    <div class="panel-bar">
-      <span class="panel-label" id="label-authenticity" tabindex="-1">
-        Verification
-      </span>
+        <p>Before a timepiece ever reaches your wrist, it undergoes independent third-party authentication, thorough provenance review, and complete disclosure of its condition and accompanying accessories. Your peace of mind always comes first. In fine horology, trust is earned one timepiece at a time.</p>
 
-      <button
-        type="button"
-        class="modal-close"
-        data-close
-        aria-label="Close Verification"
-      >
-        <span aria-hidden="true">&times;</span> Close
-      </button>
-    </div>
-
-    <div class="panel-body">
-      <section id="authenticity">
-        <div class="wrap">
-
-          <h2 id="title-authenticity" tabindex="-1">
-            Our Standard of Verification
-          </h2>
-
-          <p>Before a timepiece ever reaches your wrist, it undergoes independent third-party authentication, thorough provenance review, and complete disclosure of its condition and accompanying accessories. Your peace of mind always comes first. In fine horology, trust is earned one timepiece at a time.</p>
-
-          <a class="btn" href="#request">
-            Request a Watch
-          </a>
-
+        <div class="journey-actions">
+          <a class="btn" href="#request">Request a Watch</a>
+          <a class="quiet" href="#contact">Complimentary Consultation</a>
         </div>
-      </section>
+
+        <p class="browse-note">Just exploring? Close returns you to the homepage. Back returns you to the previous view.</p>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<!-- PRIVATE WATCH REQUEST -->
+
+<dialog open class="view wide" id="view-request" aria-labelledby="title-request">
+  <div class="panel-bar">
+    <div class="panel-leading">
+      <button type="button" class="panel-back quiet" data-back hidden aria-label="Return to previous view">&#8592; Back</button>
+      <span class="panel-label" id="label-request" tabindex="-1">Private Request</span>
     </div>
-  </dialog>
+    <button type="button" class="modal-close" data-close aria-label="Close Private Request"><span aria-hidden="true">&times;</span> Close</button>
+  </div>
 
-  <!-- =====================================================
-       PRIVATE WATCH REQUEST
-       ===================================================== -->
+  <div class="panel-body">
+    <section id="request">
+      <div class="wrap">
+        <h2 id="title-request" tabindex="-1">Request a Watch</h2>
 
-  <dialog
-    open
-    class="view wide"
-    id="view-request"
-    aria-labelledby="title-request"
-  >
-    <div class="panel-bar">
-      <span class="panel-label" id="label-request" tabindex="-1">
-        Private Request
-      </span>
+        <p class="form-intro">Provide the specifications below. Each button prepares a private inquiry in your text messages, email, or WhatsApp. No data is stored on this site.</p>
 
-      <button
-        type="button"
-        class="modal-close"
-        data-close
-        aria-label="Close Private Request"
-      >
-        <span aria-hidden="true">&times;</span> Close
-      </button>
-    </div>
+        <details class="compact-intro">
+          <summary>How your private inquiry works</summary>
+          <p>Provide the specifications below. Each button prepares a private inquiry in your text messages, email, or WhatsApp. No data is stored on this site.</p>
+        </details>
 
-    <div class="panel-body">
-      <section id="request">
-        <div class="wrap">
+        <p class="optional-note">All fields are optional. Not sure what you want? <a href="#contact">Speak with Christian directly.</a></p>
 
-          <div class="kicker">Private Request</div>
+        <form class="request-form plaque" id="watch-request-form" novalidate>
+          <fieldset disabled>
 
-          <h2 id="title-request" tabindex="-1">
-            Request a Watch
-          </h2>
+            <div class="form-tabs" role="group" aria-label="Optional inquiry sections">
+              <button type="button" data-form-page="0" aria-pressed="true">Client</button>
+              <button type="button" data-form-page="1" aria-pressed="false">Timepiece</button>
+              <button type="button" data-form-page="2" aria-pressed="false">Preferences</button>
+              <button type="button" data-form-page="3" aria-pressed="false">Notes</button>
+            </div>
 
-          <p class="form-intro">Provide the specifications below. Each button prepares a private inquiry in your text messages, email, or WhatsApp. No data is stored on this site.</p>
+            <div class="form-grid">
 
-          <form
-            class="request-form plaque"
-            id="watch-request-form"
-            novalidate
-          >
+              <div class="form-subheading client-page">Client Information</div>
 
-            <fieldset disabled>
-
-              <div class="form-grid">
-
-                <div class="form-subheading">
-                  Client Information
-                </div>
-
-                <div class="field">
-                  <label for="request-name">Name</label>
-                  <input
-                    id="request-name"
-                    name="name"
-                    autocomplete="name"
-                    placeholder="Full name"
-                    required
-                  >
-                </div>
-
-                <div class="field">
-                  <label for="request-email">Email</label>
-                  <input
-                    id="request-email"
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    inputmode="email"
-                    placeholder="Email address"
-                  >
-                </div>
-
-                <div class="field">
-                  <label for="request-phone">Phone / WhatsApp</label>
-                  <input
-                    id="request-phone"
-                    name="phone"
-                    type="tel"
-                    autocomplete="tel"
-                    placeholder="+1 (555) 000-0000"
-                  >
-                </div>
-
-                <div class="field">
-                  <label for="request-location">Shipping state / country</label>
-                  <input
-                    id="request-location"
-                    name="location"
-                    autocomplete="address-level1"
-                    placeholder="e.g., Texas, USA"
-                  >
-                </div>
-
-                <div class="form-subheading">
-                  Timepiece Specifications
-                </div>
-
-                <div class="field">
-                  <label for="request-watch">Brand, model &amp; reference</label>
-                  <input
-                    id="request-watch"
-                    name="watch"
-                    placeholder="e.g., Rolex Daytona 126500LN"
-                    required
-                  >
-                </div>
-
-                <div class="field">
-                  <label for="request-year">Preferred year range</label>
-                  <input
-                    id="request-year"
-                    name="year"
-                    placeholder="e.g., 2022 to 2026, or Open"
-                  >
-                </div>
-
-                <div class="field">
-                  <label for="request-condition">Condition</label>
-
-                  <select id="request-condition" name="condition">
-                    <option>Unworn / Factory New</option>
-                    <option>Mint / Lightly Worn</option>
-                    <option>Pre-Owned / Good</option>
-                    <option>Vintage</option>
-                    <option>Open to Any</option>
-                  </select>
-                </div>
-
-                <div class="field">
-                  <label for="request-box">Box &amp; papers</label>
-
-                  <select id="request-box" name="boxPapers">
-                    <option>Full Set (Box &amp; Papers)</option>
-                    <option>Watch &amp; Papers Only</option>
-                    <option>Watch Only</option>
-                    <option>Open to Either</option>
-                  </select>
-                </div>
-
-                <div class="field">
-                  <label for="request-budget">Budget range (USD)</label>
-                  <input
-                    id="request-budget"
-                    name="budget"
-                    placeholder="e.g., $25,000 to $35,000"
-                  >
-                </div>
-
-                <div class="field">
-                  <label for="request-timeline">Timeline</label>
-
-                  <select id="request-timeline" name="timeline">
-                    <option>Ready to acquire immediately</option>
-                    <option>Within 30 days</option>
-                    <option>1 to 3 months</option>
-                    <option>Long-term search / No rush</option>
-                  </select>
-                </div>
-
-                <div class="field full">
-                  <label for="request-notes">Notes</label>
-                  <textarea
-                    id="request-notes"
-                    name="notes"
-                    placeholder="Dial color, bracelet or strap preference, service history, or any specific details."
-                  ></textarea>
-                </div>
-
+              <div class="field client-page">
+                <label for="request-name">Name</label>
+                <input id="request-name" name="name" autocomplete="name" placeholder="Full name">
               </div>
 
-              <p
-                class="form-alert"
-                id="request-form-alert"
-                role="alert"
-                aria-live="polite"
-              ></p>
-
-              <p class="response-note">Your search begins with a personal review and a direct reply within 24 hours.</p>
-
-              <div class="actions">
-
-                <button
-                  class="btn"
-                  type="button"
-                  id="request-text"
-                >
-                  Send by Text
-                </button>
-
-                <button
-                  class="btn"
-                  type="submit"
-                >
-                  Send by Email
-                </button>
-
-                <button
-                  class="btn"
-                  type="button"
-                  id="request-whatsapp"
-                >
-                  Send by WhatsApp
-                </button>
-
+              <div class="field client-page">
+                <label for="request-email">Email</label>
+                <input id="request-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Email address">
               </div>
 
-            </fieldset>
+              <div class="field client-page">
+                <label for="request-phone">Phone / WhatsApp</label>
+                <input id="request-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 (555) 000-0000">
+              </div>
 
-            <noscript>
-              <p class="form-note">This form needs JavaScript. You can also email <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a> directly.</p>
-            </noscript>
+              <div class="field client-page">
+                <label for="request-location">Shipping state / country</label>
+                <input id="request-location" name="location" autocomplete="address-level1" placeholder="e.g., Texas, USA">
+              </div>
 
-            <p class="form-note">For your security, please do not include banking details, passwords, or identification documents.</p>
+              <div class="form-subheading specs-page">Timepiece Specifications</div>
 
-          </form>
+              <div class="field specs-page">
+                <label for="request-watch">Brand, model &amp; reference</label>
+                <input id="request-watch" name="watch" placeholder="e.g., Rolex Daytona 126500LN">
+              </div>
 
-        </div>
-      </section>
+              <div class="field specs-page">
+                <label for="request-year">Preferred year range</label>
+                <input id="request-year" name="year" placeholder="e.g., 2022 to 2026, or Open">
+              </div>
+
+              <div class="field specs-page">
+                <label for="request-condition">Condition</label>
+                <select id="request-condition" name="condition">
+                  <option value="">Not sure / optional</option>
+                  <option>Unworn / Factory New</option>
+                  <option>Mint / Lightly Worn</option>
+                  <option>Pre-Owned / Good</option>
+                  <option>Vintage</option>
+                  <option>Open to Any</option>
+                </select>
+              </div>
+
+              <div class="form-subheading preferences-page preference-heading">Additional Preferences</div>
+
+              <div class="field preferences-page">
+                <label for="request-box">Box &amp; papers</label>
+                <select id="request-box" name="boxPapers">
+                  <option value="">Not sure / optional</option>
+                  <option>Full Set (Box &amp; Papers)</option>
+                  <option>Watch &amp; Papers Only</option>
+                  <option>Watch Only</option>
+                  <option>Open to Either</option>
+                </select>
+              </div>
+
+              <div class="field preferences-page">
+                <label for="request-budget">Budget range (USD)</label>
+                <input id="request-budget" name="budget" placeholder="e.g., $25,000 to $35,000">
+              </div>
+
+              <div class="field preferences-page">
+                <label for="request-timeline">Timeline</label>
+                <select id="request-timeline" name="timeline">
+                  <option value="">Not sure / optional</option>
+                  <option>Ready to acquire immediately</option>
+                  <option>Within 30 days</option>
+                  <option>1 to 3 months</option>
+                  <option>Long-term search / No rush</option>
+                </select>
+              </div>
+
+              <div class="field notes-page full">
+                <label for="request-notes">Notes</label>
+                <textarea id="request-notes" name="notes" placeholder="Dial color, bracelet or strap preference, service history, or any specific details."></textarea>
+              </div>
+
+            </div>
+
+            <p class="form-alert" id="request-form-alert" role="alert" aria-live="polite"></p>
+
+            <p class="response-note">Your search begins with a personal review and a direct reply within 24 hours.</p>
+
+            <div class="actions">
+              <button class="btn" type="button" id="request-text">Send by Text</button>
+              <button class="btn" type="submit">Send by Email</button>
+              <button class="btn" type="button" id="request-whatsapp">Send by WhatsApp</button>
+            </div>
+          </fieldset>
+
+          <noscript>
+            <p class="form-note">This form needs JavaScript. You can also email <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a> directly.</p>
+          </noscript>
+
+          <p class="form-note">For your security, please do not include banking details, passwords, or identification documents.</p>
+        </form>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<!-- FOUNDER CONTACT -->
+
+<dialog open class="view" id="view-contact" aria-labelledby="label-contact">
+  <div class="panel-bar">
+    <div class="panel-leading">
+      <button type="button" class="panel-back quiet" data-back hidden aria-label="Return to previous view">&#8592; Back</button>
+      <span class="panel-label" id="label-contact" tabindex="-1">Contact</span>
     </div>
-  </dialog>
+    <button type="button" class="modal-close" data-close aria-label="Close Contact"><span aria-hidden="true">&times;</span> Close</button>
+  </div>
 
-  <!-- =====================================================
-       CHRISTIAN ALEXANDER — FOUNDER
-       ===================================================== -->
+  <div class="panel-body">
+    <section id="contact">
+      <div class="card plaque">
 
-  <dialog
-    open
-    class="view"
-    id="view-contact"
-    aria-labelledby="label-contact"
-  >
-    <div class="panel-bar">
-      <span class="panel-label" id="label-contact" tabindex="-1">
-        Contact
-      </span>
+        <img class="contact-logo" src="3LOGO.2026.png" width="800" height="800" alt="Trinitas Aeterna Trading LLC" loading="lazy">
 
-      <button
-        type="button"
-        class="modal-close"
-        data-close
-        aria-label="Close Contact"
-      >
-        <span aria-hidden="true">&times;</span> Close
-      </button>
-    </div>
+        <div class="sig-name">Christian Alexander</div>
+        <span class="sig-role">FOUNDER</span>
 
-    <div class="panel-body">
-      <section id="contact">
-        <div class="card plaque">
+        <h2 class="founder-headline">Chasing a specific watch?</h2>
 
-          <img
-            class="contact-logo"
-            src="3LOGO.2026.png"
-            width="800"
-            height="800"
-            alt="Trinitas Aeterna Trading LLC"
-            loading="lazy"
-          >
+        <p class="card-intro">Complimentary sourcing consultation. Tell me what you&rsquo;re after when you&rsquo;re ready to make it happen.<br>I review every request personally and reply directly within 24 hours.</p>
 
-          <div class="sig-name">Christian Alexander</div>
-
-          <span class="sig-role">FOUNDER</span>
-
-          <h2 class="founder-headline">
-            Chasing a specific watch?
-          </h2>
-
-          <p class="card-intro">Complimentary sourcing consultation. Tell me what you&rsquo;re after when you&rsquo;re ready to make it happen.<br>I review every request personally and reply directly within 24 hours.</p>
-
-          <div class="actions">
-
-            <a class="btn" href="sms:+13106003351">
-              Text
-            </a>
-
-            <a
-              class="btn"
-              href="mailto:Christian@TrinitasCollection.com?subject=The%20watch%20I%27m%20pursuing"
-            >
-              Email
-            </a>
-
-            <a
-              class="btn"
-              href="https://wa.me/13106003351"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp
-            </a>
-
-          </div>
-
-          <div class="sig-info">
-
-            <a href="tel:+13106003351">
-              (310) 600-3351
-            </a>
-
-            <span class="contact-separator" aria-hidden="true">
-              &bull;
-            </span>
-
-            <a href="mailto:Christian@TrinitasCollection.com">
-              Christian@TrinitasCollection.com
-            </a>
-
-          </div>
-
-        </div>
-      </section>
-    </div>
-  </dialog>
-
-  <!-- =====================================================
-       COMPLETE PRIVACY POLICY
-       ===================================================== -->
-
-  <dialog
-    open
-    class="view wide"
-    id="view-privacy"
-    aria-labelledby="privacy-title"
-  >
-    <div class="panel-bar">
-      <span class="panel-label">Privacy</span>
-
-      <button
-        type="button"
-        class="modal-close"
-        data-close
-        aria-label="Close Privacy Policy"
-      >
-        <span aria-hidden="true">&times;</span> Close
-      </button>
-    </div>
-
-    <div class="panel-body" id="privacy">
-
-      <p class="privacy-intro">Our Privacy Policy, including Wire Transfer Safety, is available here.</p>
-
-      <div class="policy">
-
-        <h2 id="privacy-title" tabindex="-1">Privacy Policy</h2>
-
-        <p class="meta">
-          <strong>
-            <span class="inline-gold">Trinitas Aeterna Trading LLC</span>
-          </strong>
-        </p>
-
-        <p class="meta">
-          <strong>Effective Date: January 1, 2027</strong>
-        </p>
-
-        <div class="wire">
-
-          <h3>Wire Transfer Safety</h3>
-
-          <p>Wire instructions are provided directly by Christian Alexander. Always confirm details by phone at <a href="tel:+13106003351">+1-310-600-3351</a> before wiring funds. Changes to payment instructions are never made by email or text alone. If anything looks different, call first before sending funds.</p>
-
+        <div class="actions">
+          <a class="btn" href="sms:+13106003351">Text</a>
+          <a class="btn" data-consult-email href="mailto:Christian@TrinitasCollection.com?subject=The%20watch%20I%27m%20pursuing">Email</a>
+          <a class="btn" href="https://wa.me/13106003351" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
 
-        <h3>1. Purpose and Scope</h3>
-
-        <p><span class="inline-gold">Trinitas Aeterna Trading LLC</span> (&quot;Trinitas Aeterna,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates TrinitasCollection.com (the &quot;Website&quot;) as an informational online presence for our pre-owned luxury timepiece business.</p>
-
-        <p>The Website provides information about our business and ways to contact us. It does not offer customer account registration, shopping carts, or direct online checkout.</p>
-
-        <p>This Privacy Policy explains what information we may receive through our Website, direct communications, and business transactions, how that information is used, and how we approach its handling and protection.</p>
-
-        <h3>2. Information We May Receive</h3>
-
-        <p><strong>A. Information You Provide</strong></p>
-
-        <p>When you contact us by email, telephone, or messaging, or engage in a transaction with us, we may receive information such as:</p>
-
-        <ul>
-          <li><strong>Contact information:</strong> Name, email address, telephone number, and messaging details.</li>
-
-          <li><strong>Timepiece and inquiry information:</strong> Watch references, descriptions, photographs, serial numbers, and related correspondence.</li>
-
-          <li><strong>Transaction information:</strong> Purchase and sale records, invoices, payment confirmations, shipping addresses, delivery information, and related communications.</li>
-
-          <li><strong>Identity-verification information:</strong> Identification information or documents, if requested or provided in connection with a particular transaction or fraud-prevention matter.</li>
-        </ul>
-
-        <p><strong>B. Technical Website Information</strong></p>
-
-        <p>When visitors access the Website, the independent hosting and internet infrastructure providers responsible for delivering it may automatically process limited technical information. This may include IP addresses, requested pages or resources, browser and device information, and connection timestamps.</p>
-
-        <p>This processing may occur as part of ordinary Website delivery, maintenance, and security. Trinitas Aeterna does not use visitor traffic information to conduct its own website analytics or build advertising profiles.</p>
-
-        <p><strong>C. External Resources</strong></p>
-
-        <p>If the Website uses externally hosted resources, such as fonts, images, icons, or scripts, your browser may connect directly to the providers hosting those resources. Those providers may independently receive technical connection information.</p>
-
-        <p>External links connect to other websites when you choose to follow them. Those websites operate under their own privacy policies and practices.</p>
-
-        <h3>3. How We Use Information and Our No-Sale Commitment</h3>
-
-        <p>We use information received for legitimate business purposes, including:</p>
-
-        <ul>
-          <li>Responding to inquiries and providing quotes.</li>
-          <li>Evaluating, sourcing, purchasing, selling, or trading timepieces.</li>
-          <li>Communicating with customers and transaction counterparties.</li>
-          <li>Arranging shipping, insurance, and fulfillment where applicable.</li>
-          <li>Recording and confirming wire-transfer payments associated with sales.</li>
-          <li>Maintaining business, accounting, tax, and transaction records.</li>
-          <li>Preventing fraud and resolving transaction disputes.</li>
-          <li>Complying with applicable legal obligations and protecting legitimate business interests.</li>
-        </ul>
-
-        <p>Trinitas Aeterna Trading LLC does not sell personal information or visitor data. We do not sell, rent, or license personal information to data brokers, advertisers, or other parties for their independent commercial use. We do not operate a business model based on selling or monetizing personal information.</p>
-
-        <p>Information may be disclosed when reasonably necessary to complete a transaction or provide a requested service. For example, shipping information may be provided to a carrier to deliver a purchased timepiece. These operational disclosures are distinct from selling personal information.</p>
-
-        <h3>4. Third-Party Services and Transactions</h3>
-
-        <p>When Trinitas Aeterna purchases timepieces, we may use independent online marketplaces. Those platforms independently handle their own account, transaction, payment, and privacy processes under their respective terms and privacy policies. We may receive transaction or counterparty information from those platforms as necessary to complete a purchase.</p>
-
-        <p>When Trinitas Aeterna sells a timepiece, payment is arranged by wire transfer. Financial institutions handle the transfer through their banking systems. We may receive and retain payment confirmations, transaction references, payer or transaction details, and related records necessary to document the sale.</p>
-
-        <p>We may also use independent communication, hosting, shipping, and other operational services. Those providers may process information as necessary to provide their services.</p>
-
-        <p>Independent third-party services maintain their own privacy policies, security practices, and information-retention procedures. Trinitas Aeterna does not control their independent practices. This does not waive any responsibility applicable law may impose on Trinitas Aeterna for its own conduct.</p>
-
-        <h3>5. Payment Information and Financial Transactions</h3>
-
-        <p>Trinitas Aeterna Trading LLC arranges payments for direct purchases and sales exclusively through wire transfers. When purchasing timepieces through independent online marketplaces, payment arrangements may be handled independently by those platforms in accordance with their respective terms and payment procedures. In connection with purchases and sales of watches and related business activities, we may receive, provide, and maintain payment-related and financial transaction information.</p>
-
-        <p>Depending on the transaction and the information made available to us, this information may include the names of transaction participants, contact or business information, payment amounts, transaction dates, payment confirmations, wire-transfer references, and banking details, such as bank names, account numbers, routing/ABA numbers, or SWIFT/BIC codes, when provided or transmitted in connection with a transaction.</p>
-
-        <p>We use this information for legitimate business purposes, including initiating, processing, and verifying wire transfers, completing purchases and sales, reconciling transactions, maintaining accounting and business records, preventing fraud, resolving disputes, and complying with applicable legal obligations.</p>
-
-        <p>We do not sell personal information or financial information, nor do we use financial information for advertising or unrelated marketing purposes. Information may be disclosed to our financial institutions, intermediary or correspondent banks, professional advisers, such as accountants and legal counsel, or governmental and regulatory authorities when reasonably necessary to complete a transaction, maintain business records, protect our business, or comply with applicable law.</p>
-
-        <p>We retain transaction and financial records for as long as reasonably necessary for legitimate business, accounting, tax, recordkeeping, dispute-resolution, and applicable legal or regulatory purposes. Where a specific legal retention requirement applies, we retain the relevant records for the period required by law. Information subject to applicable legal retention requirements may be retained notwithstanding a request for deletion, to the extent permitted or required by law.</p>
-
-        <p>We take reasonable administrative, technical, and physical measures appropriate to the sensitivity of the information to protect financial and transaction records from unauthorized access, disclosure, or misuse. Because ordinary email may not provide end-to-end encryption, we encourage customers and transaction counterparties to avoid sending sensitive banking details through unsecured email.</p>
-
-        <h3>6. Security and Information Retention</h3>
-
-        <p>We take care in handling information received in connection with inquiries and transactions. No method of electronic transmission or storage can be guaranteed to be completely secure.</p>
-
-        <p>Please do not send banking passwords, unnecessary financial credentials, or unrequested identity documents through ordinary email or standard text messaging.</p>
-
-        <p>We retain inquiry, transaction, shipping, and payment-related information for periods reasonably necessary for business operations, transaction documentation, applicable accounting and tax requirements, fraud prevention, dispute resolution, and the establishment, exercise, or defense of legal claims.</p>
-
-        <p>Identity-verification information or documents, if collected, are retained only for as long as reasonably necessary to complete the relevant verification, address fraud-prevention concerns, resolve an active dispute, or comply with applicable legal obligations. Information that is no longer reasonably necessary and is not required to be retained will be securely disposed of in accordance with applicable requirements and our retention practices.</p>
-
-        <p>Retention periods may vary depending on the type of information, the circumstances of the transaction, and applicable legal requirements.</p>
-
-        <h3>7. Privacy Inquiries and Policy Updates</h3>
-
-        <p>Questions or privacy-related requests concerning information handled directly by Trinitas Aeterna Trading LLC may be directed to:</p>
-
-        <p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br>
-        <strong>Website:</strong> <a href="https://TrinitasCollection.com">https://TrinitasCollection.com</a></p>
-
-        <p>We will review privacy-related inquiries and respond as appropriate under applicable law.</p>
-
-        <p>We may update this Privacy Policy to reflect changes in our business practices, Website operations, or applicable legal requirements. Any revised version will be published on this page with an updated effective date.</p>
-
-        <p>Nothing in this Policy is intended to waive or limit any rights or remedies that cannot lawfully be waived or limited.</p>
+        <div class="sig-info">
+          <a href="tel:+13106003351">(310) 600-3351</a>
+          <span class="contact-separator" aria-hidden="true">&bull;</span>
+          <a data-consult-email href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a>
+        </div>
 
       </div>
+    </section>
+  </div>
+</dialog>
+
+<!-- COMPLETE PRIVACY POLICY -->
+
+<dialog open class="view wide" id="view-privacy" aria-labelledby="privacy-title">
+  <div class="panel-bar">
+    <div class="panel-leading">
+      <button type="button" class="panel-back quiet" data-back hidden aria-label="Return to previous view">&#8592; Back</button>
+      <span class="panel-label">Privacy</span>
     </div>
-  </dialog>
+    <button type="button" class="modal-close" data-close aria-label="Close Privacy Policy"><span aria-hidden="true">&times;</span> Close</button>
+  </div>
 
-  <!-- =====================================================
-       FOOTER
-       ===================================================== -->
+  <div class="panel-body" id="privacy">
 
-  <footer>
-    <p>&copy; <span id="year">2027</span> <span class="inline-gold">Trinitas Aeterna Trading LLC</span></p>
+    <p class="privacy-intro">Our Privacy Policy, including Wire Transfer Safety, is available here.</p>
 
-    <p class="tag">Private Acquisitions.</p>
+    <div class="policy">
+      <h2 id="privacy-title" tabindex="-1">Privacy Policy</h2>
 
-    <p class="small">Independent dealer. Not affiliated with or endorsed by any watch manufacturer.</p>
-  </footer>
+      <p class="meta"><strong><span class="inline-gold">Trinitas Aeterna Trading LLC</span></strong></p>
 
-  <!-- =====================================================
-       VANILLA JAVASCRIPT
-       Unified navigation and private inquiry generators
-       ===================================================== -->
+      <p class="meta"><strong>Effective Date: January 1, 2027</strong></p>
 
-  <script>
-    (() => {
-      'use strict';
+      <div class="wire">
+        <h3>Wire Transfer Safety</h3>
 
-      const PHONE = '13106003351';
-      const EMAIL = 'Christian@TrinitasCollection.com';
+        <p>Wire instructions are provided directly by Christian Alexander. Always confirm details by phone at <a href="tel:+13106003351">+1-310-600-3351</a> before wiring funds. Changes to payment instructions are never made by email or text alone. If anything looks different, call first before sending funds.</p>
+      </div>
 
-      /* Preserve the original copyright-year behavior. */
+      <h3>1. Purpose and Scope</h3>
 
-      document.getElementById('year').textContent =
-        String(Math.max(2027, new Date().getFullYear()));
+      <p><span class="inline-gold">Trinitas Aeterna Trading LLC</span> (&quot;Trinitas Aeterna,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates TrinitasCollection.com (the &quot;Website&quot;) as an informational online presence for our pre-owned luxury timepiece business.</p>
 
-      /* Universal modal controller */
+      <p>The Website provides information about our business and ways to contact us. It does not offer customer account registration, shopping carts, or direct online checkout.</p>
 
-      const dialogs = [
-        ...document.querySelectorAll('dialog.view')
-      ];
+      <p>This Privacy Policy explains what information we may receive through our Website, direct communications, and business transactions, how that information is used, and how we approach its handling and protection.</p>
 
-      const routes = new Map(
-        dialogs.map(d => [d.id.slice(5), d])
+      <h3>2. Information We May Receive</h3>
+
+      <p><strong>A. Information You Provide</strong></p>
+
+      <p>When you contact us by email, telephone, or messaging, or engage in a transaction with us, we may receive information such as:</p>
+
+      <ul>
+        <li><strong>Contact information:</strong> Name, email address, telephone number, and messaging details.</li>
+        <li><strong>Timepiece and inquiry information:</strong> Watch references, descriptions, photographs, serial numbers, and related correspondence.</li>
+        <li><strong>Transaction information:</strong> Purchase and sale records, invoices, payment confirmations, shipping addresses, delivery information, and related communications.</li>
+        <li><strong>Identity-verification information:</strong> Identification information or documents, if requested or provided in connection with a particular transaction or fraud-prevention matter.</li>
+      </ul>
+
+      <p><strong>B. Technical Website Information</strong></p>
+
+      <p>When visitors access the Website, the independent hosting and internet infrastructure providers responsible for delivering it may automatically process limited technical information. This may include IP addresses, requested pages or resources, browser and device information, and connection timestamps.</p>
+
+      <p>This processing may occur as part of ordinary Website delivery, maintenance, and security. Trinitas Aeterna does not use visitor traffic information to conduct its own website analytics or build advertising profiles.</p>
+
+      <p><strong>C. External Resources</strong></p>
+
+      <p>If the Website uses externally hosted resources, such as fonts, images, icons, or scripts, your browser may connect directly to the providers hosting those resources. Those providers may independently receive technical connection information.</p>
+
+      <p>External links connect to other websites when you choose to follow them. Those websites operate under their own privacy policies and practices.</p>
+
+      <h3>3. How We Use Information and Our No-Sale Commitment</h3>
+
+      <p>We use information received for legitimate business purposes, including:</p>
+
+      <ul>
+        <li>Responding to inquiries and providing quotes.</li>
+        <li>Evaluating, sourcing, purchasing, selling, or trading timepieces.</li>
+        <li>Communicating with customers and transaction counterparties.</li>
+        <li>Arranging shipping, insurance, and fulfillment where applicable.</li>
+        <li>Recording and confirming wire-transfer payments associated with sales.</li>
+        <li>Maintaining business, accounting, tax, and transaction records.</li>
+        <li>Preventing fraud and resolving transaction disputes.</li>
+        <li>Complying with applicable legal obligations and protecting legitimate business interests.</li>
+      </ul>
+
+      <p>Trinitas Aeterna Trading LLC does not sell personal information or visitor data. We do not sell, rent, or license personal information to data brokers, advertisers, or other parties for their independent commercial use. We do not operate a business model based on selling or monetizing personal information.</p>
+
+      <p>Information may be disclosed when reasonably necessary to complete a transaction or provide a requested service. For example, shipping information may be provided to a carrier to deliver a purchased timepiece. These operational disclosures are distinct from selling personal information.</p>
+
+      <h3>4. Third-Party Services and Transactions</h3>
+
+      <p>When Trinitas Aeterna purchases timepieces, we may use independent online marketplaces. Those platforms independently handle their own account, transaction, payment, and privacy processes under their respective terms and privacy policies. We may receive transaction or counterparty information from those platforms as necessary to complete a purchase.</p>
+
+      <p>When Trinitas Aeterna sells a timepiece, payment is arranged by wire transfer. Financial institutions handle the transfer through their banking systems. We may receive and retain payment confirmations, transaction references, payer or transaction details, and related records necessary to document the sale.</p>
+
+      <p>We may also use independent communication, hosting, shipping, and other operational services. Those providers may process information as necessary to provide their services.</p>
+
+      <p>Independent third-party services maintain their own privacy policies, security practices, and information-retention procedures. Trinitas Aeterna does not control their independent practices. This does not waive any responsibility applicable law may impose on Trinitas Aeterna for its own conduct.</p>
+
+      <h3>5. Payment Information and Financial Transactions</h3>
+
+      <p>Trinitas Aeterna Trading LLC arranges payments for direct purchases and sales exclusively through wire transfers. When purchasing timepieces through independent online marketplaces, payment arrangements may be handled independently by those platforms in accordance with their respective terms and payment procedures. In connection with purchases and sales of watches and related business activities, we may receive, provide, and maintain payment-related and financial transaction information.</p>
+
+      <p>Depending on the transaction and the information made available to us, this information may include the names of transaction participants, contact or business information, payment amounts, transaction dates, payment confirmations, wire-transfer references, and banking details, such as bank names, account numbers, routing/ABA numbers, or SWIFT/BIC codes, when provided or transmitted in connection with a transaction.</p>
+
+      <p>We use this information for legitimate business purposes, including initiating, processing, and verifying wire transfers, completing purchases and sales, reconciling transactions, maintaining accounting and business records, preventing fraud, resolving disputes, and complying with applicable legal obligations.</p>
+
+      <p>We do not sell personal information or financial information, nor do we use financial information for advertising or unrelated marketing purposes. Information may be disclosed to our financial institutions, intermediary or correspondent banks, professional advisers, such as accountants and legal counsel, or governmental and regulatory authorities when reasonably necessary to complete a transaction, maintain business records, protect our business, or comply with applicable law.</p>
+
+      <p>We retain transaction and financial records for as long as reasonably necessary for legitimate business, accounting, tax, recordkeeping, dispute-resolution, and applicable legal or regulatory purposes. Where a specific legal retention requirement applies, we retain the relevant records for the period required by law. Information subject to applicable legal retention requirements may be retained notwithstanding a request for deletion, to the extent permitted or required by law.</p>
+
+      <p>We take reasonable administrative, technical, and physical measures appropriate to the sensitivity of the information to protect financial and transaction records from unauthorized access, disclosure, or misuse. Because ordinary email may not provide end-to-end encryption, we encourage customers and transaction counterparties to avoid sending sensitive banking details through unsecured email.</p>
+
+      <h3>6. Security and Information Retention</h3>
+
+      <p>We take care in handling information received in connection with inquiries and transactions. No method of electronic transmission or storage can be guaranteed to be completely secure.</p>
+
+      <p>Please do not send banking passwords, unnecessary financial credentials, or unrequested identity documents through ordinary email or standard text messaging.</p>
+
+      <p>We retain inquiry, transaction, shipping, and payment-related information for periods reasonably necessary for business operations, transaction documentation, applicable accounting and tax requirements, fraud prevention, dispute resolution, and the establishment, exercise, or defense of legal claims.</p>
+
+      <p>Identity-verification information or documents, if collected, are retained only for as long as reasonably necessary to complete the relevant verification, address fraud-prevention concerns, resolve an active dispute, or comply with applicable legal obligations. Information that is no longer reasonably necessary and is not required to be retained will be securely disposed of in accordance with applicable requirements and our retention practices.</p>
+
+      <p>Retention periods may vary depending on the type of information, the circumstances of the transaction, and applicable legal requirements.</p>
+
+      <h3>7. Privacy Inquiries and Policy Updates</h3>
+
+      <p>Questions or privacy-related requests concerning information handled directly by Trinitas Aeterna Trading LLC may be directed to:</p>
+
+      <p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br>
+      <strong>Website:</strong> <a href="https://TrinitasCollection.com">https://TrinitasCollection.com</a></p>
+
+      <p>We will review privacy-related inquiries and respond as appropriate under applicable law.</p>
+
+      <p>We may update this Privacy Policy to reflect changes in our business practices, Website operations, or applicable legal requirements. Any revised version will be published on this page with an updated effective date.</p>
+
+      <p>Nothing in this Policy is intended to waive or limit any rights or remedies that cannot lawfully be waived or limited.</p>
+
+    </div>
+  </div>
+</dialog>
+
+<!-- EMAIL PREPARATION PANEL -->
+
+<dialog open class="view" id="view-email" aria-labelledby="title-email">
+  <div class="panel-bar">
+    <div class="panel-leading">
+      <button type="button" class="panel-back quiet" data-back hidden aria-label="Return to previous view">&#8592; Back</button>
+      <span class="panel-label">Private Inquiry</span>
+    </div>
+    <button type="button" class="modal-close" data-close aria-label="Close Email"><span aria-hidden="true">&times;</span> Close</button>
+  </div>
+
+  <div class="panel-body">
+
+    <h2 id="title-email" tabindex="-1">Compose Your Email</h2>
+
+    <p class="email-instructions">Choose your email service or copy the prepared inquiry into any email application. Nothing is sent until you send it yourself.</p>
+
+    <p class="email-recipient">To: <strong>Christian@TrinitasCollection.com</strong></p>
+
+    <div class="email-options">
+      <a class="btn" id="email-native" href="mailto:Christian@TrinitasCollection.com">Open Email App</a>
+      <a class="btn" id="email-gmail" target="_blank" rel="noopener noreferrer">Gmail</a>
+      <a class="btn" id="email-outlook" target="_blank" rel="noopener noreferrer">Outlook.com</a>
+      <button class="quiet" type="button" id="copy-email">Copy Inquiry</button>
+    </div>
+
+    <label class="email-label" for="email-draft">Prepared email (select or copy)</label>
+
+    <textarea id="email-draft" readonly rows="4"></textarea>
+
+    <p id="email-status" role="status" aria-live="polite"></p>
+
+    <p class="email-small">Webmail opens the chosen provider in a new tab and may require sign-in.</p>
+
+  </div>
+</dialog>
+
+<!-- FOOTER -->
+
+<footer>
+  <p>&copy; <span id="year">2027</span> <span class="inline-gold">Trinitas Aeterna Trading LLC</span></p>
+
+  <p class="tag">Private Acquisitions.</p>
+
+  <p class="small">Independent dealer. Not affiliated with or endorsed by any watch manufacturer.</p>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+
+  const PHONE = '13106003351';
+  const EMAIL = 'Christian@TrinitasCollection.com';
+
+  document.getElementById('year').textContent =
+    String(Math.max(2027, new Date().getFullYear()));
+
+  const dialogs = [...document.querySelectorAll('dialog.view')];
+
+  const routes = new Map(
+    dialogs.map(d => [d.id.slice(5), d])
+  );
+
+  const reduced = () =>
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let navigate = null;
+
+  /* Unified modal navigation with Back and Resume functionality. */
+
+  if (dialogs.every(d => typeof d.showModal === 'function')) {
+
+    dialogs.forEach(d => d.removeAttribute('open'));
+
+    document.documentElement.classList.add('portal');
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+
+      const target = routes.get(
+        a.getAttribute('href').slice(1)
       );
 
-      const reduced = () =>
-        matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (target) {
+        a.setAttribute('aria-haspopup','dialog');
+        a.setAttribute('aria-controls',target.id);
+      }
+    });
+
+    let active = null;
+    let opener = null;
+    let closeTimer = 0;
+    let pointerOutside = false;
+
+    const trail = [];
+
+    const resumeRow =
+      document.getElementById('resume-row');
+
+    const resumeLink =
+      document.getElementById('resume-view');
+
+    let resumeTrail = [];
+
+    const hash = () => location.hash.slice(1);
+
+    const setHash = id => {
+      try {
+        history.replaceState(
+          null,
+          '',
+          location.pathname +
+          location.search +
+          (id ? '#' + id : '')
+        );
+      } catch (_) {}
+    };
+
+    const outside = (d,e) => {
+      const r = d.getBoundingClientRect();
+
+      return (
+        e.clientX < r.left ||
+        e.clientX > r.right ||
+        e.clientY < r.top ||
+        e.clientY > r.bottom
+      );
+    };
+
+    function openView(id, trigger, updateUrl = true, remember = true) {
+
+      const next = routes.get(id);
+
+      if (!next) return;
+
+      clearTimeout(closeTimer);
+
+      if (!active && trigger === resumeLink) {
+        trail.push(...resumeTrail);
+      }
+
+      if (!active) {
+        opener =
+          trigger ||
+          document.querySelector('nav a[href="#'+id+'"]') ||
+          document.querySelector('.hero .btn');
+      }
+
+      if (active && active !== next) {
+
+        if (remember) {
+          trail.push({
+            id:active.id.slice(5),
+            trigger
+          });
+        }
+
+        active.classList.remove('closing');
+        active.close();
+      }
+
+      active = next;
+
+      next.classList.remove('closing');
+
+      document.documentElement.classList.add('modal-open');
+
+      if (!next.open) {
+        next.showModal();
+      }
+
+      next.querySelector('.panel-body').scrollTop = 0;
+
+      next.querySelector('[data-back]').hidden =
+        trail.length === 0;
+
+      const title = document.getElementById(
+        next.getAttribute('aria-labelledby')
+      );
+
+      (
+        title ||
+        next.querySelector('[data-close]')
+      ).focus({preventScroll:true});
+
+      if (updateUrl) {
+        setHash(id);
+      }
+    }
+
+    function closeView(updateUrl = true) {
+
+      if (!active || active.classList.contains('closing')) {
+        return;
+      }
+
+      const current = active;
+
+      const finish = () => {
+
+        active = null;
+
+        current.close();
+        current.classList.remove('closing');
+
+        document.documentElement.classList.remove('modal-open');
+
+        if (updateUrl) {
+          setHash('');
+        }
+
+        if (opener && opener.isConnected) {
+          opener.focus({preventScroll:true});
+        }
+
+        const last = current.id.slice(5);
+
+        resumeTrail = trail.slice();
+
+        const resumeId = last === 'email'
+          ? (resumeTrail.pop()?.id || 'contact')
+          : last;
+
+        resumeLink.setAttribute('href','#'+resumeId);
+
+        resumeRow.hidden = false;
+
+        opener = null;
+        trail.length = 0;
+      };
+
+      if (reduced()) {
+        finish();
+      } else {
+        current.classList.add('closing');
+        closeTimer = setTimeout(finish,180);
+      }
+    }
+
+    navigate = openView;
+
+    function backView(){
+
+      const previous = trail.pop();
+
+      if (!previous) return;
+
+      openView(previous.id,null,true,false);
 
       if (
-        dialogs.every(
-          d => typeof d.showModal === 'function'
-        )
+        previous.trigger &&
+        previous.trigger.isConnected &&
+        active.contains(previous.trigger)
       ) {
-
-        dialogs.forEach(d => d.removeAttribute('open'));
-
-        document.documentElement.classList.add('portal');
-
-        document.querySelectorAll('a[href^="#"]').forEach(a => {
-          const target = routes.get(
-            a.getAttribute('href').slice(1)
-          );
-
-          if (target) {
-            a.setAttribute('aria-haspopup', 'dialog');
-            a.setAttribute('aria-controls', target.id);
-          }
-        });
-
-        let active = null;
-        let opener = null;
-        let closeTimer = 0;
-        let pointerOutside = false;
-
-        const hash = () => location.hash.slice(1);
-
-        const setHash = id => {
-          try {
-            history.replaceState(
-              null,
-              '',
-              location.pathname +
-              location.search +
-              (id ? '#' + id : '')
-            );
-          } catch (_) {}
-        };
-
-        const outside = (d, e) => {
-          const r = d.getBoundingClientRect();
-
-          return (
-            e.clientX < r.left ||
-            e.clientX > r.right ||
-            e.clientY < r.top ||
-            e.clientY > r.bottom
-          );
-        };
-
-        /* Open a destination without scrolling the landing page. */
-
-        function openView(id, trigger, updateUrl = true) {
-          const next = routes.get(id);
-
-          if (!next) return;
-
-          clearTimeout(closeTimer);
-
-          if (!active) {
-            opener =
-              trigger ||
-              document.querySelector(
-                'nav a[href="#' + id + '"]'
-              ) ||
-              document.querySelector('.hero .btn');
-          }
-
-          /* Only one modal can be active at a time. */
-
-          if (active && active !== next) {
-            active.classList.remove('closing');
-            active.close();
-          }
-
-          active = next;
-          next.classList.remove('closing');
-
-          document.documentElement.classList.add(
-            'modal-open'
-          );
-
-          if (!next.open) {
-            next.showModal();
-          }
-
-          next.querySelector('.panel-body').scrollTop = 0;
-
-          const title = document.getElementById(
-            next.getAttribute('aria-labelledby')
-          );
-
-          (
-            title ||
-            next.querySelector('[data-close]')
-          ).focus({ preventScroll: true });
-
-          if (updateUrl) {
-            setHash(id);
-          }
-        }
-
-        /* Fade out, unlock the page, and restore focus. */
-
-        function closeView(updateUrl = true) {
-          if (
-            !active ||
-            active.classList.contains('closing')
-          ) {
-            return;
-          }
-
-          const current = active;
-
-          const finish = () => {
-            active = null;
-
-            current.close();
-            current.classList.remove('closing');
-
-            document.documentElement.classList.remove(
-              'modal-open'
-            );
-
-            if (updateUrl) {
-              setHash('');
-            }
-
-            if (opener && opener.isConnected) {
-              opener.focus({ preventScroll: true });
-            }
-
-            opener = null;
-          };
-
-          if (reduced()) {
-            finish();
-          } else {
-            current.classList.add('closing');
-
-            closeTimer = setTimeout(
-              finish,
-              180
-            );
-          }
-        }
-
-        /* Route every internal navigation link and CTA. */
-
-        document.addEventListener('click', e => {
-          const a = e.target.closest('a[href^="#"]');
-
-          if (
-            !a ||
-            e.button !== 0 ||
-            e.metaKey ||
-            e.ctrlKey ||
-            e.shiftKey ||
-            e.altKey
-          ) {
-            return;
-          }
-
-          const id = a.getAttribute('href').slice(1);
-
-          if (!routes.has(id)) return;
-
-          e.preventDefault();
-
-          openView(id, a);
-        });
-
-        /* Close button, Escape, and backdrop dismissal. */
-
-        dialogs.forEach(d => {
-
-          d.querySelector('[data-close]').addEventListener(
-            'click',
-            () => closeView()
-          );
-
-          d.addEventListener('cancel', e => {
-            e.preventDefault();
-            closeView();
-          });
-
-          d.addEventListener('pointerdown', e => {
-            pointerOutside =
-              e.target === d &&
-              outside(d, e);
-          });
-
-          d.addEventListener('click', e => {
-            if (
-              pointerOutside &&
-              e.target === d &&
-              outside(d, e)
-            ) {
-              closeView();
-            }
-
-            pointerOutside = false;
-          });
-        });
-
-        /* Direct links to specific panels. */
-
-        window.addEventListener('hashchange', () => {
-          if (routes.has(hash())) {
-            openView(hash(), null, false);
-          } else {
-            closeView(false);
-          }
-        });
-
-        if (routes.has(hash())) {
-          openView(hash(), null, false);
-        }
+        previous.trigger.focus({preventScroll:true});
       }
+    }
 
-      /* ===================================================
-         PRIVATE WATCH REQUEST FORM
-         Original fields and message contents preserved.
-         =================================================== */
+    document.addEventListener('click', e => {
 
-      const requestForm =
-        document.getElementById('watch-request-form');
+      const a = e.target.closest('a[href^="#"]');
 
-      const textButton =
-        document.getElementById('request-text');
+      if (
+        !a ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      ) return;
 
-      const whatsappButton =
-        document.getElementById('request-whatsapp');
+      const id = a.getAttribute('href').slice(1);
 
-      const requestAlert =
-        document.getElementById('request-form-alert');
+      if (!routes.has(id)) return;
 
-      if (!requestForm) return;
+      e.preventDefault();
 
-      requestForm.querySelector('fieldset').disabled = false;
+      openView(id,a);
+    });
 
-      const field = name =>
-        String(
-          new FormData(requestForm).get(name) || ''
-        ).trim();
+    dialogs.forEach(d => {
 
-      /* Compose the private inquiry. No server submission. */
+      d.querySelector('[data-back]').addEventListener(
+        'click',
+        backView
+      );
 
-      const requestText = replyMethod => [
-        'Hello Christian, I would like help sourcing a watch.',
-        '',
-        `Name: ${field('name')}`,
-        `Email: ${field('email')}`,
-        `Phone / WhatsApp: ${field('phone')}`,
-        `Shipping state / country: ${field('location')}`,
-        '',
-        `Brand, model & reference: ${field('watch')}`,
-        `Preferred year range: ${field('year')}`,
-        `Condition: ${field('condition')}`,
-        `Box & papers: ${field('boxPapers')}`,
-        `Budget range (USD): ${field('budget')}`,
-        `Timeline: ${field('timeline')}`,
-        `Notes: ${field('notes')}`,
-        '',
-        `Preferred Reply Method: ${replyMethod}`
-      ].join('\n');
+      d.querySelector('[data-close]').addEventListener(
+        'click',
+        () => closeView()
+      );
 
-      const markInvalid = (id, invalid) => {
-        const el = document.getElementById(id);
-
-        if (!el) return;
-
-        if (invalid) {
-          el.setAttribute('aria-invalid', 'true');
-        } else {
-          el.removeAttribute('aria-invalid');
-        }
-      };
-
-      /* Client-side validation */
-
-      const validateRequest = () => {
-        const name = field('name');
-        const email = field('email');
-        const phone = field('phone');
-        const watch = field('watch');
-
-        const emailOk =
-          !email ||
-          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-        let message = '';
-        let focusId = '';
-
-        if (!name) {
-          message = 'Please provide your name.';
-          focusId = 'request-name';
-        } else if (!email && !phone) {
-          message = 'Please provide either your email or phone / WhatsApp.';
-          focusId = 'request-email';
-        } else if (!emailOk) {
-          message = 'Please check your email address.';
-          focusId = 'request-email';
-        } else if (!watch) {
-          message = 'Please provide the brand, model & reference.';
-          focusId = 'request-watch';
-        }
-
-        markInvalid('request-name', !name);
-
-        markInvalid(
-          'request-email',
-          (!email && !phone) || !emailOk
-        );
-
-        markInvalid(
-          'request-phone',
-          !email && !phone
-        );
-
-        markInvalid('request-watch', !watch);
-
-        if (requestAlert) {
-          requestAlert.textContent = message;
-
-          requestAlert.classList.toggle(
-            'show',
-            Boolean(message)
-          );
-        }
-
-        if (focusId) {
-          const el = document.getElementById(focusId);
-
-          if (el) {
-            el.focus();
-          }
-        }
-
-        return !message;
-      };
-
-      /* TEXT — device-appropriate SMS URL */
-
-      if (textButton) {
-        textButton.addEventListener('click', () => {
-
-          if (!validateRequest()) return;
-
-          const separator =
-            /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-            (
-              navigator.platform === 'MacIntel' &&
-              navigator.maxTouchPoints > 1
-            )
-              ? '&'
-              : '?';
-
-          window.location.href =
-            `sms:+${PHONE}${separator}body=${encodeURIComponent(
-              requestText('Text')
-            )}`;
-        });
-      }
-
-      /* EMAIL — pre-filled subject and complete inquiry */
-
-      requestForm.addEventListener('submit', event => {
-        event.preventDefault();
-
-        if (!validateRequest()) return;
-
-        const subject = encodeURIComponent(
-          `Private Watch Request: ${field('watch') || 'Watch Request'}`
-        );
-
-        window.location.href =
-          `mailto:${EMAIL}?subject=${subject}&body=${encodeURIComponent(
-            requestText('Email')
-          )}`;
+      d.addEventListener('cancel', e => {
+        e.preventDefault();
+        closeView();
       });
 
-      /* WHATSAPP — pre-filled private inquiry */
+      d.addEventListener('pointerdown', e => {
+        pointerOutside = e.target === d && outside(d,e);
+      });
 
-      if (whatsappButton) {
-        whatsappButton.addEventListener('click', () => {
+      d.addEventListener('click', e => {
+        if (
+          pointerOutside &&
+          e.target === d &&
+          outside(d,e)
+        ) {
+          closeView();
+        }
 
-          if (!validateRequest()) return;
+        pointerOutside = false;
+      });
+    });
 
-          window.open(
-            `https://wa.me/${PHONE}?text=${encodeURIComponent(
-              requestText('WhatsApp')
-            )}`,
-            '_blank',
-            'noopener,noreferrer'
-          );
-        });
+    window.addEventListener('hashchange', () => {
+
+      if (routes.has(hash()) && hash() !== 'email') {
+        openView(hash(),null,false);
+      } else {
+        closeView(false);
       }
+    });
 
-    })();
-  </script>
+    if (routes.has(hash()) && hash() !== 'email') {
+      openView(hash(),null,false);
+    }
+  }
+
+  /* Small-screen pagination: all steps and form fields remain available. */
+
+  const processSteps = [
+    ...document.querySelectorAll('#how-it-works .step')
+  ];
+
+  let processIndex = 0;
+
+  function processPage(index){
+
+    processIndex = Math.max(
+      0,
+      Math.min(processSteps.length - 1,index)
+    );
+
+    processSteps.forEach((step,i) => {
+      step.classList.toggle(
+        'current-step',
+        i === processIndex
+      );
+    });
+
+    document.getElementById('process-status').textContent =
+      `Step ${processIndex+1} of ${processSteps.length}`;
+
+    document.querySelector('[data-process-prev]').disabled =
+      processIndex === 0;
+
+    document.querySelector('[data-process-next]').disabled =
+      processIndex === processSteps.length - 1;
+  }
+
+  processPage(0);
+
+  document.querySelector('[data-process-prev]').addEventListener(
+    'click',
+    () => processPage(processIndex-1)
+  );
+
+  document.querySelector('[data-process-next]').addEventListener(
+    'click',
+    () => processPage(processIndex+1)
+  );
+
+  function formPage(index){
+
+    document.getElementById('request').dataset.page =
+      String(index);
+
+    document.querySelectorAll('[data-form-page]').forEach(b => {
+
+      b.setAttribute(
+        'aria-pressed',
+        String(Number(b.dataset.formPage) === index)
+      );
+    });
+  }
+
+  formPage(0);
+
+  document.querySelectorAll('[data-form-page]').forEach(b => {
+
+    b.addEventListener('click', () => {
+      formPage(Number(b.dataset.formPage));
+    });
+  });
+
+  /* Request form: all fields optional. */
+
+  const requestForm =
+    document.getElementById('watch-request-form');
+
+  const textButton =
+    document.getElementById('request-text');
+
+  const whatsappButton =
+    document.getElementById('request-whatsapp');
+
+  const requestAlert =
+    document.getElementById('request-form-alert');
+
+  if (!requestForm) return;
+
+  requestForm.querySelector('fieldset').disabled = false;
+
+  const field = name =>
+    String(new FormData(requestForm).get(name) || '').trim();
+
+  const requestText = replyMethod => {
+
+    const entries = [
+      ['Name','name'],
+      ['Email','email'],
+      ['Phone / WhatsApp','phone'],
+      ['Shipping state / country','location'],
+      ['Brand, model & reference','watch'],
+      ['Preferred year range','year'],
+      ['Condition','condition'],
+      ['Box & papers','boxPapers'],
+      ['Budget range (USD)','budget'],
+      ['Timeline','timeline'],
+      ['Notes','notes']
+    ];
+
+    const details = entries
+      .filter(([,key]) => field(key))
+      .map(([label,key]) => `${label}: ${field(key)}`);
+
+    const intro = field('watch')
+      ? 'Hello Christian, I would like help sourcing a watch.'
+      : 'Hello Christian, I would like a complimentary watch sourcing consultation.';
+
+    return [
+      intro,
+      '',
+      ...details,
+      '',
+      `Preferred Reply Method: ${replyMethod}`
+    ].join('\n');
+  };
+
+  const markInvalid = (id, invalid) => {
+
+    const el = document.getElementById(id);
+
+    if (!el) return;
+
+    if (invalid) {
+      el.setAttribute('aria-invalid','true');
+    } else {
+      el.removeAttribute('aria-invalid');
+    }
+  };
+
+  const validateRequest = () => {
+
+    const email = field('email');
+
+    const valid =
+      !email ||
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    markInvalid('request-email',!valid);
+
+    requestAlert.textContent = valid
+      ? ''
+      : 'Please check your email address or leave it blank.';
+
+    requestAlert.classList.toggle('show',!valid);
+
+    if (!valid) {
+      formPage(0);
+      document.getElementById('request-email').focus();
+    }
+
+    return valid;
+  };
+
+  /* Email preparation with native email, Gmail and Outlook alternatives. */
+
+  function prepareEmail(subject,body,trigger){
+
+    const native =
+      `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    if (!navigate) {
+      window.location.href = native;
+      return;
+    }
+
+    document.getElementById('email-native').href = native;
+
+    document.getElementById('email-gmail').href =
+      'https://mail.google.com/mail/?' +
+      new URLSearchParams({
+        view:'cm',
+        fs:'1',
+        to:EMAIL,
+        su:subject,
+        body
+      });
+
+    document.getElementById('email-outlook').href =
+      'https://outlook.live.com/mail/0/deeplink/compose?' +
+      new URLSearchParams({
+        to:EMAIL,
+        subject,
+        body
+      });
+
+    document.getElementById('email-draft').value =
+      `To: ${EMAIL}\nSubject: ${subject}\n\n${body}`;
+
+    document.getElementById('email-status').textContent = '';
+
+    navigate('email',trigger);
+  }
+
+  document.getElementById('copy-email').addEventListener(
+    'click',
+    async () => {
+
+      const draft =
+        document.getElementById('email-draft');
+
+      const status =
+        document.getElementById('email-status');
+
+      try {
+
+        await navigator.clipboard.writeText(draft.value);
+
+        status.textContent = 'Inquiry copied.';
+
+      } catch (_) {
+
+        draft.focus();
+        draft.select();
+
+        status.textContent =
+          'Select Copy in your browser or press Ctrl+C / Command+C.';
+      }
+    }
+  );
+
+  document.querySelectorAll('[data-consult-email]').forEach(a => {
+
+    a.addEventListener('click', e => {
+
+      if (
+        !navigate ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        e.altKey
+      ) return;
+
+      e.preventDefault();
+
+      prepareEmail(
+        'Private Watch Consultation',
+        'Hello Christian, I would like a complimentary watch sourcing consultation.',
+        a
+      );
+    });
+  });
+
+  /* SMS message generator. */
+
+  if (textButton) {
+
+    textButton.addEventListener('click', () => {
+
+      if (!validateRequest()) return;
+
+      const separator =
+        /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (
+          navigator.platform === 'MacIntel' &&
+          navigator.maxTouchPoints > 1
+        )
+        ? '&'
+        : '?';
+
+      window.location.href =
+        `sms:+${PHONE}${separator}body=${encodeURIComponent(requestText('Text'))}`;
+    });
+  }
+
+  /* Email message generator. */
+
+  requestForm.addEventListener('submit', event => {
+
+    event.preventDefault();
+
+    if (!validateRequest()) return;
+
+    const subject = field('watch')
+      ? `Private Watch Request: ${field('watch')}`
+      : 'Private Watch Consultation';
+
+    prepareEmail(
+      subject,
+      requestText('Email'),
+      event.submitter
+    );
+  });
+
+  /* WhatsApp message generator. */
+
+  if (whatsappButton) {
+
+    whatsappButton.addEventListener('click', () => {
+
+      if (!validateRequest()) return;
+
+      window.open(
+        `https://wa.me/${PHONE}?text=${encodeURIComponent(requestText('WhatsApp'))}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    });
+  }
+
+})();
+</script>
 
 </body>
 </html>
