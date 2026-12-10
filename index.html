@@ -1,8 +1,3 @@
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,12 +19,13 @@
 
   <style>
     :root {
-      --gold-face:linear-gradient(135deg,#FFF4CC 0%,#E5C158 38%,#C99E32 100%);
-      --gold-button:linear-gradient(180deg,#fff1bf 0%,#f5dda0 16%,#eac974 48%,#d2a44e 80%,#b78835 97%,#9c7029 100%);
-      --founder-metal:linear-gradient(180deg,#fff3cc 0%,#e5c57c 35%,#b89146 65%,#f2d896 100%);
+      /* ONE GOLD: change these two lines to restyle every gold item */
+      --gold:#E5C158;
+      --gold-metal:linear-gradient(180deg,#F4DA85 0%,#E5C158 32%,#E5C158 46%,#FAE7A0 52%,#E5C158 62%,#D6AF45 100%);
+      --gold-depth:drop-shadow(0 1px 0 #7a5a18) drop-shadow(0 2px 2px #000b);
       --copy:#F5E7C6;
-      --pale:#D6C299;
-      --secondary:#EFE0B9;
+      --pale:#F5E7C6;
+      --secondary:#F5E7C6;
       --nav-height:60px;
       --trinity-watermark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 242'%3E%3Cpath fill='%23E5C158' d='M144,94L109,92L92,95L68,104L49,116L30,135L17,154L5,184L3,198L8,197L23,203L48,206L52,209L66,209L87,205L114,192L100,179L79,187L58,190L29,187L27,180L38,156L56,132L60,132L81,119L102,112L126,110L142,113L141,103Z M77,128L86,145L88,154L101,168L101,172L109,180L124,188L128,194L140,200L167,208L202,208L205,205L224,202L236,197L229,169L215,142L194,119L174,106L171,126L185,133L205,157L213,180L211,187L173,189L147,182L129,172L112,156L101,140L93,121Z M120,2L99,23L85,45L75,74L73,95L92,89L93,77L103,46L119,26L122,26L133,39L140,56L144,59L143,62L149,81L150,106L147,122L139,141L125,160L133,167L139,168L144,166L143,163L160,138L161,129L165,124L165,110L168,105L167,79L161,57L149,33L135,15Z M53,216L56,216L58,220L63,220L72,226L74,230L89,236L107,239L108,241L133,241L134,239L162,232L187,215L171,215L158,222L132,229L108,229L85,223L70,215Z M86,32L57,46L43,58L31,73L22,90L16,109L15,142L25,132L27,107L41,74L48,69L58,56L67,52L71,47L78,45Z M155,32L160,41L191,64L199,74L199,78L205,83L214,111L215,132L223,141L225,136L224,112L219,93L210,75L187,49L170,38Z'/%3E%3C/svg%3E");
     }
@@ -66,13 +62,14 @@
     }
 
     img{max-width:100%;height:auto}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     a{color:inherit;text-decoration:none}
     button,input,select,textarea{font:inherit}
     button{cursor:pointer}
     [hidden]{display:none!important}
     p{margin-bottom:1.15rem}
-    ::selection{background:rgba(232,197,107,.38);color:#F3DFA5}
-    :focus-visible{outline:2px solid #f7e2a0;outline-offset:3px}
+    ::selection{background:rgba(229,193,88,.38);color:#E5C158}
+    :focus-visible{outline:2px solid #E5C158;outline-offset:3px}
 
     /* Original metallic gold navigation */
 
@@ -115,43 +112,26 @@
       font-weight:600;
       letter-spacing:.18em;
       text-transform:uppercase;
-      color:#FFE8A3;
-      filter:drop-shadow(0 1px 0 #70501b)
-             drop-shadow(0 2px 3px #000a);
+      position:relative;
+      color:var(--gold);
     }
 
-    nav a:hover,
-    nav a:focus-visible,
-    nav a[aria-current] {
-      text-decoration:underline;
-      text-underline-offset:7px;
-      text-decoration-color:#E5C158;
+    nav a:hover::after,
+    nav a:focus-visible::after,
+    nav a[aria-current]::after {
+      content:"";
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:6px;
+      height:1px;
+      background:var(--gold);
     }
 
     .nav-home{display:none}
 
     .js:not([data-view=home]) .nav-home {
       display:inline-flex;
-    }
-
-    @supports(background-clip:text) {
-      nav a {
-        background-image:var(--gold-face),linear-gradient(#FFF4CC,#C99E32);
-        background-repeat:no-repeat;
-        background-position:center,50% 78%;
-        background-size:100% 100%,0 1px;
-        background-clip:text,padding-box;
-        -webkit-background-clip:text,padding-box;
-        -webkit-text-fill-color:transparent;
-        transition:background-size .3s ease;
-      }
-
-      nav a:hover,
-      nav a:focus-visible,
-      nav a[aria-current] {
-        background-size:100% 100%,100% 1px;
-        text-decoration:none;
-      }
     }
 
     /* Dedicated content views */
@@ -207,14 +187,14 @@
       height:1px;
       margin:auto;
       border:0;
-      background:linear-gradient(90deg,transparent,#e8c56b 25%,#f7e2a0 50%,#e8c56b 75%,transparent);
+      background:linear-gradient(90deg,transparent,#E5C158 25%,#E5C158 50%,#E5C158 75%,transparent);
     }
 
     h1,h2,h3 {
       font-weight:600;
       line-height:1.25;
       text-wrap:balance;
-      color:#FFE8A3;
+      color:#E5C158;
     }
 
     h2 {
@@ -254,19 +234,26 @@
 
     .inline-gold,.gold-italic,main strong,.policy strong {
       font-weight:700;
-      color:#FFE8A3;
+      color:#E5C158;
     }
 
+    /* The same polished 3D gold on every gold heading, label and highlight */
     @supports(background-clip:text) {
-      h1.hero-tag,h2,h3,.kicker,.step-title,
-      .form-subheading,.field label,.inline-gold,
-      .gold-italic,main strong,#about .closing {
-        background-image:var(--gold-face);
+      nav a,h1.hero-tag,h2,h3,.kicker,.form-subheading,.field label,
+      .question,#about .closing,.sig-name,.sig-role,.inline-gold,
+      .gold-italic,main strong,footer .tag {
+        background-image:var(--gold-metal);
+        background-size:100% 1lh;
+        background-position:center;
         background-clip:text;
         -webkit-background-clip:text;
         -webkit-text-fill-color:transparent;
-        filter:drop-shadow(0 1px 0 #70501b)
-               drop-shadow(0 2px 3px #000a);
+        text-shadow:none;
+        filter:var(--gold-depth);
+      }
+
+      .inline-gold,.gold-italic,main strong {
+        background-size:100% 100%;
       }
     }
 
@@ -279,11 +266,10 @@
       font-style:italic;
       font-size:1.55rem;
       line-height:1.85;
-      color:#FFE8A3;
+      color:#E5C158;
     }
 
     .question {
-      text-shadow:0 2px 10px #000c;
       margin-bottom:1.8rem;
     }
 
@@ -300,7 +286,7 @@
     #about h2{font-size:clamp(1.7rem,2.7vw,2.15rem);margin-bottom:18px}
     #about .kicker{margin-bottom:7px}
     #about .story{max-width:900px;margin:0 auto 15px;line-height:1.6}
-    #about .founder-introduction{max-width:900px;margin:0 auto 15px;padding:0 0 13px;border-bottom:1px solid #e5c15838}
+    #about .founder-introduction{max-width:900px;margin:0 auto 15px;padding:0 0 13px;border-bottom:1px solid #E5C15838}
     #about .founder-introduction .story{margin:0 auto}
     #about .founder-intro-name{font-size:1.1em}
     #about .closing{font-size:clamp(1.1rem,1.65vw,1.35rem);margin:12px auto 0;line-height:1.5}
@@ -315,14 +301,14 @@
       margin:auto;
       border-radius:14px;
       background:
-        radial-gradient(520px 220px at 50% 0%,#f7e2a014,transparent 70%),
+        radial-gradient(520px 220px at 50% 0%,#E5C15814,transparent 70%),
         linear-gradient(180deg,#142e1f 0%,#0f2318 55%,#0a1911 100%);
-      border:1px solid #b8923a;
-      border-top-color:#e8cd8d;
-      border-bottom-color:#946d2f;
+      border:1px solid #E5C158;
+      border-top-color:#E5C158;
+      border-bottom-color:#E5C158;
       box-shadow:
-        inset 0 1px 0 #f7e2a066,
-        inset 0 0 0 1px #f7e2a00d,
+        inset 0 1px 0 #E5C15866,
+        inset 0 0 0 1px #E5C1580d,
         inset 0 -2px 0 #0007,
         0 2px 0 #0006,
         0 18px 36px #000a;
@@ -353,11 +339,10 @@
     .privacy-intro{max-width:960px;margin:0 auto 1.6rem}
     #pursuit .btn,#concierge .btn{min-height:44px;padding:11px 23px;font-size:.8125rem;letter-spacing:.12em}
 
-    #authenticity .wrap>p {
-      max-width:960px;
-      margin:auto;
-      color:var(--pale);
-    }
+    #authenticity .wrap>p{max-width:960px;margin:0 auto 20px}
+    #authenticity h2{margin-bottom:18px}
+    .promises{list-style:none;max-width:860px;margin:0 auto;font-size:1.1rem;line-height:1.6}
+    .promises li{padding:10px 0;border-top:1px solid #E5C15855}
 
     #authenticity .btn{margin-top:26px}
 
@@ -376,16 +361,16 @@
       text-transform:uppercase;
       text-align:center;
       color:#211708;
-      background:var(--gold-button);
-      border:1px solid #eacb81;
-      border-top-color:#fff2c2;
-      border-bottom-color:#906321;
+      background:var(--gold-metal);
+      border:1px solid #E5C158;
+      border-top-color:#E5C158;
+      border-bottom-color:#E5C158;
       box-shadow:
         inset 0 2px 1px #fff8dcdf,
         inset 1px 0 0 #fff0ba70,
         inset -1px 0 0 #80521e50,
         inset 0 -3px 1px #80521e80,
-        0 2px 0 #72501e,
+        0 2px 0 #7a5a18,
         0 8px 16px #0008;
       text-shadow:0 1px 0 #fff0b68c;
       transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
@@ -430,12 +415,12 @@
     .step {
       min-width:0;
       padding:18px 22px;
-      border:1px solid #b8923a;
-      border-top-color:#e8cd8d;
-      border-bottom-color:#946d2f;
+      border:1px solid #E5C158;
+      border-top-color:#E5C158;
+      border-bottom-color:#E5C158;
       border-radius:12px;
       background:linear-gradient(180deg,#203a2a 0%,#11281b 60%,#0c1d13 100%);
-      box-shadow:inset 0 1px 0 #ffe8a42b,0 8px 18px #0005;
+      box-shadow:inset 0 1px 0 #E5C1582b,0 8px 18px #0005;
     }
 
     .step-num {
@@ -445,10 +430,10 @@
       width:40px;
       height:40px;
       margin:0 auto 10px;
-      border:1px solid #e8cb86;
-      border-top-color:#fff2c2;
+      border:1px solid #E5C158;
+      border-top-color:#E5C158;
       border-radius:50%;
-      background:var(--gold-button);
+      background:var(--gold-metal);
       color:#06110B;
       font-size:1.2rem;
       font-weight:700;
@@ -456,7 +441,7 @@
       box-shadow:
         inset 0 2px 1px #fff9ddaa,
         inset 0 -3px 1px #79501e66,
-        0 3px 0 #6b491d,
+        0 3px 0 #7a5a18,
         0 6px 12px #0008;
     }
 
@@ -495,11 +480,11 @@
     }
 
     .sig-name,.sig-role {
-      color:#E5C57C;
+      color:var(--gold);
       width:fit-content;
       max-width:100%;
       margin-inline:auto;
-      filter:drop-shadow(0 1px 0 #765321)
+      filter:drop-shadow(0 1px 0 #7a5a18)
              drop-shadow(0 2px 3px #000a);
     }
 
@@ -520,22 +505,13 @@
       margin-bottom:0;
     }
 
-    @supports(background-clip:text) {
-      .sig-name,.sig-role {
-        background-image:var(--founder-metal);
-        background-clip:text;
-        -webkit-background-clip:text;
-        -webkit-text-fill-color:transparent;
-      }
-    }
-
     .contact-divider {
       width:170px;
       max-width:60%;
       height:1px;
       border:0;
       margin:16px auto 18px;
-      background:linear-gradient(90deg,transparent,#b8923a80 30%,#e8c56b80 50%,#b8923a80 70%,transparent);
+      background:linear-gradient(90deg,transparent,#E5C15880 30%,#E5C15880 50%,#E5C15880 70%,transparent);
     }
 
     #contact .founder-headline {
@@ -545,11 +521,6 @@
       letter-spacing:0;
       padding:0;
       margin:0 auto 8px;
-      color:#E6C882;
-      background:none;
-      -webkit-text-fill-color:currentColor;
-      filter:none;
-      text-shadow:0 2px 4px #0008;
     }
 
     #contact .card-intro {
@@ -569,42 +540,14 @@
       margin:0 auto;
     }
 
-    /* Compact polished gold buttons: original gold colors, deeper bevel. */
     #contact .card .actions .btn {
       justify-self:stretch;
       width:100%;
       min-width:0;
-      max-width:100%;
-      min-height:38px;
+      min-height:44px;
       padding:8px 10px;
-      border-radius:5px;
-      font:600 .85rem/1.25 "Segoe UI",Arial,Helvetica,sans-serif;
+      font-size:.8rem;
       letter-spacing:.06em;
-      border:1px solid #E9D39B;
-      border-top-color:#FFF1C4;
-      border-bottom-color:#8E642D;
-      background:
-        linear-gradient(180deg,#FFF1C4b3 0%,#FFF1C433 18%,transparent 42%,#8E642D26 78%,#8E642D99 100%),
-        linear-gradient(90deg,#B78C49 0%,#D9B875 13%,#E9D19A 48%,#D9B875 82%,#B58A47 100%);
-      box-shadow:
-        inset 0 1px 1px #FFF1C4,
-        inset 1px 0 1px #FFF0BC88,
-        inset -1px 0 1px #FFF0BC88,
-        inset 0 -3px 1px #8E642D,
-        0 2px 0 #89612C,
-        0 5px 10px #0007;
-      color:#111814;
-      text-shadow:0 1px 0 #FFF1C466;
-    }
-
-    #contact .card .actions .btn:hover {
-      filter:brightness(1.08);
-      transform:translateY(-1px);
-    }
-
-    #contact .card .actions .btn:active {
-      transform:translateY(1px);
-      box-shadow:inset 0 2px 4px #50330973,0 1px 2px #0007;
     }
 
     .sig-info {
@@ -624,10 +567,10 @@
     .sig-info a:hover {
       text-decoration:underline;
       text-underline-offset:4px;
-      color:#E6C882;
+      color:#E5C158;
     }
 
-    .contact-separator{color:#E6C882}
+    .contact-separator{color:#E5C158}
 
     /* Fit the complete contact profile on shorter laptop screens. */
     @media(min-width:769px) and (max-height:620px) {
@@ -677,13 +620,13 @@
 
     .form-subheading {
       grid-column:1/-1;
-      border-bottom:1px solid #b8923a80;
+      border-bottom:1px solid #E5C15880;
       padding-bottom:5px;
       font-size:.8rem;
       font-weight:600;
       text-transform:uppercase;
       letter-spacing:.12em;
-      color:#FFE8A3;
+      color:#E5C158;
     }
 
     .field {
@@ -701,7 +644,7 @@
       font-weight:700;
       text-transform:uppercase;
       letter-spacing:.07em;
-      color:#FFE8A3;
+      color:#E5C158;
     }
 
     .field input,.field select,.field textarea {
@@ -710,7 +653,7 @@
       min-height:44px;
       padding:8px 10px;
       border-radius:8px;
-      border:1px solid #e8c56b73;
+      border:1px solid #E5C15873;
       background:#0005;
       color:var(--copy);
       font:1rem/1.4 Georgia,serif;
@@ -734,7 +677,7 @@
 
     .more-specs {
       margin-top:8px;
-      border-block:1px solid #b8923a73;
+      border-block:1px solid #E5C15873;
     }
 
     .more-specs summary {
@@ -794,7 +737,7 @@
       max-width:820px;
       margin:12px auto 0;
       padding:12px;
-      border-top:1px solid #b8923a80;
+      border-top:1px solid #E5C15880;
       text-align:center;
     }
 
@@ -814,7 +757,7 @@
       width:100%;
       margin-top:10px;
       padding:10px;
-      border:1px solid #b8923a;
+      border:1px solid #E5C158;
       background:#07140d;
       color:var(--pale);
       font:16px/1.4 Georgia,serif;
@@ -833,12 +776,12 @@
       max-height:85dvh;
       margin:auto;
       padding:0;
-      border:1px solid #b8923a;
-      border-top-color:#f7e2a0;
+      border:1px solid #E5C158;
+      border-top-color:#E5C158;
       border-radius:14px;
       background:linear-gradient(180deg,#142e1f,#0a1911);
       color:var(--copy);
-      box-shadow:inset 0 1px 0 #f7e2a059,0 24px 60px #000c;
+      box-shadow:inset 0 1px 0 #E5C15859,0 24px 60px #000c;
       overflow:hidden;
     }
 
@@ -863,11 +806,11 @@
       z-index:2;
       min-height:44px;
       padding:.6rem 1.1rem;
-      border:1px solid #b8923a;
-      border-top-color:#f7e2a0;
+      border:1px solid #E5C158;
+      border-top-color:#E5C158;
       border-radius:8px;
       background:#0f2318;
-      color:#f7e2a0;
+      color:#E5C158;
       font:700 .75rem/1.3 Georgia,serif;
       letter-spacing:.14em;
       text-transform:uppercase;
@@ -893,7 +836,7 @@
     .policy a {
       text-decoration:underline;
       text-underline-offset:3px;
-      color:#E6C973;
+      color:#E5C158;
       overflow-wrap:anywhere;
     }
 
@@ -905,7 +848,7 @@
       border:2px solid #E5C158;
       border-radius:12px;
       background:#1d3523;
-      box-shadow:inset 0 1px 0 #fff4cc40,0 8px 22px #0007;
+      box-shadow:inset 0 1px 0 #E5C15840,0 8px 22px #0007;
     }
 
     .policy .wire h3 {
@@ -913,7 +856,7 @@
       text-align:center;
       margin:0 0 .9rem;
       padding-bottom:.7rem;
-      border-bottom:1px solid #e5c15873;
+      border-bottom:1px solid #E5C15873;
     }
 
     .policy .wire p {
@@ -932,20 +875,10 @@
 
     /* Original footer */
 
-    footer{flex:none;padding:10px 20px 12px;font-size:.84rem;line-height:1.45;color:var(--pale)}
+    footer{flex:none;padding:10px 20px 12px;font-size:.84rem;line-height:1.45;color:var(--gold)}
     footer p{margin:0 0 3px}
-    footer>p:first-child{color:#FFE8A3;font-weight:600}
-    footer .tag{font-style:italic;letter-spacing:.12em}
-    footer .small{max-width:960px;margin:0 auto;font-size:.8rem}
-    .about-footer{display:none;color:#E5C158;line-height:1.45}
-    .about-footer>p:first-child{color:#E5C158;font-style:italic;letter-spacing:.08em}
-    .about-footer .small{font-size:.82rem}
-    .js[data-view=about] .about-footer{display:block}
-    .js[data-view=about] .site-footer{display:none}
-    @media(min-width:900px){
-      .site-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 22px}
-      .site-footer p,.site-footer .small{margin:0}
-    }
+    footer .tag{font-style:italic;font-weight:700;letter-spacing:.08em}
+    footer .small{max-width:960px;margin:0 auto}
 
     /* Desktop inquiry matches the approved compact reference. */
     @media(min-width:940px){
@@ -1007,7 +940,7 @@
       .more-specs{margin-top:6px}
       .response-note,.form-note{line-height:1.35;margin-top:5px}
       .request-form .actions{margin-top:6px}
-      .js[data-view=request] .site-footer{padding-top:6px;padding-bottom:7px}
+      .js[data-view=request] footer{padding-top:6px;padding-bottom:7px}
     }
 
     /* Mobile navigation and content */
@@ -1025,7 +958,6 @@
       #about{font-size:1rem}
       .showcase p{font-size:1.0625rem}
       .pursuit-line{display:inline}
-      .pursuit-line+.pursuit-line::before{content:" "}
 
       h2 {
         font-size:clamp(1.75rem,3.2vw,2.5rem);
@@ -1087,7 +1019,7 @@
         text-shadow:none!important;
       }
 
-      .btn,.privacy-button,#contact .card .actions .btn {
+      .btn,.privacy-button {
         background:ButtonFace!important;
         color:ButtonText!important;
         box-shadow:none!important;
@@ -1143,7 +1075,7 @@
       <h2>Enduring Legacy</h2>
 
       <div class="founder-introduction">
-        <p class="story">I&rsquo;m <strong class="inline-gold founder-intro-name">Christian Alexander</strong>. Founder, <span class="inline-gold">Trinitas Aeterna Trading LLC</span></p>
+        <p class="story">I&rsquo;m <strong class="inline-gold founder-intro-name">Christian Alexander</strong>, founder of <span class="inline-gold">Trinitas Aeterna Trading LLC</span>.</p>
       </div>
 
       <p class="story">I founded Trinitas Aeterna with a singular purpose: to offer a more personal and discerning approach to the acquisition of exceptional timepieces. Operating exclusively by private commission, I work directly with you to source the watch you seek, with discretion, meticulous attention to detail, and transparency at every stage.</p>
@@ -1163,11 +1095,10 @@
     <div class="wrap">
       <div class="ask">
 
-        <p class="question"><span class="pursuit-line">&ldquo;What is the one watch you&rsquo;ve been pursuing</span><span class="pursuit-line">that nobody else has been able to put on your wrist?&rdquo;</span></p>
+        <p class="question"><span class="pursuit-line">&ldquo;What is the one watch you&rsquo;ve been pursuing </span><span class="pursuit-line">that nobody else has been able to put on your wrist?&rdquo;</span></p>
 
         <div class="actions view-links">
           <a class="btn" href="#request">Tell Me the Watch</a>
-          <a class="btn" href="#contact">Complimentary Consultation</a>
         </div>
 
       </div>
@@ -1188,9 +1119,7 @@
         <p>Every timepiece is acquired exclusively on commission. With no public showroom and no static inventory, you receive dedicated private representation focused entirely on authenticity, condition, provenance, and completeness.</p>
 
         <div class="actions view-links">
-          <a class="btn" href="#request">Request a Watch</a>
           <a class="btn" href="#how-it-works">How It Works</a>
-          <a class="btn" href="#authenticity">Our Standard of Verification</a>
         </div>
 
       </div>
@@ -1211,7 +1140,7 @@
         <li class="step">
           <span class="step-num" aria-hidden="true">1</span>
           <h3 class="step-title">Define Your Pursuit</h3>
-          <p>Your search begins with a personal review and a direct reply within 24 hours.</p>
+          <p>Tell me the brand, model, and reference you have in mind, or ask for guidance.</p>
         </li>
 
         <li class="step">
@@ -1229,7 +1158,7 @@
         <li class="step">
           <span class="step-num" aria-hidden="true">4</span>
           <h3 class="step-title">Authentication and Fulfillment</h3>
-          <p>Every timepiece is authenticated by an independent third party before it is delivered to you. Shipping is arranged with insurance and signature required, and the exact terms are confirmed with you in advance.</p>
+          <p>After independent authentication, your watch ships insured with a signature required. Exact terms are confirmed with you in advance.</p>
         </li>
 
       </ol>
@@ -1248,7 +1177,15 @@
 
       <h2>Our Standard of Verification</h2>
 
-      <p>Before a timepiece ever reaches your wrist, it undergoes independent third-party authentication, thorough provenance review, and complete disclosure of its condition and accompanying accessories. Your peace of mind always comes first. In fine horology, trust is earned one timepiece at a time.</p>
+      <p>Trinitas Aeterna opens in 2027. Rather than borrowed praise, here is what you can hold me to.</p>
+
+      <!-- When confirmed, add your authenticator's name to the first item. -->
+      <ul class="promises">
+        <li><strong>Independent authentication</strong> by a third party before any watch is delivered to you.</li>
+        <li><strong>Full disclosure</strong> of the condition, accessories, and provenance information available, before you commit.</li>
+        <li><strong>Direct dealing</strong> with me, the founder, from first message to delivery.</li>
+        <li><strong>Wire safety:</strong> payment is by wire transfer. Always confirm the instructions with me by phone before sending funds.</li>
+      </ul>
 
       <a class="btn" href="#request">Request a Watch</a>
 
@@ -1274,6 +1211,8 @@
 
         <fieldset disabled>
 
+          <legend class="sr-only">Watch request details</legend>
+
           <div class="form-grid primary-fields">
 
             <div class="form-subheading client-heading">Client Information</div>
@@ -1281,6 +1220,7 @@
             <div class="field">
               <label for="request-name">Name</label>
               <input id="request-name"
+                     type="text"
                      name="name"
                      autocomplete="name"
                      placeholder="Full name">
@@ -1309,6 +1249,7 @@
             <div class="field">
               <label for="request-location">Shipping state / country</label>
               <input id="request-location"
+                     type="text"
                      name="location"
                      autocomplete="address-level1"
                      placeholder="e.g., Texas, USA">
@@ -1319,6 +1260,7 @@
             <div class="field full watch-field">
               <label for="request-watch">Brand, model &amp; reference</label>
               <input id="request-watch"
+                     type="text"
                      name="watch"
                      placeholder="e.g., Rolex Daytona 126500LN">
             </div>
@@ -1336,6 +1278,7 @@
               <div class="field">
                 <label for="request-year">Preferred year range</label>
                 <input id="request-year"
+                       type="text"
                        name="year"
                        placeholder="e.g., 2022 to 2026, or Open">
               </div>
@@ -1361,13 +1304,14 @@
                   <option>Full Set (Box &amp; Papers)</option>
                   <option>Watch &amp; Papers Only</option>
                   <option>Watch Only</option>
-                  <option>Open to Either</option>
+                  <option>Open to Any</option>
                 </select>
               </div>
 
               <div class="field">
                 <label for="request-budget">Budget range (USD)</label>
                 <input id="request-budget"
+                       type="text"
                        name="budget"
                        placeholder="e.g., $25,000 to $35,000">
               </div>
@@ -1403,7 +1347,6 @@
             <button class="btn" type="button" id="request-text">Send by Text</button>
             <button class="btn" type="submit">Send by Email</button>
             <button class="btn" type="button" id="request-whatsapp">Send by WhatsApp</button>
-            <a class="btn" href="#contact">Complimentary Consultation</a>
           </div>
 
           <div class="email-fallback" id="form-email-fallback" hidden>
@@ -1472,7 +1415,7 @@
 
       <h2 class="founder-headline">Chasing a specific watch?</h2>
 
-      <p class="card-intro">Complimentary sourcing consultation. Tell me what you&rsquo;re after when you&rsquo;re ready to make it happen.<br>I review every request personally and reply directly within 24 hours.</p>
+      <p class="card-intro">Complimentary sourcing consultation. Tell me what you&rsquo;re after when you&rsquo;re ready to make it happen.</p>
 
       <div class="actions">
 
@@ -1492,7 +1435,7 @@
 
       <div class="sig-info">
 
-        <a href="tel:+13106003351">(310) 600-3351</a>
+        <a href="tel:+13106003351">(310)&nbsp;600&#8209;3351</a>
 
         <span class="contact-separator" aria-hidden="true">&bull;</span>
 
@@ -1578,7 +1521,7 @@
 
       <h3>Wire Transfer Safety</h3>
 
-      <p>Wire instructions are provided directly by Christian Alexander. Always confirm details by phone at <a href="tel:+13106003351">+1-310-600-3351</a> before wiring funds. Changes to payment instructions are never made by email or text alone. If anything looks different, call first before sending funds.</p>
+      <p>Wire instructions are provided directly by Christian Alexander. Always confirm details by phone at <a href="tel:+13106003351">+1&#8209;310&#8209;600&#8209;3351</a> before wiring funds. Changes to payment instructions are never made by email or text alone. If anything looks different, call first before sending funds.</p>
 
     </div>
 
@@ -1701,21 +1644,11 @@
 
 </dialog>
 
-<!-- Original footer -->
+<!-- Footer -->
 
-<footer class="site-footer">
-
-  <p>&copy; <span id="year">2027</span> <span class="inline-gold">Trinitas Aeterna Trading LLC</span></p>
-
-  <p class="tag">Private Acquisitions.</p>
-
-  <p class="small">Independent dealer. Not affiliated with or endorsed by any watch manufacturer.</p>
-
-</footer>
-
-<footer class="about-footer">
-  <p>Private Acquisition Advisory</p>
-  <p>&copy; 2027 Trinitas Aeterna Trading LLC. All rights reserved.</p>
+<footer>
+  <p class="tag">Private Acquisition Advisory</p>
+  <p>&copy; <span id="year">2027</span> Trinitas Aeterna Trading LLC. All rights reserved.</p>
   <p class="small">Independent watch advisor and dealer. Not affiliated with, authorized by, or endorsed by any watch manufacturer.</p>
 </footer>
 
@@ -1845,7 +1778,6 @@
     }
 
     root.classList.remove('modal-open');
-    openButton.focus();
 
   };
 
@@ -1948,7 +1880,7 @@
   /* Validate email only when voluntarily provided */
 
   const emailField=document.getElementById('request-email');
-  const alert=document.getElementById('request-form-alert');
+  const formAlert=document.getElementById('request-form-alert');
 
   const valid=()=>{
 
@@ -1956,9 +1888,9 @@
       !field('email') ||
       /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field('email'));
 
-    alert.hidden=ok;
+    formAlert.hidden=ok;
 
-    alert.textContent=ok
+    formAlert.textContent=ok
       ? ''
       : 'Please check your email address or leave it blank.';
 
@@ -1979,7 +1911,7 @@
 
   emailField.addEventListener('input',()=>{
 
-    alert.hidden=true;
+    formAlert.hidden=true;
     emailField.removeAttribute('aria-invalid');
 
   });
@@ -2138,6 +2070,3 @@
 
 </body>
 </html>
-
-
-
