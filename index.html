@@ -19,10 +19,8 @@
 
   <style>
     :root {
-      /* ONE GOLD: change these two lines to restyle every gold item */
+      /* ONE GOLD: change this line to restyle every gold item */
       --gold:#E5C158;
-      --gold-metal:linear-gradient(180deg,#F4DA85 0%,#E5C158 32%,#E5C158 46%,#FAE7A0 52%,#E5C158 62%,#D6AF45 100%);
-      --gold-depth:drop-shadow(0 1px 0 #7a5a18) drop-shadow(0 2px 2px #000b);
       --copy:#F5E7C6;
       --pale:#F5E7C6;
       --secondary:#F5E7C6;
@@ -237,24 +235,12 @@
       color:#E5C158;
     }
 
-    /* The same polished 3D gold on every gold heading, label and highlight */
-    @supports(background-clip:text) {
-      nav a,h1.hero-tag,h2,h3,.kicker,.form-subheading,.field label,
-      .question,#about .closing,.sig-name,.sig-role,.inline-gold,
-      .gold-italic,main strong,footer .tag {
-        background-image:var(--gold-metal);
-        background-size:100% 1lh;
-        background-position:center;
-        background-clip:text;
-        -webkit-background-clip:text;
-        -webkit-text-fill-color:transparent;
-        text-shadow:none;
-        filter:var(--gold-depth);
-      }
-
-      .inline-gold,.gold-italic,main strong {
-        background-size:100% 100%;
-      }
+    /* The same solid gold with 3D depth on every heading, label and highlight */
+    nav a,h1.hero-tag,h2,h3,.kicker,.form-subheading,.field label,
+    .question,#about .closing,.signature,.sig-name,.sig-role,.inline-gold,
+    .gold-italic,main strong,footer .tag {
+      color:var(--gold);
+      text-shadow:0 1px 0 #7a5a18,0 2px 3px #000b;
     }
 
     main section:not(.hero) p,
@@ -290,6 +276,8 @@
     #about .founder-introduction .story{margin:0 auto}
     #about .founder-intro-name{font-size:1.1em}
     #about .closing{font-size:clamp(1.1rem,1.65vw,1.35rem);margin:12px auto 0;line-height:1.5}
+
+    #about .signature{margin:6px auto 0;font-weight:600;letter-spacing:.08em}
 
     /* Original emerald plaques and watermarks */
 
@@ -361,15 +349,13 @@
       text-transform:uppercase;
       text-align:center;
       color:#211708;
-      background:var(--gold-metal);
+      background:var(--gold);
       border:1px solid #E5C158;
       border-top-color:#E5C158;
       border-bottom-color:#E5C158;
       box-shadow:
-        inset 0 2px 1px #fff8dcdf,
-        inset 1px 0 0 #fff0ba70,
-        inset -1px 0 0 #80521e50,
-        inset 0 -3px 1px #80521e80,
+        inset 0 3px 5px -2px #fff1bf,
+        inset 0 -4px 6px -3px #7a5a18,
         0 2px 0 #7a5a18,
         0 8px 16px #0008;
       text-shadow:0 1px 0 #fff0b68c;
@@ -433,15 +419,15 @@
       border:1px solid #E5C158;
       border-top-color:#E5C158;
       border-radius:50%;
-      background:var(--gold-metal);
+      background:var(--gold);
       color:#06110B;
       font-size:1.2rem;
       font-weight:700;
       line-height:1;
       box-shadow:
-        inset 0 2px 1px #fff9ddaa,
-        inset 0 -3px 1px #79501e66,
-        0 3px 0 #7a5a18,
+        inset 0 3px 5px -2px #fff1bf,
+        inset 0 -4px 6px -3px #7a5a18,
+        0 2px 0 #7a5a18,
         0 6px 12px #0008;
     }
 
@@ -1084,6 +1070,8 @@
 
       <p class="closing">&ldquo;Because some timepieces are not merely bought. They are pursued.&rdquo;</p>
 
+      <p class="signature">Christian Alexander, Founder</p>
+
     </div>
   </section>
 
@@ -1252,7 +1240,7 @@
                      type="text"
                      name="location"
                      autocomplete="address-level1"
-                     placeholder="e.g., Texas, USA">
+                     placeholder="e.g., Los Angeles">
             </div>
 
             <div class="form-subheading watch-heading">Timepiece Specifications</div>
