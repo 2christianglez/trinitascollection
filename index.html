@@ -9,6 +9,8 @@
 
 
 
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,7 +38,7 @@
       --copy:#F5E7C6;
       --pale:#D6C299;
       --secondary:#EFE0B9;
-      --nav-height:88px;
+      --nav-height:60px;
       --trinity-watermark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 242'%3E%3Cpath fill='%23E5C158' d='M144,94L109,92L92,95L68,104L49,116L30,135L17,154L5,184L3,198L8,197L23,203L48,206L52,209L66,209L87,205L114,192L100,179L79,187L58,190L29,187L27,180L38,156L56,132L60,132L81,119L102,112L126,110L142,113L141,103Z M77,128L86,145L88,154L101,168L101,172L109,180L124,188L128,194L140,200L167,208L202,208L205,205L224,202L236,197L229,169L215,142L194,119L174,106L171,126L185,133L205,157L213,180L211,187L173,189L147,182L129,172L112,156L101,140L93,121Z M120,2L99,23L85,45L75,74L73,95L92,89L93,77L103,46L119,26L122,26L133,39L140,56L144,59L143,62L149,81L150,106L147,122L139,141L125,160L133,167L139,168L144,166L143,163L160,138L161,129L165,124L165,110L168,105L167,79L161,57L149,33L135,15Z M53,216L56,216L58,220L63,220L72,226L74,230L89,236L107,239L108,241L133,241L134,239L162,232L187,215L171,215L158,222L132,229L108,229L85,223L70,215Z M86,32L57,46L43,58L31,73L22,90L16,109L15,142L25,132L27,107L41,74L48,69L58,56L67,52L71,47L78,45Z M155,32L160,41L191,64L199,74L199,78L205,83L214,111L215,132L223,141L225,136L224,112L219,93L210,75L187,49L170,38Z'/%3E%3C/svg%3E");
     }
 
@@ -60,7 +62,9 @@
       text-align:center;
       color:var(--copy);
       min-height:100vh;
-      min-height:100dvh;
+      min-height:100svh;
+      display:flex;
+      flex-direction:column;
       overflow-x:hidden;
       background:
         radial-gradient(ellipse 900px 620px at 50% 18%,rgba(29,67,45,.42),transparent 72%),
@@ -85,7 +89,8 @@
       top:0;
       z-index:20;
       background:#0a170f;
-      padding:22px 32px;
+      flex:none;
+      padding:8px 24px;
     }
 
     header::after {
@@ -103,7 +108,7 @@
       display:flex;
       flex-wrap:wrap;
       justify-content:center;
-      gap:2px 28px;
+      gap:0 clamp(12px,2.1vw,28px);
       max-width:1180px;
       margin:auto;
     }
@@ -159,11 +164,14 @@
 
     /* Dedicated content views */
 
+    main {flex:1 0 auto;display:flex;flex-direction:column;min-width:0}
+
     main section:not(.hero) {
       position:relative;
       isolation:isolate;
-      min-height:calc(100svh - var(--nav-height));
-      padding:26px 32px;
+      flex:1 0 auto;
+      min-width:0;
+      padding:22px clamp(20px,4vw,56px);
       display:flex;
       flex-direction:column;
       justify-content:center;
@@ -179,26 +187,26 @@
 
     .js main>section:not(.is-active){display:none}
     .js main>hr{display:none}
-    .js[data-view=home] main>.hero+hr{display:block}
     main>section:focus{outline:none}
 
     /* Protected original homepage */
 
     main .hero {
-      padding:48px 24px 110px;
-      min-height:92vh;
+      padding:18px 24px;
+      flex:1 0 auto;
+      min-width:0;
       display:flex;
       align-items:center;
       justify-content:center;
       background:radial-gradient(ellipse 410px 310px at 50% 225px,#193223 0%,#11251a 50%,#0a170f 100%),#0a170f;
     }
 
-    .hero .wrap{max-width:1180px}
+    .hero .wrap{width:100%;max-width:1080px;min-width:0}
 
     .hero img {
       display:block;
-      width:min(360px,80vw);
-      margin:0 auto 1.5rem;
+      width:min(340px,76vw,49svh);
+      margin:0 auto 16px;
       filter:drop-shadow(0 8px 18px #0009);
     }
 
@@ -233,11 +241,11 @@
     }
 
     .hero-tag {
-      font-size:1.375rem;
+      font-size:clamp(1.125rem,1.8vw,1.375rem);
       font-weight:500;
       letter-spacing:.14em;
       padding-left:.22em;
-      line-height:1.7;
+      line-height:1.45;
       text-transform:uppercase;
       margin:0 auto .2rem;
       max-width:960px;
@@ -295,26 +303,15 @@
 
     /* Enduring Legacy */
 
-    #about{padding-top:16px}
-    #about h2{margin-bottom:20px}
-    #about .kicker{margin-bottom:.6rem}
-
-    #about .story {
-      max-width:960px;
-      margin:0 auto 16px;
-      line-height:1.65;
-    }
-
-    #about .founder-introduction {
-      max-width:960px;
-      margin:0 auto 22px;
-      padding:12px 0 15px;
-      border-bottom:1px solid #e5c15838;
-    }
-
+    #about{padding:20px clamp(20px,4vw,56px);font-size:1.0625rem;line-height:1.6}
+    #about .wrap{max-width:1020px}
+    #about h2{font-size:clamp(1.7rem,2.7vw,2.15rem);margin-bottom:18px}
+    #about .kicker{margin-bottom:7px}
+    #about .story{max-width:900px;margin:0 auto 15px;line-height:1.6}
+    #about .founder-introduction{max-width:900px;margin:0 auto 15px;padding:0 0 13px;border-bottom:1px solid #e5c15838}
     #about .founder-introduction .story{margin:0 auto}
-    #about .founder-intro-name{font-size:1.12em}
-    #about .question{margin-bottom:20px;line-height:1.5}
+    #about .founder-intro-name{font-size:1.1em}
+    #about .closing{font-size:clamp(1.1rem,1.65vw,1.35rem);margin:12px auto 0;line-height:1.5}
 
     /* Original emerald plaques and watermarks */
 
@@ -339,8 +336,7 @@
         0 18px 36px #000a;
     }
 
-    main section:not(.hero):not(#pursuit):not(#concierge):not(#request):not(#contact)::before,
-    .ask::before,.showcase::before,
+    main section:not(.hero):not(#request):not(#contact)::before,
     .request-form::before,.card.plaque::after {
       content:"";
       position:absolute;
@@ -357,25 +353,13 @@
       z-index:-1;
     }
 
-    .ask {
-      padding:clamp(1.75rem,4vw,3rem) clamp(1.25rem,4vw,2.75rem);
-    }
-
-    .ask .question {
-      max-width:1060px;
-      margin:0 auto 28px;
-    }
-
+    .ask,.showcase{width:100%;max-width:1020px;margin:auto;padding:0}
+    .ask .question{max-width:940px;margin:0 auto 26px;font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.7}
     .pursuit-line{display:block}
-
-    .showcase {
-      padding:clamp(2rem,5vw,3.25rem) clamp(1.25rem,4vw,2.75rem);
-    }
-
-    .showcase p,.privacy-intro {
-      max-width:960px;
-      margin:0 auto 1.6rem;
-    }
+    #concierge h2{font-size:clamp(1.8rem,3vw,2.3rem);margin-bottom:24px}
+    .showcase p{max-width:880px;margin:0 auto 26px;font-size:1.2rem;line-height:1.7}
+    .privacy-intro{max-width:960px;margin:0 auto 1.6rem}
+    #pursuit .btn,#concierge .btn{min-height:44px;padding:11px 23px;font-size:.8125rem;letter-spacing:.12em}
 
     #authenticity .wrap>p {
       max-width:960px;
@@ -425,7 +409,7 @@
       box-shadow:inset 0 2px 4px #50330973,0 1px 2px #0007;
     }
 
-    .hero .btn{margin-top:2rem}
+    .hero .btn{margin-top:20px;padding:12px 28px}
 
     .actions {
       display:flex;
@@ -643,47 +627,24 @@
 
     /* Private request - all fields optional */
 
-    #request{padding:16px 32px}
-    #request h2{margin-bottom:10px}
-    #request .kicker{margin-bottom:.4rem}
-
-    #request .form-intro {
-      max-width:960px;
-      margin:0 auto 10px;
-      font-size:1.125rem;
-      line-height:1.5;
-    }
-
-    #request .all-optional {
-      font-size:1rem;
-      color:var(--pale);
-      margin:0 auto 12px;
-    }
-
-    .request-form {
-      padding:18px 28px;
-      text-align:left;
-    }
-
-    .request-form fieldset {
-      border:0;
-      min-width:0;
-    }
-
-    .form-grid {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:10px 16px;
-    }
+    #request{padding:14px clamp(18px,3vw,40px)}
+    #request .wrap{max-width:1080px}
+    #request h2{font-size:clamp(1.6rem,2.4vw,1.95rem);margin-bottom:7px}
+    #request .kicker{margin-bottom:4px}
+    #request .form-intro{max-width:1000px;margin:0 auto 5px;font-size:1rem;line-height:1.45}
+    #request .all-optional{font-size:.9rem;color:var(--pale);margin:0 auto 8px}
+    .request-form{padding:12px 16px;text-align:left;font:1rem/1.4 Georgia,"Times New Roman",serif}
+    .request-form fieldset{border:0;min-width:0}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
 
     .form-subheading {
       grid-column:1/-1;
       border-bottom:1px solid #b8923a80;
       padding-bottom:5px;
-      font-size:.9rem;
+      font-size:.8rem;
       font-weight:600;
       text-transform:uppercase;
-      letter-spacing:.14em;
+      letter-spacing:.12em;
       color:#FFE8A3;
     }
 
@@ -697,17 +658,19 @@
     .field.full{grid-column:1/-1}
 
     .field label {
-      font-size:.85rem;
+      font-size:.77rem;
+      line-height:1.3;
       font-weight:700;
       text-transform:uppercase;
-      letter-spacing:.09em;
+      letter-spacing:.07em;
       color:#FFE8A3;
     }
 
     .field input,.field select,.field textarea {
       width:100%;
+      min-width:0;
       min-height:44px;
-      padding:8px 12px;
+      padding:8px 10px;
       border-radius:8px;
       border:1px solid #e8c56b73;
       background:#0005;
@@ -724,13 +687,15 @@
       color:var(--copy);
     }
 
+    .field [aria-invalid=true]{border-color:#ffd1be}
+
     .field textarea {
-      min-height:90px;
+      min-height:64px;
       resize:vertical;
     }
 
     .more-specs {
-      margin-top:12px;
+      margin-top:8px;
       border-block:1px solid #b8923a73;
     }
 
@@ -758,14 +723,14 @@
       padding:0;
     }
 
-    .more-specs .form-grid{padding:4px 0 16px}
+    .more-specs .form-grid{padding:5px 0 10px}
 
     .response-note,.form-note {
-      font-size:1rem;
-      line-height:1.5;
+      font-size:.875rem;
+      line-height:1.4;
       text-align:center;
       color:var(--secondary);
-      margin:12px auto 0;
+      margin:8px auto 0;
     }
 
     .response-note{font-style:italic}
@@ -776,11 +741,12 @@
       margin:8px 0;
     }
 
-    .request-form .actions{margin-top:12px}
+    .request-form .actions{margin-top:8px;gap:10px}
 
     .request-form .btn,.email-fallback .btn {
       font-size:.8rem;
-      padding:10px 18px;
+      min-height:44px;
+      padding:9px 15px;
     }
 
     /* Inline email preparation, no additional modals */
@@ -928,29 +894,35 @@
 
     /* Original footer */
 
-    footer {
-      padding:1.5rem 1.35rem 3.25rem;
-      font-size:1.375rem;
-      line-height:1.85;
-      color:var(--pale);
+    footer{flex:none;padding:10px 20px 12px;font-size:.84rem;line-height:1.45;color:var(--pale)}
+    footer p{margin:0 0 3px}
+    footer>p:first-child{color:#FFE8A3;font-weight:600}
+    footer .tag{font-style:italic;letter-spacing:.12em}
+    footer .small{max-width:960px;margin:0 auto;font-size:.8rem}
+    .about-footer{display:none;color:#E5C158;line-height:1.45}
+    .about-footer>p:first-child{color:#E5C158;font-style:italic;letter-spacing:.08em}
+    .about-footer .small{font-size:.82rem}
+    .js[data-view=about] .about-footer{display:block}
+    .js[data-view=about] .site-footer{display:none}
+    @media(min-width:900px){
+      .site-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 22px}
+      .site-footer p,.site-footer .small{margin:0}
     }
 
-    footer p{margin-bottom:.55rem}
-
-    footer>p:first-child {
-      color:#FFE8A3;
-      font-weight:600;
+    /* Desktop inquiry matches the approved compact reference. */
+    @media(min-width:940px){
+      .primary-fields{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2fr);align-items:end}
+      .primary-fields .client-heading{grid-column:1/5;grid-row:1}
+      .primary-fields .watch-heading{grid-column:5;grid-row:1}
+      .primary-fields .field{grid-row:2}
+      .primary-fields .watch-field{grid-column:5}
+      .more-specs .form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
     }
 
-    footer .tag {
-      font-style:italic;
-      letter-spacing:.12em;
-      margin:.65rem 0 .85rem;
-    }
-
-    footer .small {
-      max-width:960px;
-      margin:auto;
+    @media(min-width:769px) and (max-width:939px){
+      .primary-fields{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+      .primary-fields .watch-field{grid-column:1/-1}
+      .request-form .actions .btn{padding-inline:10px;font-size:.75rem}
     }
 
     /* Responsive desktop sizing */
@@ -965,31 +937,46 @@
       .step p{font-size:1.1875rem;line-height:1.45}
       #how-it-works .btn{padding:12px 26px}
 
-      #about .founder-introduction {
-        max-width:1040px;
-        margin-bottom:14px;
-        padding:5px 0 12px;
-      }
-
       #contact{padding:18px 32px}
     }
 
-    @media(min-width:1000px) and (max-height:700px) {
-      #about{padding:14px 32px 18px}
-
-      #about .story,#about .founder-introduction .story {
-        max-width:1100px;
-        font-size:1.25rem;
-        line-height:1.5;
-        margin-bottom:12px;
-      }
-
-      #about h2{margin-bottom:14px}
-
-      #about .question,#about .closing {
-        font-size:1.4rem;
-        margin:12px auto;
-      }
+    @media(min-width:769px) and (max-height:700px){
+      main section:not(.hero){padding-top:14px;padding-bottom:14px}
+      #about{padding-top:12px;padding-bottom:12px}
+      #about h2{margin-bottom:12px}
+      #about .story{margin-bottom:12px;line-height:1.55}
+      #about .founder-introduction{margin-bottom:12px;padding-bottom:10px}
+      #request{padding-top:10px;padding-bottom:10px}
+      #contact .card{padding:16px 24px 18px}
+      .contact-logo{width:min(145px,22svh)}
+      #contact .card-intro{margin-bottom:16px}
+      #contact .card .actions{margin-bottom:12px}
+    }
+    @media(min-width:769px) and (max-height:560px){
+      main .hero{padding:12px 20px}
+      .hero img{width:min(340px,76vw,46svh);margin-bottom:10px}
+      .hero .btn{margin-top:14px}
+      #how-it-works h2{margin-bottom:10px;font-size:1.9rem}
+      .steps{gap:10px;margin-bottom:12px}
+      .step{padding:10px 14px}
+      .step-num{width:30px;height:30px;margin-bottom:5px;font-size:1rem}
+      .step-title{font-size:1rem;margin-bottom:5px}
+      .step p{font-size:1rem;line-height:1.45}
+      #request{padding-top:7px;padding-bottom:7px}
+      #request .kicker{line-height:1.25;margin-bottom:3px}
+      #request h2{margin-bottom:5px}
+      #request .form-intro{line-height:1.35;margin-bottom:4px}
+      #request .all-optional{margin-bottom:5px}
+      .request-form{padding:8px 14px}
+      .form-grid{gap:6px 10px}
+      .form-subheading{line-height:1.25;padding-bottom:4px}
+      .more-specs{margin-top:6px}
+      .response-note,.form-note{line-height:1.35;margin-top:5px}
+      .request-form .actions{margin-top:6px}
+      .js[data-view=request] .site-footer{padding-top:6px;padding-bottom:7px}
+      #contact .card{padding:12px 22px 14px}
+      .contact-logo{width:min(120px,20svh);margin-bottom:6px}
+      #contact .card-intro{font-size:1rem;margin-bottom:12px}
     }
 
     /* Mobile navigation and content */
@@ -1001,9 +988,13 @@
       nav{gap:0 14px}
       nav a{font-size:.76rem;letter-spacing:.09em}
 
-      main section:not(.hero),#request,#how-it-works {
-        padding:34px 20px;
-      }
+      main section:not(.hero),#request,#how-it-works{padding:22px 16px}
+      main .hero{padding:22px 16px}
+      .hero img{width:min(300px,76vw,44svh)}
+      #about{font-size:1rem}
+      .showcase p{font-size:1.0625rem}
+      .pursuit-line{display:inline}
+      .pursuit-line+.pursuit-line::before{content:" "}
 
       h2 {
         font-size:clamp(1.75rem,3.2vw,2.5rem);
@@ -1015,10 +1006,11 @@
       .btn,.privacy-button{padding:.85rem 1.7rem;font-size:.8rem}
       .actions{gap:12px}
       .view-links .btn{flex:1 1 220px}
-      .steps,.form-grid{grid-template-columns:1fr;gap:16px}
+      .steps{grid-template-columns:1fr;gap:12px}
+      .form-grid,.more-specs .form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
       .step{padding:20px 16px}
       .step p{font-size:1.125rem;line-height:1.7}
-      .request-form{padding:18px}
+      .request-form{padding:14px}
       .request-form .actions .btn{flex:1 1 150px}
       #contact .card{padding:24px 18px}
       .contact-logo{width:min(145px,75%)}
@@ -1042,10 +1034,12 @@
       .policy .wire{padding:1rem}
       .policy .wire p{font-size:1.125rem}
       .policy .wire h3{font-size:1.25rem}
-      footer{font-size:1.125rem;line-height:1.75}
+      footer{font-size:.84rem;line-height:1.45;padding:10px 14px}
     }
 
     @media(max-width:420px) {
+      .form-grid,.more-specs .form-grid{grid-template-columns:1fr}
+      .primary-fields .field{grid-column:1/-1}
       #contact .card .actions{grid-template-columns:1fr}
       #contact .card .actions .btn{width:100%;max-width:250px}
       .sig-info{flex-direction:column}
@@ -1079,6 +1073,7 @@
       }
     }
   </style>
+  <noscript><style>dialog.privacy-dialog{position:static;display:block;max-height:none;margin:20px auto}.privacy-dialog-inner{max-height:none;overflow:visible}.modal-close,[data-open-privacy]{display:none}</style></noscript>
 </head>
 
 <body>
@@ -1127,16 +1122,12 @@
       <h2>Enduring Legacy</h2>
 
       <div class="founder-introduction">
-
-        <p class="story">I&rsquo;m <strong class="inline-gold founder-intro-name">Christian Alexander</strong>, founder of <span class="inline-gold">Trinitas Aeterna Trading LLC</span>. Rather than operate a public storefront, I work privately and directly with you to source the exact timepiece you are pursuing, offering personal attention and transparency about condition and available provenance at every stage.</p>
-
+        <p class="story">I&rsquo;m <strong class="inline-gold founder-intro-name">Christian Alexander</strong>. Founder, <span class="inline-gold">Trinitas Aeterna Trading LLC</span></p>
       </div>
 
-      <p class="question">Some things are made to outlast us.</p>
+      <p class="story">I built Trinitas Aeterna as a private practice. No storefront. No public inventory. Just me, working directly with you to find the exact watch you&rsquo;ve been chasing, with complete honesty about its condition and history from the first conversation to the final delivery.</p>
 
-      <p class="story">A great watch does more than keep time. It marks the quiet milestones of a life, earned through discipline, worn through decades, and eventually passed down to the next wearer. An object built to endure across generations deserves to change hands with the same level of reverence.</p>
-
-      <p class="story">That conviction is woven into our name. In Latin, <span class="inline-gold">Trinitas Aeterna</span> translates to <em class="gold-italic">Eternal Trinity</em>, a tribute to <em class="gold-italic">the Father, the Son, and the Holy Spirit</em>. It serves as the foundation of this house. Every relationship, acquisition, and transaction is guided by faith, integrity, and a commitment to transparency.</p>
+      <p class="story">In Latin, <span class="inline-gold">Trinitas Aeterna</span> means <em class="gold-italic">Eternal Trinity</em>, honoring <em class="gold-italic">the Father, the Son, and the Holy Spirit</em>. It is more than a name on a door. It is the daily standard I hold myself to in every conversation and every timepiece I place: integrity, stewardship, and straight dealing.</p>
 
       <p class="closing">&ldquo;Because some timepieces are not merely bought. They are pursued.&rdquo;</p>
 
@@ -1149,7 +1140,7 @@
 
   <section id="pursuit">
     <div class="wrap">
-      <div class="ask plaque">
+      <div class="ask">
 
         <p class="question"><span class="pursuit-line">&ldquo;What is the one watch you&rsquo;ve been pursuing</span><span class="pursuit-line">that nobody else has been able to put on your wrist?&rdquo;</span></p>
 
@@ -1171,7 +1162,7 @@
 
       <h2>Concierge</h2>
 
-      <div class="showcase plaque">
+      <div class="showcase">
 
         <p>Every timepiece is acquired exclusively on commission. With no public showroom and no static inventory, you receive dedicated private representation focused entirely on authenticity, condition, provenance, and completeness.</p>
 
@@ -1262,9 +1253,9 @@
 
         <fieldset disabled>
 
-          <div class="form-grid">
+          <div class="form-grid primary-fields">
 
-            <div class="form-subheading">Client Information</div>
+            <div class="form-subheading client-heading">Client Information</div>
 
             <div class="field">
               <label for="request-name">Name</label>
@@ -1281,7 +1272,8 @@
                      type="email"
                      autocomplete="email"
                      inputmode="email"
-                     placeholder="Email address">
+                     placeholder="Email address"
+                     aria-describedby="request-form-alert">
             </div>
 
             <div class="field">
@@ -1301,9 +1293,9 @@
                      placeholder="e.g., Texas, USA">
             </div>
 
-            <div class="form-subheading">Timepiece Specifications</div>
+            <div class="form-subheading watch-heading">Timepiece Specifications</div>
 
-            <div class="field full">
+            <div class="field full watch-field">
               <label for="request-watch">Brand, model &amp; reference</label>
               <input id="request-watch"
                      name="watch"
@@ -1390,6 +1382,7 @@
             <button class="btn" type="button" id="request-text">Send by Text</button>
             <button class="btn" type="submit">Send by Email</button>
             <button class="btn" type="button" id="request-whatsapp">Send by WhatsApp</button>
+            <a class="btn" href="#contact">Complimentary Consultation</a>
           </div>
 
           <div class="email-fallback" id="form-email-fallback" hidden>
@@ -1431,10 +1424,6 @@
         <p class="form-note">For your security, please do not include banking details, passwords, or identification documents.</p>
 
       </form>
-
-      <div class="actions view-links">
-        <a class="btn" href="#contact">Complimentary Consultation</a>
-      </div>
 
     </div>
   </section>
@@ -1691,7 +1680,7 @@
 
 <!-- Original footer -->
 
-<footer>
+<footer class="site-footer">
 
   <p>&copy; <span id="year">2027</span> <span class="inline-gold">Trinitas Aeterna Trading LLC</span></p>
 
@@ -1699,6 +1688,12 @@
 
   <p class="small">Independent dealer. Not affiliated with or endorsed by any watch manufacturer.</p>
 
+</footer>
+
+<footer class="about-footer">
+  <p>Private Acquisition Advisory</p>
+  <p>&copy; 2027 Trinitas Aeterna Trading LLC. All rights reserved.</p>
+  <p class="small">Independent watch advisor and dealer. Not affiliated with, authorized by, or endorsed by any watch manufacturer.</p>
 </footer>
 
 <script>
@@ -1714,6 +1709,12 @@
 
   const views=[...document.querySelectorAll('main>section[id]')];
   const nav=[...document.querySelectorAll('header nav a')];
+
+  const header=document.querySelector('header');
+  const measureHeader=()=>root.style.setProperty('--nav-height',header.offsetHeight+'px');
+  if(typeof ResizeObserver==='function')new ResizeObserver(measureHeader).observe(header);
+  window.addEventListener('resize',measureHeader);
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
 
   const showView=(focus=false)=>{
 
@@ -1745,6 +1746,7 @@
 
     });
 
+    measureHeader();
     window.scrollTo(0,0);
 
     if(focus) {
@@ -1757,6 +1759,17 @@
   };
 
   root.classList.add('js');
+
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]');
+    if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+    const target=a.getAttribute('href');
+    if(!views.some(v=>'#'+v.id===target))return;
+    e.preventDefault();
+    if(location.hash!==target)history.pushState(null,'',target);
+    showView(true);
+  });
+  window.addEventListener('popstate',()=>showView(true));
 
   window.addEventListener(
     'hashchange',
@@ -1796,6 +1809,7 @@
       closeButton.focus();
 
     }
+    dialog.querySelector('.privacy-dialog-inner').scrollTop=0;
 
   });
 
@@ -1820,6 +1834,9 @@
     openButton.focus();
 
   });
+
+  window.addEventListener('popstate',()=>{if(dialog.open)closePrivacy()});
+  window.addEventListener('hashchange',()=>{if(dialog.open)closePrivacy()});
 
   dialog.addEventListener('cancel',e=>{
 
@@ -1865,6 +1882,11 @@
 
   const field=name=>
     String(new FormData(form).get(name)||'').trim();
+
+  form.addEventListener('input',()=>{
+    if(!document.getElementById('form-email-fallback').contains(document.activeElement))
+      document.getElementById('form-email-fallback').hidden=true;
+  });
 
   /* Omit every blank field from generated messages */
 
