@@ -6,62 +6,25 @@
 
 
 
-Scheduled
-
-Retry loading scheduled tasks
-
-Outputs
-
-01-homepage-founder-section.txt
-Doc
-
-02-beyond-the-timepiece.txt
-Doc
-
-index.html
-HTML
-
-Trinitas-complete-index-HTML.txt
-Doc
-
-Trinitas-final-audited-index-HTML.txt
-Doc
-
-Trinitas-SEO-updated-index-HTML.txt
-Doc
-
-Subagents
 
 
-Integration audit
-Done
 
 
-Recover original
-Done
 
 
-Font preservation
-Done
 
 
-Layout audit
-Done
-
-
-Live audit
-Done
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trinitas Collection | Trinitas Aeterna Trading LLC</title>
+  <title>Trinitas Collection | Trinitas Aeterna Trading LLC | Private Watch Sourcing</title>
   <meta name="description" content="Trinitas Collection is the website of Trinitas Aeterna Trading LLC, offering private timepiece sourcing by commission. Acquisitions open in 2027.">
   <meta name="theme-color" content="#0a170f">
   <link rel="icon" type="image/png" sizes="48x48" href="faviconLOGO2026.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:title" content="Trinitas Collection | Trinitas Aeterna Trading LLC">
+  <meta property="og:title" content="Trinitas Collection | Trinitas Aeterna Trading LLC | Private Watch Sourcing">
   <meta property="og:description" content="Trinitas Collection is the website of Trinitas Aeterna Trading LLC, offering private timepiece sourcing by commission. Acquisitions open in 2027.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://trinitascollection.com/">
@@ -1352,12 +1315,51 @@ html:not(.editorial-ready) .ta-editorial [data-ta-close] { display: none; }
   .ta-editorial .ta-logo-ornament::before, .ta-editorial .ta-logo-ornament::after { background: CanvasText; }
 }
 
+
+/* Final layout review: retain centered design and readable body copy. */
+footer{color:var(--copy)}
+footer .tag{color:var(--gold)}
+#about .ta-founder__copy{max-width:900px;text-align:left}
+#about .ta-founder__copy p{font-size:1.0625rem;line-height:1.55}
+#about .ta-founder__mark{display:flex;align-items:center;gap:12px;width:min(240px,100%);margin:8px auto}
+#about .ta-founder__mark::before,#about .ta-founder__mark::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#about .ta-founder__mark img{width:32px;height:32px;object-fit:contain;display:block}
+@media(min-width:1000px) and (max-height:700px){
+  body>header{padding-block:4px}
+  body>footer{font-size:.78rem;padding:6px 16px;line-height:1.35}
+  body>footer p{margin-bottom:2px}
+  #about.ta-founder{padding-block:8px}
+  #about .ta-founder__inner{max-width:1080px}
+  #about .ta-founder__copy{max-width:1000px}
+  #about .ta-founder__copy p{margin-bottom:7px;line-height:1.48}
+  #about .ta-founder__role{margin-bottom:8px}
+  #about .ta-founder__action{margin-top:8px}
+  #how-it-works{padding-block:8px}
+  #how-it-works .steps{gap:10px;margin-bottom:10px}
+  #how-it-works .step{padding:10px 14px}
+  #how-it-works .step p{font-size:1.0625rem;line-height:1.45}
+  #how-it-works .step-num{width:32px;height:32px;margin-bottom:5px}
+  #request .wrap{max-width:1180px}
+  #request .request-form{padding:9px 12px}
+  #request .form-grid{gap:6px 10px}
+  #request .form-intro{line-height:1.35}
+}
+@media(min-width:1000px) and (max-width:1049px){
+  #request .primary-fields{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr) minmax(0,1.7fr)}
+  #request .primary-fields .client-heading{grid-column:1/5;grid-row:1}
+  #request .primary-fields .watch-heading{grid-column:5;grid-row:1}
+  #request .primary-fields .field{grid-row:2}
+  #request .primary-fields .watch-field{grid-column:5}
+  #request .primary-fields label{font-size:.8rem;letter-spacing:.02em}
+}
+@media(max-width:768px){#about .ta-founder__copy{text-align:left}}
+
 </style>
   <noscript><style>dialog.privacy-dialog{position:static;display:block;max-height:none;margin:20px auto}.privacy-dialog-inner{max-height:none;overflow:visible}.modal-close,[data-open-privacy]{display:none}</style></noscript>
 
   <link rel="canonical" href="https://trinitascollection.com/">
   <meta property="og:site_name" content="Trinitas Collection">
-  <meta name="twitter:title" content="Trinitas Collection | Trinitas Aeterna Trading LLC">
+  <meta name="twitter:title" content="Trinitas Collection | Trinitas Aeterna Trading LLC | Private Watch Sourcing">
   <meta name="twitter:description" content="Trinitas Collection is the website of Trinitas Aeterna Trading LLC, offering private timepiece sourcing by commission. Acquisitions open in 2027.">
   <script type="application/ld+json">
 {
@@ -1438,6 +1440,7 @@ html:not(.editorial-ready) .ta-editorial [data-ta-close] { display: none; }
     <p class="ta-founder__eyebrow">Our Foundation</p>
     <h2 id="ta-founder-heading" class="ta-founder__heading">Meet the Founder</h2>
     <p class="ta-founder__subtitle">The Person Behind the Pursuit</p>
+<div class="ta-founder__mark" aria-hidden="true"><img src="faviconLOGO2026.png" width="48" height="48" alt=""></div>
     <p class="ta-founder__name">Christian Alexander</p>
     <p class="ta-founder__role">Founder · Trinitas Aeterna Trading LLC</p>
 
