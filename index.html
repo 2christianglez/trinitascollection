@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trinitas Collection | Private Watch Sourcing</title>
-  <meta name="description" content="Trinitas Collection is the website of Trinitas Aeterna Trading LLC, offering private timepiece sourcing by commission. Acquisitions open in 2027.">
+  <title>Trinitas Collection | Private Timepiece Acquisitions</title>
+  <meta name="description" content="Trinitas Collection is the website of Trinitas Aeterna Trading LLC, dedicated to private timepiece sourcing and acquisitions. Begin your pursuit with a personal consultation.">
   <meta name="theme-color" content="#0a170f">
   <link rel="icon" type="image/png" sizes="48x48" href="faviconLOGO2026.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:title" content="Trinitas Collection | Private Watch Sourcing">
-  <meta property="og:description" content="Trinitas Collection is the website of Trinitas Aeterna Trading LLC, offering private timepiece sourcing by commission. Acquisitions open in 2027.">
+  <meta property="og:title" content="Trinitas Collection | Private Timepiece Acquisitions">
+  <meta property="og:description" content="Trinitas Collection is the website of Trinitas Aeterna Trading LLC, dedicated to private timepiece sourcing and acquisitions. Begin your pursuit with a personal consultation.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://trinitascollection.com/">
   <meta property="og:image" content="https://trinitascollection.com/3LOGO.2026.png">
@@ -229,7 +229,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     .nav-home{display:inline-flex}
-    .js[data-view=home] .nav-home{display:none}
+    .js[data-view=home] .nav-home{display:inline-flex}
 
     .js:not([data-view=home]) .nav-home {
       display:inline-flex;
@@ -278,7 +278,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     .hero img {
       display:block;
-      width:min(340px,76vw,49svh);
+      width:min(340px,76vw,49vh);width:min(340px,76vw,49svh);
       margin:0 auto 16px;
       filter:drop-shadow(0 8px 18px #0009);
     }
@@ -562,8 +562,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     .contact-logo {
       display:block;
-      width:min(145px,48vw,23vh);
-      width:min(145px,48vw,23svh);
+      width:min(145px,48vw,23vh);width:min(145px,48vw,23svh);
       height:auto;
       margin:0 auto 10px;
       filter:drop-shadow(0 8px 18px #0009);
@@ -656,7 +655,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     /* Fit the complete contact profile on shorter laptop screens. */
     @media(min-width:769px) and (max-height:620px) {
-      .contact-logo{width:min(120px,20svh);margin-bottom:6px}
+      .contact-logo{width:min(120px,20vh);width:min(120px,20svh);margin-bottom:6px}
       .sig-name{margin-bottom:5px}
       .contact-divider{margin:9px auto 12px}
       #contact .founder-headline{font-size:1.5rem;margin-bottom:6px}
@@ -671,7 +670,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     @media(max-width:768px) {
-      .contact-logo{width:min(132px,42vw,22svh)}
+      .contact-logo{width:min(132px,42vw,22vh);width:min(132px,42vw,22svh)}
       #contact .card-intro{font-size:1rem;line-height:1.55;margin-bottom:16px}
       #contact .card .actions{gap:9px;width:min(390px,100%)}
       
@@ -985,7 +984,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     @media(min-width:769px) and (max-height:560px){
       main .hero{padding:12px 20px}
-      .hero img{width:min(340px,76vw,46svh);margin-bottom:10px}
+      .hero img{width:min(340px,76vw,46vh);width:min(340px,76vw,46svh);margin-bottom:10px}
       .hero .btn{margin-top:14px;}
       #how-it-works h2{margin-bottom:10px;font-size:1.9rem}
       .steps{gap:10px;margin-bottom:12px}
@@ -1018,7 +1017,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
       main section:not(.hero),#request,#how-it-works{padding:22px 16px}
       main .hero{padding:22px 16px}
-      .hero img{width:min(300px,76vw,44svh)}
+      .hero img{width:min(300px,76vw,44vh);width:min(300px,76vw,44svh)}
       #about{font-size:1rem}
       .showcase p{font-size:1.0625rem}
       .pursuit-line{display:inline}
@@ -1138,7 +1137,7 @@ body{overflow-wrap:break-word}
 main>section,.wrap{min-width:0;max-width:100%}
 .field input,.field select,.field textarea{max-width:100%;caret-color:var(--gold)}
 .field input:-webkit-autofill{-webkit-text-fill-color:var(--copy);box-shadow:0 0 0 1000px #0a1911 inset}
-@media(min-width:769px) and (max-height:700px){.hero img{width:min(300px,76vw,38svh)}}
+@media(min-width:769px) and (max-height:700px){.hero img{width:min(300px,76vw,38vh);width:min(300px,76vw,38svh)}}
 /* Founder introduction: the preferred centered, stacked presentation. */
 #about.ta-founder {
   padding: 14px clamp(20px, 4vw, 56px);
@@ -1339,13 +1338,69 @@ footer .tag{color:var(--gold)}
 
 /* Let short contact actions stack before their labels become cramped. */
 @media(max-width:360px){#contact .card .actions{grid-template-columns:1fr;max-width:260px}}
+
+/* Founder page: restore the personal introduction and make the complete letter readable in the same view. */
+#about.ta-founder{justify-content:flex-start;padding-block:clamp(22px,4vw,44px)}
+#about .ta-founder-person-name{margin:18px 0 3px;color:var(--gold);font:600 clamp(1.4rem,2.5vw,1.85rem)/1.3 Georgia,"Times New Roman",serif;letter-spacing:.015em}
+#about .ta-founder-person-role{margin:0 auto 22px;color:var(--secondary);font:.9rem/1.5 Georgia,serif;letter-spacing:.025em}
+#about .ta-founder__copy{max-width:780px;text-align:left;margin:0 auto;color:var(--copy)}
+#about .ta-founder__copy p{font:clamp(1.06rem,1.6vw,1.2rem)/1.7 Georgia,"Times New Roman",serif;letter-spacing:0;margin:0 0 .85em}
+#about .ta-founder__action{margin:20px auto 0}
+#about .ta-signed-quote{margin:clamp(26px,5vw,48px) auto}
+#founder-letter{width:100%;max-width:880px;margin:0 auto;padding:clamp(28px,5vw,48px) 0 0;border-top:1px solid #D6B06755;scroll-margin-top:16px}
+#founder-letter .wrap{width:100%;max-width:880px}
+#founder-letter:focus{outline:none}
+#about #ta-letter-heading{margin:0 auto 8px;font-size:clamp(1.8rem,4vw,2.65rem);letter-spacing:.07em}
+#request-form-unavailable a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:480px){#about .ta-founder__action .btn{max-width:100%;white-space:normal}}
+@media(forced-colors:active){#about .ta-founder-person-name,#about .ta-founder-person-role{color:CanvasText}#founder-letter{border-color:CanvasText}}
+
+
+/* Approved editorial and legal additions, scoped to preserve the original design. */
+#about .ta-founder__copy{max-width:1000px}
+#about .ta-founder__copy h3,.service-copy h3{color:var(--gold);font-size:clamp(1.05rem,1.6vw,1.25rem);margin:1.1rem 0 .45rem;letter-spacing:.06em;text-align:left}
+.inline-policy-link,.legal-links a{color:var(--ta-quote-gold);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#founder{justify-content:flex-start;padding-block:clamp(22px,4vw,44px)}
+#founder>.wrap{max-width:1000px}
+#founder .ta-founder-person-name{margin:14px auto 3px;color:var(--gold);font:600 clamp(1.4rem,2.5vw,1.85rem)/1.3 Georgia,serif}
+#founder .ta-founder-person-role{margin:0 auto 18px;color:var(--secondary);font:.95rem/1.5 Georgia,serif}
+#founder-letter{border-top:1px solid #D6B06755;max-width:880px;padding-top:24px}
+#founder-letter .ta-letter-body{max-width:840px}
+#founder-letter .ta-letter-title{color:var(--gold);text-transform:none}
+.founder-beyond{max-width:840px;margin:28px auto 0;border-top:1px solid #D6B06755;padding-top:22px}
+.founder-beyond h3{color:var(--gold);margin-bottom:8px;font-size:1.35rem}
+.founder-beyond p,.pursuit-note,.page-subtitle{color:var(--ta-quote-gold);font-style:italic;font-size:clamp(1.05rem,1.7vw,1.3rem)}
+.page-subtitle{margin:0 auto 12px}
+.service-copy{max-width:1000px;margin:auto;text-align:left}
+.service-copy p{font-size:clamp(1.05rem,1.65vw,1.25rem);line-height:1.55;margin-bottom:.85rem}
+.service-copy .actions{margin-top:20px}
+.verification-intro{font-size:1.06rem;line-height:1.45;margin:0 auto 15px}
+.verification-grid{margin:0 auto 18px}
+.verification-grid .step p{font-size:clamp(1rem,1.45vw,1.125rem);line-height:1.5}
+.verification-grid .step-title{font-size:1.08rem}
+.reference-example{display:block;color:var(--secondary);font:500 .82rem/1.4 "Trinitas Form",Georgia,serif;margin-top:4px;overflow-wrap:anywhere}
+#contact .sig-info a{color:var(--ta-quote-gold)}
+.authentic-trinity{width:44px;height:44px;margin:10px auto;background:var(--trinity-watermark) center/contain no-repeat}
+.ta-editorial .ed-author{color:var(--ta-quote-gold);font:600 1.25rem/1.45 Georgia,serif;margin:8px auto}
+.ta-editorial .ta-signature-company{color:var(--secondary);font-size:.95rem}
+.legal-links{font-size:.82rem;line-height:1.5;margin:5px 0 0}
+.legal-links span{color:var(--gold);margin:0 .35rem}
+@media(max-width:480px){#founder .wrap,#about .wrap{min-width:0}#founder-letter .ta-letter-body{font-size:1.06rem}.founder-beyond .btn{width:100%}.verification-grid .step{padding:16px}.legal-links{margin-top:9px}.page-subtitle{line-height:1.5}}
+
+
+/* Keep the original desktop five-field row aligned despite the optional reference example. */
+@media(min-width:1200px){#request{padding-inline:clamp(28px,2.6vw,40px)}#request .wrap{max-width:1290px}#request .form-intro{max-width:1120px}}
+@media(min-width:1000px){#request .primary-fields .field{align-self:start}#request .primary-fields .field label{min-height:1.3em}}
+@media(min-width:1000px) and (max-width:1199px){#request .primary-fields .field label{min-height:2.6em;display:flex;align-items:flex-end}#request-watch::placeholder{font-size:.87rem}}
+@media(max-width:360px){#request-watch::placeholder{font-size:.86rem}}
+
 </style>
-  <noscript><style>dialog.privacy-dialog{position:static;display:block;max-height:none;margin:20px auto}.privacy-dialog-inner{max-height:none;overflow:visible}.modal-close,[data-open-privacy]{display:none}</style></noscript>
+  <noscript><style>dialog.privacy-dialog{position:static;display:block;max-height:none;margin:20px auto}.privacy-dialog-inner{max-height:none;overflow:visible}.modal-close,button[data-open-policy]{display:none}</style></noscript>
 
   <link rel="canonical" href="https://trinitascollection.com/">
   <meta property="og:site_name" content="Trinitas Collection">
-  <meta name="twitter:title" content="Trinitas Collection | Private Watch Sourcing">
-  <meta name="twitter:description" content="Trinitas Collection is the website of Trinitas Aeterna Trading LLC, offering private timepiece sourcing by commission. Acquisitions open in 2027.">
+  <meta name="twitter:title" content="Trinitas Collection | Private Timepiece Acquisitions">
+  <meta name="twitter:description" content="Trinitas Collection is the website of Trinitas Aeterna Trading LLC, dedicated to private timepiece sourcing and acquisitions. Begin your pursuit with a personal consultation.">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1372,7 +1427,7 @@ footer .tag{color:var(--gold)}
         "@type": "Person",
         "name": "Christian Alexander"
       },
-      "description": "Private timepiece sourcing and acquisition by commission. Acquisitions open in 2027.",
+      "description": "Private timepiece sourcing and acquisitions.",
       "email": "Christian@TrinitasCollection.com",
       "telephone": "+1-310-600-3351"
     }
@@ -1387,6 +1442,7 @@ footer .tag{color:var(--gold)}
   <nav aria-label="Primary">
     <a class="nav-home" href="#home">Home</a>
     <a href="#about">About</a>
+    <a href="#founder">Founder</a>
     <a href="#pursuit">Pursuit</a>
     <a href="#concierge">Concierge</a>
     <a href="#request">Request</a>
@@ -1408,7 +1464,7 @@ footer .tag{color:var(--gold)}
            alt="Trinitas Aeterna Trading LLC logo"
            fetchpriority="high">
 
-      <h1 class="hero-tag">Curated Horology &amp; Fine Timepieces</h1>
+      <h1 class="hero-tag">Private Timepiece Acquisitions</h1>
 <p class="site-identity">Trinitas Collection is the website of Trinitas Aeterna Trading LLC.</p>
 
       <a class="btn" href="#pursuit">Begin Your Pursuit</a>
@@ -1420,11 +1476,18 @@ footer .tag{color:var(--gold)}
 
   <!-- About -->
 
-  <section id="about" class="ta-founder" aria-labelledby="ta-founder-heading">
+  <section id="about" class="ta-founder" aria-labelledby="ta-about-heading">
     <div class="wrap ta-founder__inner">
       <p class="ta-founder__eyebrow">Our Foundation</p>
-      <h2 id="ta-founder-heading" class="ta-founder__heading">Meet the Founder</h2>
-      <p class="ta-founder__subtitle">The Person Behind the Pursuit</p>
+      <h2 id="ta-about-heading" class="ta-founder__heading">About Trinitas</h2>
+      <div class="ta-founder__copy">
+        <p>Trinitas Aeterna Trading LLC is a privately owned company dedicated to locating the specific watch meant for your collection. With no retail storefront or pre-held stock to push, every search begins with a direct conversation with founder Christian Alexander, concluding with vetted, fully insured transit to ensure the timepiece arrives safely in your collection.</p>
+        <h3>The Meaning Behind the Name</h3>
+        <p><em>Trinitas Aeterna</em> is Latin for "Eternal Trinity," a name chosen to honor God, Jesus, and the Holy Spirit. This faith is the foundation upon which the company was built and the standard that governs how every client is treated. In a business rooted in personal trust, it serves as the founder's daily commitment to honesty, transparency, and doing right by the person on the other end of every transaction.</p>
+        <h3>The Hallmark of Integrity</h3>
+        <p>Every timepiece undergoes independent authentication prior to delivery. Trinitas Aeterna Trading LLC ensures complete transparency regarding condition, accessories, and available provenance before any acquisition proceeds. From initial inquiry to final delivery, clients communicate directly with the founder.</p>
+        <p><a class="inline-policy-link" href="#authenticity">Our Standard of Verification</a></p>
+      </div>
       <figure class="ta-signed-quote" aria-label="Quotation by Christian Alexander">
         <blockquote class="ta-quote-text"><span class="ta-quote-line">“My faith explains my purpose.</span>
           <span class="ta-quote-line">My passion explains my profession.</span>
@@ -1432,25 +1495,25 @@ footer .tag{color:var(--gold)}
         <figcaption><div class="ta-signed-mark">
           <img class="ta-signature-art" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="sync">
           <div class="ta-signature-divider" aria-hidden="true"><span></span><i></i><span></span></div>
-          <p class="ta-signature-caption">FOUNDER &amp; CURATOR</p>
+          <p class="ta-signature-caption">FOUNDER</p>
         </div></figcaption>
       </figure>
-      <div class="ta-founder__action">
-        <a class="btn" href="#founder-letter">Read the Founder’s Letter</a>
-        <p class="ta-founder__destination">An Enduring Legacy</p>
-      </div>
+      <div class="actions view-links"><a class="btn" href="#founder">Meet the Founder</a><a class="btn" href="#request">Request a Watch</a></div>
     </div>
   </section>
-
   <hr class="divider">
-
-  <section id="founder-letter" aria-labelledby="ta-letter-heading">
+  <section id="founder" aria-labelledby="ta-founder-heading">
     <div class="wrap">
-      <h2 id="ta-letter-heading" class="ta-letter-title">An Enduring Legacy</h2>
-      <p class="ta-letter-subtitle">A personal letter from the founder</p>
-      <article class="ta-letter-body" aria-labelledby="ta-letter-heading">
+      <p class="kicker">The Person Behind the Pursuit</p>
+      <h2 id="ta-founder-heading">Meet the Founder</h2>
+      <p class="ta-founder-person-name">Christian Alexander</p>
+      <p class="ta-founder-person-role">Founder, Trinitas Aeterna Trading LLC</p>
+      <div id="founder-letter" role="region" aria-labelledby="ta-letter-heading" tabindex="-1">
+        <h3 id="ta-letter-heading" class="ta-letter-title">An Enduring Legacy</h3>
+        <p class="ta-letter-subtitle">A personal letter from the founder</p>
+        <article class="ta-letter-body" aria-labelledby="ta-letter-heading">
         <p>A remarkable timepiece does more than measure time. It honors the moments God gives us, celebrates milestones of hard work and grace, and carries a family's story from one generation to the next.</p>
-        <p>I have loved watches for as long as I can remember, drawn to their craftsmanship, beauty, and the stories they carry. Over the years, that lifelong appreciation grew into a desire to help others discover timepieces that hold personal meaning for them. I believe every search deserves the same care and attention I would want for myself.</p>
+        <p>I have loved watches for as long as I can remember, drawn to their intricate craftsmanship, timeless beauty, and the stories they carry. Over the years, that lifelong appreciation grew into a desire to help others discover timepieces that hold personal meaning for them, approaching every search with the same care and attention I would expect for myself.</p>
         <p>There is a deeply personal meaning behind the name <em>Trinitas Aeterna</em>. Derived from the Latin words for <strong><em>Eternal Trinity</em></strong>, it reflects my desire to honor God the Father, Jesus Christ the Son, and the Holy Spirit. It stands as a daily commitment to put God first in all things.</p>
         <p>My vision goes beyond simply acquiring and selling fine watches. It is about serving others with purpose and building a name known for unwavering integrity, quiet discretion, and personal accountability.</p>
         <p>In a world where trust is often taken for granted, I believe it must be earned through honesty, humility, and an uncompromising commitment to doing what is right.</p>
@@ -1459,17 +1522,18 @@ footer .tag{color:var(--gold)}
         <p>Thank you for taking the time to learn a little about who I am and the purpose behind my work.</p>
         <p>With God at the center of all I do, my desire is to serve others faithfully, act with integrity, and be a good steward of all that He has entrusted to me.</p>
       </article>
-      <div class="ta-letter-signoff">
-        <p>With gratitude,</p>
-        <div class="ta-signed-mark">
-          <img class="ta-signature-art" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="sync">
-          <div class="ta-signature-divider" aria-hidden="true"><span></span><i></i><span></span></div>
-          <p class="ta-signature-caption">FOUNDER</p><p class="ta-signature-company">Trinitas Aeterna Trading LLC</p>
+        <div class="ta-letter-signoff">
+          <p>With gratitude,</p>
+          <div class="ta-signed-mark">
+            <img class="ta-signature-art" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="async">
+            <p class="ta-signature-company">Founder, Trinitas Aeterna Trading LLC</p>
+          </div>
         </div>
       </div>
-      <div class="ta-letter-actions">
-        <a class="btn" href="#about">Return to Founder</a>
-        <a id="ta-read-more" class="btn" href="#ta-beyond-the-timepiece" data-open-editorial aria-haspopup="dialog" aria-controls="ta-beyond-the-timepiece">Beyond the Timepiece</a>
+      <div class="founder-beyond">
+        <h3>Beyond the Timepiece</h3>
+        <p>A deeper reflection on time, faith and character.</p>
+        <div class="actions view-links"><a id="ta-read-more" class="btn" href="#ta-beyond-the-timepiece" data-open-editorial aria-haspopup="dialog" aria-controls="ta-beyond-the-timepiece">Continue Reading</a><a class="btn" href="#request">Request a Watch</a></div>
       </div>
     </div>
   </section>
@@ -1481,6 +1545,7 @@ footer .tag{color:var(--gold)}
   <section id="pursuit">
     <div class="wrap">
       <div class="ask">
+        <p class="kicker">The Pursuit</p>
 
         <figure class="ta-signed-quote" aria-label="Quotation by Christian Alexander">
         <blockquote class="ta-quote-text"><span class="ta-quote-line">&ldquo;What is the one watch you&rsquo;ve been pursuing</span>
@@ -1488,12 +1553,13 @@ footer .tag{color:var(--gold)}
         <figcaption><div class="ta-signed-mark">
           <img class="ta-signature-art" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="sync">
           <div class="ta-signature-divider" aria-hidden="true"><span></span><i></i><span></span></div>
-          <p class="ta-signature-caption">FOUNDER &amp; CURATOR</p>
+          <p class="ta-signature-caption">FOUNDER</p>
         </div></figcaption>
       </figure>
 
+        <p class="pursuit-note">Every pursuit begins with a conversation.</p>
         <div class="actions view-links">
-          <a class="btn" href="#request">Tell Me the Watch</a>
+          <a class="btn" href="#request">Begin Your Pursuit</a>
         </div>
 
       </div>
@@ -1506,17 +1572,17 @@ footer .tag{color:var(--gold)}
 
   <section id="concierge">
     <div class="wrap">
-
+      <p class="kicker">Private Acquisitions</p>
       <h2>Concierge</h2>
-
-      <div class="showcase">
-
-        <p>Every timepiece is acquired exclusively on commission. With no public showroom and no static inventory, you receive dedicated private representation focused entirely on authenticity, condition, provenance, and completeness.</p>
-
-        <div class="actions view-links">
-          <a class="btn" href="#how-it-works">How It Works</a>
-        </div>
-
+      <p class="page-subtitle">Your pursuit deserves dedicated attention.</p>
+      <div class="showcase service-copy">
+        <p>The private concierge service of Trinitas Aeterna Trading LLC is designed around the individual seeking a particular timepiece. Each search begins with a thorough understanding of your preferences, desired reference, condition requirements, and intended investment level.</p>
+        <h3>The Art of Acquisition</h3>
+        <p>Every search is conducted with discretion, diligence, and exacting care. Prospective timepieces are carefully evaluated for authenticity, originality, condition, accompanying accessories, available provenance, and market value against your specific requirements.</p>
+        <p>The objective is to present thoughtfully vetted opportunities, allowing you to make an informed acquisition decision with confidence, without pressure, and entirely on your own terms.</p>
+        <h3>Clarity Before Commitment</h3>
+        <p>All pricing, applicable fees, delivery arrangements, and acquisition terms are clearly disclosed for your review and approval before any financial commitment is made.</p>
+        <div class="actions view-links"><a class="btn" href="#how-it-works">How It Works</a><a class="btn" href="#request">Request a Watch</a></div>
       </div>
     </div>
   </section>
@@ -1535,25 +1601,25 @@ footer .tag{color:var(--gold)}
         <li class="step">
           <span class="step-num" aria-hidden="true">1</span>
           <h3 class="step-title">Define Your Pursuit</h3>
-          <p>Tell me the brand, model, and reference you have in mind, or ask for guidance.</p>
+          <p>Share your desired brand, model, reference, condition preferences, and intended investment level, or request personal guidance from the founder.</p>
         </li>
 
         <li class="step">
           <span class="step-num" aria-hidden="true">2</span>
           <h3 class="step-title">Private Sourcing</h3>
-          <p>I search discreetly through available private and dealer channels to locate the exact timepiece on your behalf, and I will tell you plainly what I find.</p>
+          <p>Trinitas Aeterna Trading LLC conducts a discreet search, evaluating prospective timepieces for originality, condition, available provenance, and market value against your requirements.</p>
         </li>
 
         <li class="step">
           <span class="step-num" aria-hidden="true">3</span>
           <h3 class="step-title">Timepiece Review</h3>
-          <p>You review the imagery, provenance information, and condition details available for each timepiece before making any commitment.</p>
+          <p>Review the available photographs, condition, accompanying accessories, provenance information, total pricing, and acquisition terms before making any financial commitment.</p>
         </li>
 
         <li class="step">
           <span class="step-num" aria-hidden="true">4</span>
           <h3 class="step-title">Authentication and Fulfillment</h3>
-          <p>After independent authentication, your watch ships insured with a signature required. Exact terms are confirmed with you in advance.</p>
+          <p>Following independent authentication, your timepiece is shipped overnight with specialized transit insurance covering its full value and a signature required upon delivery.</p>
         </li>
 
       </ol>
@@ -1567,25 +1633,20 @@ footer .tag{color:var(--gold)}
 
   <!-- Verification -->
 
-  <section id="authenticity">
-    <div class="wrap">
-
+  <section id="authenticity"><div class="wrap">
       <h2>Our Standard of Verification</h2>
-
-      <p>Trinitas Aeterna opens in 2027. Rather than borrowed praise, here is what you can hold me to.</p>
-
-      <!-- When confirmed, add your authenticator's name to the first item. -->
-      <ul class="promises">
-        <li><strong>Independent authentication</strong> by a third party before any watch is delivered to you.</li>
-        <li><strong>Full disclosure</strong> of the condition, accessories, and provenance information available, before you commit.</li>
-        <li><strong>Direct dealing</strong> with me, the founder, from first message to delivery.</li>
-        <li><strong>Wire safety:</strong> payment is by wire transfer. Always confirm the instructions with me by phone before sending funds.</li>
+      <p class="page-subtitle">Confidence begins with verification.</p>
+      <p class="verification-intro">The following standards guide every acquisition conducted by Trinitas Aeterna Trading LLC.</p>
+      <ul class="steps verification-grid">
+        <li class="step"><h3 class="step-title">Independent Authentication</h3><p>Every timepiece undergoes independent authentication prior to delivery.</p></li>
+        <li class="step"><h3 class="step-title">Complete Transparency</h3><p>Condition, accompanying accessories, and available provenance are disclosed before any acquisition proceeds.</p></li>
+        <li class="step"><h3 class="step-title">Financial Clarity</h3><p>All pricing, applicable fees, and acquisition terms are disclosed in writing for your formal approval before any financial commitment is made.</p></li>
+        <li class="step"><h3 class="step-title">Secure Payment</h3><p>For your protection, all wire transfer instructions must be verified by calling the founder directly at the company's published business telephone number before funds are transferred to Trinitas Aeterna Trading LLC.</p></li>
+        <li class="step"><h3 class="step-title">Protected Delivery</h3><p>Every authenticated timepiece is shipped overnight with specialized transit insurance covering its full value and a signature required upon delivery.</p></li>
+        <li class="step"><h3 class="step-title">Direct Communication</h3><p>From initial inquiry to final delivery, clients communicate directly with the founder.</p></li>
       </ul>
-
       <a class="btn" href="#request">Request a Watch</a>
-
-    </div>
-  </section>
+    </div></section>
 
   <hr class="divider">
 
@@ -1600,9 +1661,9 @@ footer .tag{color:var(--gold)}
 
       <p class="response-note">Your search begins with a personal review and a direct reply within 24 hours.</p>
 
-      <p class="form-intro">Share as much or as little as you wish. Whether you have a specific timepiece in mind or would appreciate personal guidance, I am here to assist. Each button prepares a private inquiry in your text messages, email, or WhatsApp. No data is stored on this site.</p>
+      <p class="form-intro">Share as much or as little as you wish. Whether you have a specific timepiece in mind or would appreciate personal guidance, I am here to assist. Each button prepares a private inquiry in your text messages, email, or WhatsApp. No form entries are stored in a website database.</p>
 
-      <p class="form-intro all-optional">All fields are optional.</p>
+      <p class="form-intro all-optional">All fields are optional. There is no purchase obligation.</p>
 
       <form class="request-form plaque" id="watch-request-form" novalidate>
 
@@ -1648,8 +1709,8 @@ footer .tag{color:var(--gold)}
               <input id="request-location"
                      type="text"
                      name="location"
-                     autocomplete="address-level1"
-                     placeholder="e.g., Los Angeles, CA">
+                     autocomplete="off"
+                     placeholder="e.g., Texas, USA">
             </div>
 
             <div class="form-subheading watch-heading">Timepiece Specifications</div>
@@ -1659,7 +1720,8 @@ footer .tag{color:var(--gold)}
               <input id="request-watch"
                      type="text"
                      name="watch"
-                     placeholder="e.g., Rolex Daytona 126500LN">
+                     placeholder="e.g., Omega Speedmaster Moonwatch" aria-describedby="watch-reference-example">
+              <small id="watch-reference-example" class="reference-example">Reference, if known: 310.30.42.50.01.002</small>
             </div>
 
           </div>
@@ -1681,15 +1743,16 @@ footer .tag{color:var(--gold)}
               </div>
 
               <div class="field">
-                <label for="request-condition">Condition</label>
+                <label for="request-condition">Condition Preference</label>
 
                 <select id="request-condition" name="condition">
                   <option value="">Not specified</option>
-                  <option>Unworn / Factory New</option>
-                  <option>Mint / Lightly Worn</option>
-                  <option>Pre-Owned / Good</option>
-                  <option>Vintage</option>
-                  <option>Open to Any</option>
+                  <option>Unworn</option>
+                  <option>Mint / Like New</option>
+                  <option>Excellent</option>
+                  <option>Very Good</option>
+                  <option>Good</option>
+                  <option>Open to All Conditions</option>
                 </select>
               </div>
 
@@ -1700,21 +1763,22 @@ footer .tag{color:var(--gold)}
                   <option value="">Not specified</option>
                   <option>Full Set (Box &amp; Papers)</option>
                   <option>Watch &amp; Papers Only</option>
+                  <option>Watch &amp; Box Only</option>
                   <option>Watch Only</option>
                   <option>Open to Any</option>
                 </select>
               </div>
 
               <div class="field">
-                <label for="request-budget">Budget range (USD)</label>
+                <label for="request-budget">Intended Investment Level (USD)</label>
                 <input id="request-budget"
                        type="text"
                        name="budget"
-                       placeholder="e.g., $25,000 to $35,000">
+                       placeholder="e.g., $5,000 to $10,000">
               </div>
 
               <div class="field">
-                <label for="request-timeline">Timeline</label>
+                <label for="request-timeline">Acquisition Timeline</label>
 
                 <select id="request-timeline" name="timeline">
                   <option value="">Not specified</option>
@@ -1726,11 +1790,11 @@ footer .tag{color:var(--gold)}
               </div>
 
               <div class="field full">
-                <label for="request-notes">Notes</label>
+                <label for="request-notes">Personal Preferences &amp; Additional Details</label>
 
                 <textarea id="request-notes"
                           name="notes"
-                          placeholder="Dial color, bracelet or strap preference, service history, or any specific details."></textarea>
+                          placeholder="Dial color, bracelet or strap preference, service history, special occasion, or any other details important to your pursuit."></textarea>
               </div>
 
             </div>
@@ -1776,9 +1840,7 @@ footer .tag{color:var(--gold)}
 
         </fieldset>
 
-        <noscript>
-          <p class="form-note">This form needs JavaScript. You can also email <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a> directly.</p>
-        </noscript>
+        <p class="form-note" id="request-form-unavailable" role="status">If the request form is unavailable, you can email <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a> directly.</p>
 
         <p class="form-note">For your security, please do not include banking details, passwords, or identification documents.</p>
 
@@ -1810,7 +1872,7 @@ footer .tag{color:var(--gold)}
 
       <h2 class="founder-headline">Chasing a specific watch?</h2>
 
-      <p class="card-intro">Complimentary sourcing consultation. Tell me what you&rsquo;re after when you&rsquo;re ready to make it happen.</p>
+      <p class="card-intro">Complimentary private consultation. Share the timepiece you are pursuing, and together we can explore the possibilities.<br>I review every request personally and reply directly within 24 hours.</p>
 
       <div class="actions">
 
@@ -1886,7 +1948,7 @@ footer .tag{color:var(--gold)}
 
       <button class="privacy-button"
               type="button"
-              data-open-privacy
+              data-open-policy="privacy-dialog"
               aria-haspopup="dialog"
               aria-controls="privacy-dialog">Privacy Policy</button>
 
@@ -1897,15 +1959,11 @@ footer .tag{color:var(--gold)}
 <dialog id="ta-beyond-the-timepiece" class="ta-editorial" aria-labelledby="ta-editorial-title">
 <div class="ed-topbar"><span class="ed-brand">TRINITAS AETERNA</span><button type="button" class="ed-return" data-ta-close>Return to Founder</button></div>
 <article>
-<div class="ed-hero"><p class="ed-eyebrow">TRINITAS AETERNA</p><div class="ta-logo-ornament" aria-hidden="true"><img src="faviconLOGO2026.png" width="48" height="48" alt="" decoding="async"></div>
+<div class="ed-hero"><p class="ed-eyebrow">TRINITAS AETERNA</p><div class="authentic-trinity" aria-hidden="true"></div>
 <h1 id="ta-editorial-title" class="ed-title">BEYOND THE TIMEPIECE</h1>
-<p class="ed-subtitle"><span>The faith that grounds me.</span><span>The principles that guide me.</span><span>The purpose behind the pursuit.</span></p><div class="ta-logo-ornament" aria-hidden="true"><img src="faviconLOGO2026.png" width="48" height="48" alt="" decoding="async"></div>
-<p class="ed-eyebrow">A PERSONAL REFLECTION BY</p><div class="ta-signed-mark">
-          <img class="ta-signature-art" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="sync">
-          <div class="ta-signature-divider" aria-hidden="true"><span></span><i></i><span></span></div>
-          <p class="ta-signature-caption">FOUNDER</p><p class="ta-signature-company">Trinitas Aeterna Trading LLC</p>
-        </div></div>
-<nav class="ed-nav" aria-label="Editorial chapters"><ol><li><a href="#ta-the-foundation"><span>I</span> The Foundation</a></li><li><a href="#ta-the-conviction"><span>II</span> The Conviction</a></li><li><a href="#ta-the-stewardship"><span>III</span> The Stewardship</a></li><li><a href="#ta-the-pursuit"><span>IV</span> The Pursuit</a></li><li><a href="#ta-chapter-five"><span>V</span> Beyond the Timepiece</a></li></ol></nav>
+<p class="ed-subtitle"><span>The faith that grounds me.</span><span>The principles that guide me.</span><span>The purpose behind the pursuit.</span></p><div class="authentic-trinity" aria-hidden="true"></div>
+<p class="ed-eyebrow">A PERSONAL REFLECTION BY</p><p class="ed-author">Christian Alexander</p><p class="ta-signature-company">Founder, Trinitas Aeterna Trading LLC</p></div>
+<nav class="ed-nav" aria-label="Editorial chapters"><ol><li><a href="#ta-the-foundation"><span>I</span> The Foundation</a></li><li><a href="#ta-the-conviction"><span>II</span> The Conviction</a></li><li><a href="#ta-the-stewardship"><span>III</span> Stewardship</a></li><li><a href="#ta-the-pursuit"><span>IV</span> The Pursuit</a></li><li><a href="#ta-chapter-five"><span>V</span> Beyond the Timepiece</a></li></ol></nav>
 <div class="ed-chapters"><section id="ta-the-foundation" class="ed-chapter" aria-labelledby="ta-chapter-one-title" tabindex="-1">
 <div class="ed-marker" aria-hidden="true"><p class="ed-label">Chapter</p><p class="ed-numeral">I</p></div>
 <div>
@@ -1933,14 +1991,12 @@ footer .tag{color:var(--gold)}
 </section><section id="ta-the-stewardship" class="ed-chapter" aria-labelledby="ta-chapter-three-title" tabindex="-1">
 <div class="ed-marker" aria-hidden="true"><p class="ed-label">Chapter</p><p class="ed-numeral">III</p></div>
 <div>
-<h2 id="ta-chapter-three-title">The Stewardship</h2>
+<h2 id="ta-chapter-three-title">Stewardship</h2>
 <p class="ed-motto">Responsibility before reward.</p>
 <div class="ed-copy">
-<p>To be entrusted with another person's confidence is a responsibility I do not take lightly.</p>
-<p>In private timepiece sourcing and acquisition, I recognize the importance of respecting the individual's time, privacy, financial considerations, and personal expectations.</p>
-<p>Faithful stewardship, to me, means exercising care over what has been entrusted to my attention. It means communicating honestly, acknowledging uncertainty, and recognizing when further diligence is necessary.</p>
-<p>I would rather advise patience than encourage a decision that does not serve the individual's interests.</p>
-<p>Trust is not something I believe I can demand. It is something I must continually seek to deserve.</p>
+<p>I believe stewardship reaches far beyond material possessions. It embraces the opportunities God places before us and the sacred responsibilities He entrusts to our care.</p>
+<p>I hold this calling close to my heart. My work, my reputation, and the relationships I form are not merely the results of effort. They are gifts placed in my hands, meant to be tended with integrity, gratitude, and quiet faithfulness.</p>
+<p>True success is never measured by what we gather for ourselves. It is found in how carefully and lovingly we care for all that has been entrusted to us.</p>
 </div>
 </div>
 </section><section id="ta-the-pursuit" class="ed-chapter" aria-labelledby="ta-chapter-four-title" tabindex="-1">
@@ -1971,168 +2027,109 @@ footer .tag{color:var(--gold)}
 </div>
 </div>
 </section></div>
-<section class="ed-closing" aria-labelledby="ta-creed-title"><div class="ed-closing-inner"><p class="ed-eyebrow">TRINITAS AETERNA</p><h2 id="ta-creed-title" class="ed-eyebrow">THE TRINITAS CREED</h2><div class="ta-logo-ornament" aria-hidden="true"><img src="faviconLOGO2026.png" width="48" height="48" alt="" decoding="async"></div>
-<p class="ed-creed"><span>Anchored in Faith.</span><span>Forged in Character.</span><span>Measured in Time.</span></p><div class="ta-logo-ornament" aria-hidden="true"><img src="faviconLOGO2026.png" width="48" height="48" alt="" decoding="async"></div>
-<figure class="ta-signed-quote" aria-label="Quotation by Christian Alexander">
-        <blockquote class="ta-quote-text">“A timepiece keeps track of time. Time keeps track of your character.”</blockquote>
-        <figcaption><div class="ta-signed-mark">
-          <img class="ta-signature-art" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="sync">
-          <div class="ta-signature-divider" aria-hidden="true"><span></span><i></i><span></span></div>
-          <p class="ta-signature-caption">FOUNDER &amp; CURATOR</p>
-        </div></figcaption>
-      </figure>
+<section class="ed-closing" aria-labelledby="ta-creed-title"><div class="ed-closing-inner"><div class="authentic-trinity" aria-hidden="true"></div><p class="ed-eyebrow">TRINITAS AETERNA</p><h2 id="ta-creed-title" class="ed-eyebrow">THE TRINITAS CREED</h2>
+<p class="ed-creed"><span>Anchored in Faith.</span><span>Forged in Character.</span><span>Measured in Time.</span></p>
+<figure class="ta-signed-quote" aria-label="Quotation by Christian Alexander"><blockquote class="ta-quote-text"><span class="ta-quote-line">“A timepiece keeps track of time.</span><span class="ta-quote-line">Time keeps track of your character.”</span></blockquote><figcaption><p class="ed-author">Christian Alexander</p><p class="ta-signature-caption">FOUNDER</p></figcaption></figure>
 </div></section></article><div class="ed-footer"><button type="button" class="ed-return" data-ta-close>Return to Founder</button></div></dialog>
 
 <!-- Complete original Privacy Policy -->
 
-<dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
-
-  <div class="privacy-dialog-inner policy">
-
-    <button class="modal-close"
-            type="button"
-            data-close-privacy
-            aria-label="Close Privacy Policy">Close</button>
-
-    <h2 id="privacy-title">Privacy Policy</h2>
-
-    <p class="meta"><strong><span class="inline-gold">Trinitas Aeterna Trading LLC</span></strong></p>
-
-    <p class="meta"><strong>Effective Date: January 1, 2027</strong></p>
-
-    <div class="wire">
-
-      <h3>Wire Transfer Safety</h3>
-
-      <p>Wire instructions are provided directly by Christian Alexander. Always confirm details by phone at <a href="tel:+13106003351">+1&#8209;310&#8209;600&#8209;3351</a> before wiring funds. Changes to payment instructions are never made by email or text alone. If anything looks different, call first before sending funds.</p>
-
-    </div>
-
-    <h3>1. Purpose and Scope</h3>
-
-    <p><span class="inline-gold">Trinitas Aeterna Trading LLC</span> (&quot;Trinitas Aeterna,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates TrinitasCollection.com (the &quot;Website&quot;) as an informational online presence for our pre-owned luxury timepiece business.</p>
-
-    <p>The Website provides information about our business and ways to contact us. It does not offer customer account registration, shopping carts, or direct online checkout.</p>
-
-    <p>This Privacy Policy explains what information we may receive through our Website, direct communications, and business transactions, how that information is used, and how we approach its handling and protection.</p>
-
-    <h3>2. Information We May Receive</h3>
-
-    <p><strong>A. Information You Provide</strong></p>
-
-    <p>When you contact us by email, telephone, or messaging, or engage in a transaction with us, we may receive information such as:</p>
-
-    <ul>
-
-      <li><strong>Contact information:</strong> Name, email address, telephone number, and messaging details.</li>
-
-      <li><strong>Timepiece and inquiry information:</strong> Watch references, descriptions, photographs, serial numbers, and related correspondence.</li>
-
-      <li><strong>Transaction information:</strong> Purchase and sale records, invoices, payment confirmations, shipping addresses, delivery information, and related communications.</li>
-
-      <li><strong>Identity-verification information:</strong> Identification information or documents, if requested or provided in connection with a particular transaction or fraud-prevention matter.</li>
-
-    </ul>
-
-    <p><strong>B. Technical Website Information</strong></p>
-
-    <p>When visitors access the Website, the independent hosting and internet infrastructure providers responsible for delivering it may automatically process limited technical information. This may include IP addresses, requested pages or resources, browser and device information, and connection timestamps.</p>
-
-    <p>This processing may occur as part of ordinary Website delivery, maintenance, and security. Trinitas Aeterna does not use visitor traffic information to conduct its own website analytics or build advertising profiles.</p>
-
-    <p><strong>C. External Resources</strong></p>
-
-    <p>If the Website uses externally hosted resources, such as fonts, images, icons, or scripts, your browser may connect directly to the providers hosting those resources. Those providers may independently receive technical connection information.</p>
-
-    <p>External links connect to other websites when you choose to follow them. Those websites operate under their own privacy policies and practices.</p>
-
-    <h3>3. How We Use Information and Our No-Sale Commitment</h3>
-
-    <p>We use information received for legitimate business purposes, including:</p>
-
-    <ul>
-
-      <li>Responding to inquiries and providing quotes.</li>
-
-      <li>Evaluating, sourcing, purchasing, selling, or trading timepieces.</li>
-
-      <li>Communicating with customers and transaction counterparties.</li>
-
-      <li>Arranging shipping, insurance, and fulfillment where applicable.</li>
-
-      <li>Recording and confirming wire-transfer payments associated with sales.</li>
-
-      <li>Maintaining business, accounting, tax, and transaction records.</li>
-
-      <li>Preventing fraud and resolving transaction disputes.</li>
-
-      <li>Complying with applicable legal obligations and protecting legitimate business interests.</li>
-
-    </ul>
-
-    <p>Trinitas Aeterna Trading LLC does not sell personal information or visitor data. We do not sell, rent, or license personal information to data brokers, advertisers, or other parties for their independent commercial use. We do not operate a business model based on selling or monetizing personal information.</p>
-
-    <p>Information may be disclosed when reasonably necessary to complete a transaction or provide a requested service. For example, shipping information may be provided to a carrier to deliver a purchased timepiece. These operational disclosures are distinct from selling personal information.</p>
-
-    <h3>4. Third-Party Services and Transactions</h3>
-
-    <p>When Trinitas Aeterna purchases timepieces, we may use independent online marketplaces. Those platforms independently handle their own account, transaction, payment, and privacy processes under their respective terms and privacy policies. We may receive transaction or counterparty information from those platforms as necessary to complete a purchase.</p>
-
-    <p>When Trinitas Aeterna sells a timepiece, payment is arranged by wire transfer. Financial institutions handle the transfer through their banking systems. We may receive and retain payment confirmations, transaction references, payer or transaction details, and related records necessary to document the sale.</p>
-
-    <p>We may also use independent communication, hosting, shipping, and other operational services. Those providers may process information as necessary to provide their services.</p>
-
-    <p>Independent third-party services maintain their own privacy policies, security practices, and information-retention procedures. Trinitas Aeterna does not control their independent practices. This does not waive any responsibility applicable law may impose on Trinitas Aeterna for its own conduct.</p>
-
-    <h3>5. Payment Information and Financial Transactions</h3>
-
-    <p>Trinitas Aeterna Trading LLC arranges payments for direct purchases and sales exclusively through wire transfers. When purchasing timepieces through independent online marketplaces, payment arrangements may be handled independently by those platforms in accordance with their respective terms and payment procedures. In connection with purchases and sales of watches and related business activities, we may receive, provide, and maintain payment-related and financial transaction information.</p>
-
-    <p>Depending on the transaction and the information made available to us, this information may include the names of transaction participants, contact or business information, payment amounts, transaction dates, payment confirmations, wire-transfer references, and banking details, such as bank names, account numbers, routing/ABA numbers, or SWIFT/BIC codes, when provided or transmitted in connection with a transaction.</p>
-
-    <p>We use this information for legitimate business purposes, including initiating, processing, and verifying wire transfers, completing purchases and sales, reconciling transactions, maintaining accounting and business records, preventing fraud, resolving disputes, and complying with applicable legal obligations.</p>
-
-    <p>We do not sell personal information or financial information, nor do we use financial information for advertising or unrelated marketing purposes. Information may be disclosed to our financial institutions, intermediary or correspondent banks, professional advisers, such as accountants and legal counsel, or governmental and regulatory authorities when reasonably necessary to complete a transaction, maintain business records, protect our business, or comply with applicable law.</p>
-
-    <p>We retain transaction and financial records for as long as reasonably necessary for legitimate business, accounting, tax, recordkeeping, dispute-resolution, and applicable legal or regulatory purposes. Where a specific legal retention requirement applies, we retain the relevant records for the period required by law. Information subject to applicable legal retention requirements may be retained notwithstanding a request for deletion, to the extent permitted or required by law.</p>
-
-    <p>We take reasonable administrative, technical, and physical measures appropriate to the sensitivity of the information to protect financial and transaction records from unauthorized access, disclosure, or misuse. Because ordinary email may not provide end-to-end encryption, we encourage customers and transaction counterparties to avoid sending sensitive banking details through unsecured email.</p>
-
-    <h3>6. Security and Information Retention</h3>
-
-    <p>We take care in handling information received in connection with inquiries and transactions. No method of electronic transmission or storage can be guaranteed to be completely secure.</p>
-
-    <p>Please do not send banking passwords, unnecessary financial credentials, or unrequested identity documents through ordinary email or standard text messaging.</p>
-
-    <p>We retain inquiry, transaction, shipping, and payment-related information for periods reasonably necessary for business operations, transaction documentation, applicable accounting and tax requirements, fraud prevention, dispute resolution, and the establishment, exercise, or defense of legal claims.</p>
-
-    <p>Identity-verification information or documents, if collected, are retained only for as long as reasonably necessary to complete the relevant verification, address fraud-prevention concerns, resolve an active dispute, or comply with applicable legal obligations. Information that is no longer reasonably necessary and is not required to be retained will be securely disposed of in accordance with applicable requirements and our retention practices.</p>
-
-    <p>Retention periods may vary depending on the type of information, the circumstances of the transaction, and applicable legal requirements.</p>
-
-    <h3>7. Privacy Inquiries and Policy Updates</h3>
-
-    <p>Questions or privacy-related requests concerning information handled directly by Trinitas Aeterna Trading LLC may be directed to:</p>
-
-    <p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br>
-    <strong>Website:</strong> <a href="https://TrinitasCollection.com">https://TrinitasCollection.com</a></p>
-
-    <p>We will review privacy-related inquiries and respond as appropriate under applicable law.</p>
-
-    <p>We may update this Privacy Policy to reflect changes in our business practices, Website operations, or applicable legal requirements. Any revised version will be published on this page with an updated effective date.</p>
-
-    <p>Nothing in this Policy is intended to waive or limit any rights or remedies that cannot lawfully be waived or limited.</p>
-
-  </div>
-
-</dialog>
+<dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title"><div class="privacy-dialog-inner policy">
+<button class="modal-close" type="button" data-close-policy aria-label="Close Privacy Policy">Close</button>
+<h2 id="privacy-title">Privacy Policy</h2>
+<p class="meta"><strong><span class="inline-gold">Trinitas Aeterna Trading LLC</span></strong></p>
+<!-- Set this fixed date to the actual publication date before deployment if different. -->
+<p class="meta"><strong>Effective Date: <time datetime="2026-12-15">December 15, 2026</time></strong></p>
+<div class="wire"><h3>Wire Transfer Safety</h3><p>Wire transfer instructions for direct transactions are provided by Christian Alexander. Before transferring funds, always verify payment instructions by calling him directly at <a href="tel:+13106003351">(310) 600-3351</a>, the business telephone number published on TrinitasCollection.com.</p><p>Never rely solely on payment instructions received through email, text message, or WhatsApp. If payment details appear different or unexpected, do not transfer funds until the instructions have been independently verified.</p><p>Always obtain the verification telephone number directly from TrinitasCollection.com, rather than relying on a telephone number provided in a payment message.</p></div>
+<h3>1. Purpose and Scope</h3>
+<p>Trinitas Aeterna Trading LLC ("we," "us," or "our") operates TrinitasCollection.com as an informational website dedicated to private timepiece sourcing and acquisitions.</p>
+<p>The website does not offer customer account registration, shopping carts, or direct online checkout.</p>
+<p>This Privacy Policy explains how information received through our website, direct communications, and business transactions is collected, used, maintained, and protected.</p>
+<h3>2. Information We May Receive</h3>
+<p><strong>A. Information You Provide</strong></p>
+<p>When you contact us or engage in a transaction, we may receive information including:</p>
+<ul><li>Your name, email address, telephone number, and messaging details.</li><li>Timepiece preferences, reference numbers, photographs, serial numbers, intended investment level, and related correspondence.</li><li>Transaction records, invoices, payment confirmations, shipping addresses, and delivery information.</li><li>Identification information when reasonably necessary for transaction verification, fraud prevention, or applicable legal requirements.</li></ul>
+<p>All fields within our website inquiry form are optional.</p>
+<p><strong>B. Website Inquiry Form</strong></p>
+<p>Our inquiry form prepares a message within your browser. The information entered is not submitted to or stored in a website database.</p>
+<p>When you choose to continue through email, text message, or WhatsApp, your selected communication provider may receive and process the prepared information under its own privacy practices.</p>
+<p>Information subsequently received by Trinitas Aeterna Trading LLC is handled in accordance with this Privacy Policy.</p>
+<p><strong>C. Website Hosting and Technical Information</strong></p>
+<p>Our website is hosted through GitHub Pages. Hosting and internet infrastructure providers may automatically process technical information, including IP addresses, requested resources, browser information, and connection timestamps, for website delivery, maintenance, and security.</p>
+<p>Trinitas Aeterna Trading LLC does not use visitor information to build advertising profiles or conduct its own website traffic analytics.</p>
+<p>External websites and communication services operate under their respective privacy policies.</p>
+<h3>3. How We Use Information</h3>
+<p>Information may be used for legitimate business purposes, including:</p>
+<ul><li>Responding to inquiries and providing private consultations.</li><li>Researching, sourcing, evaluating, authenticating, purchasing, and selling timepieces.</li><li>Communicating acquisition opportunities and transaction details.</li><li>Arranging shipping, insurance, and fulfillment.</li><li>Processing and verifying payments.</li><li>Maintaining business, accounting, and tax records.</li><li>Preventing fraud and resolving disputes.</li><li>Complying with applicable legal obligations.</li></ul>
+<p><strong>Our No Sale Commitment</strong></p>
+<p>Trinitas Aeterna Trading LLC does not sell, rent, or license personal information to advertisers, data brokers, or other parties for their independent commercial use.</p>
+<p>We do not operate a business model based on monetizing personal information.</p>
+<h3>4. Third Party Services and Transactions</h3>
+<p>We may disclose information reasonably necessary to provide requested services, complete transactions, protect our business, or comply with applicable law.</p>
+<p>Depending on the circumstances, recipients may include:</p>
+<ul><li>Independent authentication providers.</li><li>Financial institutions.</li><li>Shipping carriers and transit insurance providers.</li><li>Independent online marketplaces.</li><li>Website hosting and communication providers.</li><li>Accounting and legal professionals.</li><li>Governmental or regulatory authorities, when appropriate.</li></ul>
+<p>Information disclosed for these operational purposes is distinct from selling personal information.</p>
+<p>Independent service providers may maintain their own privacy policies, security practices, and information retention procedures.</p>
+<h3>5. Payment Information and Financial Transactions</h3>
+<p>Payments for direct client acquisitions are arranged through wire transfers. Transactions conducted through independent online marketplaces may be subject to those platforms' respective payment procedures.</p>
+<p>In connection with a transaction, we may receive and retain payment confirmations, transaction references, payment amounts, banking information, and related financial records as reasonably necessary.</p>
+<p>Such information is used for transaction completion, payment verification, accounting, fraud prevention, dispute resolution, and compliance with applicable legal obligations.</p>
+<p>We do not sell financial information or use it for unrelated advertising or marketing purposes.</p>
+<p>Please do not provide banking passwords, unnecessary financial credentials, or sensitive banking information through unsecured communication channels.</p>
+<h3>6. Security and Information Retention</h3>
+<p>We take reasonable administrative, technical, and physical measures appropriate to the sensitivity of the information we handle.</p>
+<p>However, no method of electronic transmission or information storage can be guaranteed to be completely secure.</p>
+<p>Information is retained only for as long as reasonably necessary for legitimate business purposes, transaction documentation, accounting and tax requirements, fraud prevention, dispute resolution, and applicable legal obligations.</p>
+<p>Identity verification documents, when collected, are retained only for as long as reasonably necessary for their intended purpose or as required by law.</p>
+<p>Information that is no longer reasonably necessary and is not subject to applicable retention requirements will be securely disposed of in accordance with our retention practices.</p>
+<h3>7. Privacy Inquiries and Policy Updates</h3>
+<p>You may contact Trinitas Aeterna Trading LLC with privacy questions or requests concerning personal information handled directly by our company, including requests for access, correction, or deletion.</p>
+<p>Requests will be reviewed and addressed in accordance with applicable law, subject to appropriate identity verification and legitimate information retention requirements.</p><p><strong>Christian Alexander</strong><br>Founder, Trinitas Aeterna Trading LLC</p><p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br><strong>Telephone:</strong> <a href="tel:+13106003351">(310) 600-3351</a><br><strong>Website:</strong> <a href="https://trinitascollection.com">https://trinitascollection.com</a></p><p>This Privacy Policy may be updated to reflect changes in our business practices, website operations, or applicable legal requirements. Any revised version will be published with an updated effective date.</p><p>Nothing in this Privacy Policy is intended to waive or limit any rights or remedies that cannot lawfully be waived or limited.</p>
+</div></dialog>
+<dialog class="privacy-dialog" id="terms-dialog" aria-labelledby="terms-title"><div class="privacy-dialog-inner policy">
+<button class="modal-close" type="button" data-close-policy aria-label="Close Terms of Use">Close</button>
+<h2 id="terms-title">Terms of Use</h2>
+<p class="meta"><strong><span class="inline-gold">Trinitas Aeterna Trading LLC</span></strong></p>
+<!-- Set this fixed date to the actual publication date before deployment if different. -->
+<p class="meta"><strong>Effective Date: <time datetime="2026-12-15">December 15, 2026</time></strong></p>
+<h3>1. Purpose and Scope</h3>
+<p>Trinitas Aeterna Trading LLC ("we," "us," or "our") operates TrinitasCollection.com (the "Website") as an informational website dedicated to private timepiece sourcing and acquisitions.</p>
+<p>These Terms of Use govern the use of the Website and should be read alongside our <a href="#privacy-dialog" data-open-policy="privacy-dialog">Privacy Policy</a>.</p>
+<h3>2. Inquiries and Acquisition Terms</h3>
+<p>Information presented on this Website is provided for general informational purposes. Illustrative timepiece references and intended investment levels do not constitute offers, guarantees of availability, or commitments regarding pricing.</p>
+<p>Submitting an inquiry does not create a purchase obligation or require any financial commitment.</p>
+<p>Direct acquisitions are subject to separately documented terms, including pricing, applicable fees, condition disclosures, payment arrangements, and delivery provisions, reviewed and approved before any financial commitment is made.</p>
+<p>Transactions conducted through independent marketplaces may also be subject to their applicable terms and policies.</p>
+<h3>3. Professional Scope</h3>
+<p>Trinitas Aeterna Trading LLC is an independent watch sourcing and acquisition company.</p>
+<p>References to intended investment levels relate to personal acquisition planning and do not constitute financial or investment advice. We do not provide financial, investment, tax, or legal advice, nor do we guarantee the future value or appreciation of any timepiece.</p>
+<h3>4. Intellectual Property and Brand Identity</h3>
+<p>The original written works, company branding, logos, signature graphics, and other proprietary materials presented on this Website are protected by applicable intellectual property laws.</p>
+<p>These materials, including <em>An Enduring Legacy</em>, <em>Beyond the Timepiece</em>, and <em>The Trinitas Creed</em>, may not be reproduced, distributed, or commercially exploited without prior written permission from the applicable rights holder, except as permitted by law.</p>
+<p>Third-party materials remain the property of their respective rights holders.</p>
+<h3>5. Manufacturer Non-Affiliation</h3>
+<p>Trinitas Aeterna Trading LLC is not affiliated with, endorsed by, or an authorized dealer of any watch manufacturer.</p>
+<p>Third-party trademarks remain the property of their respective owners. Brand names, model names, and reference numbers are used solely for descriptive identification.</p>
+<h3>6. Website Use and External Services</h3>
+<p>Visitors are expected to use this Website for lawful purposes and refrain from activities that compromise its security, integrity, or availability, including unauthorized access, impersonation, and fraudulent use of company branding.</p>
+<p>The Website may provide access to external communication services and other websites that operate under their respective terms and privacy policies.</p>
+<p>We do not control the independent operations or availability of these external services.</p>
+<h3>7. Website Availability and Applicable Law</h3>
+<p>While we make reasonable efforts to maintain accurate information and Website functionality, uninterrupted availability cannot be guaranteed.</p>
+<p>These Terms of Use are governed by the laws of the State of Texas, subject to applicable mandatory legal protections.</p>
+<p>Nothing in these Terms excludes or limits obligations arising from separately agreed acquisition terms or any consumer rights, remedies, or liabilities that cannot lawfully be excluded or limited.</p>
+<h3>8. Contact and Updates</h3>
+<p>These Terms of Use may be updated from time to time to reflect changes in our business practices, Website operations, or applicable legal requirements. Updates take effect upon publication with a revised effective date and do not modify previously agreed acquisition terms.</p>
+<p>Questions may be directed to:</p><p><strong>Christian Alexander</strong><br>Founder, Trinitas Aeterna Trading LLC</p><p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br><strong>Telephone:</strong> <a href="tel:+13106003351">(310) 600-3351</a><br><strong>Website:</strong> <a href="https://trinitascollection.com">https://trinitascollection.com</a></p>
+</div></dialog>
 
 <!-- Footer -->
 
 <footer>
-  <p class="tag">Private Acquisition Advisory</p>
-  <p>&copy; <span id="year">2027</span> Trinitas Aeterna Trading LLC. All rights reserved.</p>
-  <p class="small">Independent watch advisor and dealer. Not affiliated with, authorized by, or endorsed by any watch manufacturer.</p>
+  <p class="tag">Private Timepiece Acquisitions</p>
+  <p>&copy; <span id="year">2026</span> Trinitas Aeterna Trading LLC. All rights reserved.</p>
+  <p class="small">Trinitas Aeterna Trading LLC is an independent watch sourcing and acquisition company and is not affiliated with, endorsed by, or an authorized dealer of any watch manufacturer.</p>
+  <p class="legal-links"><a href="#privacy-dialog" data-open-policy="privacy-dialog" aria-haspopup="dialog" aria-controls="privacy-dialog">Privacy Policy</a><span aria-hidden="true"> | </span><a href="#terms-dialog" data-open-policy="terms-dialog" aria-haspopup="dialog" aria-controls="terms-dialog">Terms of Use</a></p>
 </footer>
 
 <script>
@@ -2156,10 +2153,10 @@ footer .tag{color:var(--gold)}
   };
   const syncModalState = () => {
     const privacyDialog = document.getElementById('privacy-dialog');
-    root.classList.toggle('modal-open', Boolean(editorial?.open || privacyDialog?.open));
+    root.classList.toggle('modal-open', Boolean(editorial?.open || privacyDialog?.open || document.getElementById('terms-dialog')?.open));
   };
   const focusActiveView = () => {
-    if (editorial?.open || document.getElementById('privacy-dialog')?.open) return;
+    if (editorial?.open || document.getElementById('privacy-dialog')?.open || document.getElementById('terms-dialog')?.open) return;
     const activeView = document.querySelector('main > section.is-active');
     if (activeView) {
       activeView.tabIndex = -1;
@@ -2231,12 +2228,12 @@ footer .tag{color:var(--gold)}
       const editorialHash = id === 'ta-beyond-the-timepiece' ||
         document.getElementById(id)?.closest('.ed-chapter');
       if (restoreEditorialFocus && editorialHash) {
-        if (history.state?.taEditorialFrom === '#founder-letter') {
+        if (['#founder','#founder-letter'].includes(history.state?.taEditorialFrom)) {
           history.back();
         } else {
-          try { history.replaceState(null, '', '#founder-letter'); }
-          catch (_) { location.hash = 'founder-letter'; }
-          showView();
+          try { history.replaceState(null, '', '#founder'); }
+          catch (_) { location.hash = 'founder'; }
+          showView(false,true);
         }
       }
       if (!document.getElementById('privacy-dialog')?.open) {
@@ -2275,11 +2272,15 @@ footer .tag{color:var(--gold)}
   window.addEventListener('resize',measureHeader);
   if('scrollRestoration' in history)history.scrollRestoration='manual';
 
+  let lastViewHash = null;
+  const isEditorialHash = id => id === 'ta-beyond-the-timepiece' || Boolean(id && document.getElementById(id)?.closest('.ed-chapter'));
   const showView=(focus=false,forceTop=false)=>{
-
-    const view=views.find(
-      v=>v.id===((location.hash==='#ta-beyond-the-timepiece'||document.getElementById(location.hash.slice(1))?.closest('.ed-chapter'))?'founder-letter':location.hash.slice(1))
-    )||views[0];
+    const hash = location.hash.slice(1);
+    const previousHash = lastViewHash;
+    lastViewHash = hash;
+    const letterLink = hash === 'founder-letter';
+    const viewId = letterLink || isEditorialHash(hash) ? 'founder' : hash;
+    const view = views.find(v=>v.id===viewId)||views[0];
 
     if (!view) return;
     const changed = root.dataset.view !== view.id || !root.classList.contains('js');
@@ -2297,7 +2298,6 @@ footer .tag{color:var(--gold)}
 
       if(
         key===view.id ||
-        (key==='about' && view.id==='founder-letter') ||
         (
           key==='concierge' &&
           ['how-it-works','authenticity'].includes(view.id)
@@ -2311,12 +2311,20 @@ footer .tag{color:var(--gold)}
     });
 
     measureHeader();
-    if (changed || forceTop) {
+    const samePageAnchorChanged = previousHash !== hash && !isEditorialHash(previousHash) && (hash === 'about' || letterLink);
+    if (changed || forceTop || samePageAnchorChanged) {
+      const destination = letterLink ? document.getElementById('founder-letter') : view;
       if(focus) {
-        view.tabIndex=-1;
-        focusQuietly(view);
+        destination.tabIndex=-1;
+        focusQuietly(destination);
       }
-      window.scrollTo(0,0);
+      if (letterLink) {
+        requestAnimationFrame(()=>{
+          if(location.hash==='#founder-letter')destination.scrollIntoView({block:'start',behavior:'auto'});
+        });
+      } else {
+        window.scrollTo(0,0);
+      }
     }
 
   };
@@ -2325,7 +2333,7 @@ footer .tag{color:var(--gold)}
     const a=e.target.closest('a[href^="#"]');
     if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
     const target=a.getAttribute('href');
-    if(!views.some(v=>'#'+v.id===target))return;
+    if(target!=='#founder-letter'&&!views.some(v=>'#'+v.id===target))return;
     e.preventDefault();
     if(location.hash!==target) {
       try { history.pushState(null,'',target); }
@@ -2346,95 +2354,53 @@ footer .tag{color:var(--gold)}
   /* Preserve original copyright behavior */
 
   document.getElementById('year').textContent=
-    String(Math.max(2027,new Date().getFullYear()));
+    String(new Date().getFullYear());
 
-  /* Privacy Policy modal */
-
-  const dialog=document.getElementById('privacy-dialog');
-
-  const openButton=document.querySelector('[data-open-privacy]');
-  const closeButton=document.querySelector('[data-close-privacy]');
-
-  openButton.addEventListener('click',()=>{
-
-    if(typeof dialog.showModal==='function') {
-
-      dialog.showModal();
-      syncModalState();
-      focusQuietly(closeButton);
-
-    } else {
-
-      dialog.setAttribute('open','');
-      syncModalState();
-      focusQuietly(closeButton);
-
-    }
-    dialog.querySelector('.privacy-dialog-inner').scrollTop=0;
-
-  });
-
-  const restorePrivacyFocus=()=>{
-    if (dialog.open || editorial?.open) return;
-    if (root.dataset.view === 'privacy') focusQuietly(openButton);
-    else focusActiveView();
-  };
-
-  const closePrivacy=()=>{
-    if(typeof dialog.close==='function') {
-      dialog.close();
-    } else {
-      dialog.removeAttribute('open');
-      restorePrivacyFocus();
-    }
+  /* Legal documents: shared accessible dialog controls. */
+  const policies = [...document.querySelectorAll('dialog.privacy-dialog')];
+  let legalOpener = null;
+  let switchingPolicy = false;
+  function closePolicy(d) {
+    if (!d.open) return;
+    if (typeof d.close === 'function') d.close(); else d.removeAttribute('open');
     syncModalState();
-  };
-
-  closeButton.addEventListener('click',closePrivacy);
-
-  dialog.addEventListener('close',()=>{
+  }
+  function openPolicy(id, trigger) {
+    const d = document.getElementById(id);
+    if (!d) return;
+    if (!policies.some(p => p.open)) legalOpener = trigger;
+    switchingPolicy = true;
+    policies.filter(p => p !== d && p.open).forEach(closePolicy);
+    if (!d.open) {
+      if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open','');
+    }
+    d.querySelector('.privacy-dialog-inner').scrollTop = 0;
     syncModalState();
-    restorePrivacyFocus();
-  });
-
-  window.addEventListener('popstate',()=>{if(dialog.open)closePrivacy()});
-  window.addEventListener('hashchange',()=>{if(dialog.open)closePrivacy()});
-
-  dialog.addEventListener('cancel',e=>{
-
+    focusQuietly(d.querySelector('[data-close-policy]'));
+    switchingPolicy = false;
+  }
+  document.querySelectorAll('[data-open-policy]').forEach(trigger => trigger.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    closePrivacy();
-
+    openPolicy(trigger.dataset.openPolicy, trigger);
+  }));
+  policies.forEach(d => {
+    d.querySelector('[data-close-policy]').addEventListener('click', () => closePolicy(d));
+    d.addEventListener('cancel', e => {e.preventDefault(); closePolicy(d);});
+    d.addEventListener('close', () => {
+      syncModalState();
+      if (switchingPolicy || policies.some(p => p.open) || editorial?.open) return;
+      if (legalOpener?.isConnected && legalOpener.getClientRects().length) focusQuietly(legalOpener);
+      else focusActiveView();
+    });
+    let outsideDown = false;
+    const outside = e => {const r=d.getBoundingClientRect(); return e.target===d && (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom);};
+    d.addEventListener('pointerdown', e => {outsideDown=outside(e);});
+    d.addEventListener('click', e => {if(outsideDown && outside(e)) closePolicy(d); outsideDown=false;});
   });
-
-  let outsideDown=false;
-
-  const outside=e=>{
-
-    const r=dialog.getBoundingClientRect();
-
-    return e.target===dialog && (
-      e.clientX<r.left ||
-      e.clientX>r.right ||
-      e.clientY<r.top ||
-      e.clientY>r.bottom
-    );
-
-  };
-
-  dialog.addEventListener('pointerdown',e=>{
-    outsideDown=outside(e);
-  });
-
-  dialog.addEventListener('click',e=>{
-
-    if(outsideDown && outside(e)) {
-      closePrivacy();
-    }
-
-    outsideDown=false;
-
-  });
+  window.addEventListener('popstate', () => policies.forEach(closePolicy));
+  window.addEventListener('hashchange', () => policies.forEach(closePolicy));
+  if (['privacy-dialog','terms-dialog'].includes(location.hash.slice(1))) openPolicy(location.hash.slice(1), null);
 
   /* Private inquiry */
 
@@ -2459,11 +2425,11 @@ footer .tag{color:var(--gold)}
       ['Shipping state / country','location'],
       ['Brand, model & reference','watch'],
       ['Preferred year range','year'],
-      ['Condition','condition'],
+      ['Condition Preference','condition'],
       ['Box & papers','boxPapers'],
-      ['Budget range (USD)','budget'],
-      ['Timeline','timeline'],
-      ['Notes','notes']
+      ['Intended Investment Level (USD)','budget'],
+      ['Acquisition Timeline','timeline'],
+      ['Personal Preferences & Additional Details','notes']
     ];
 
     const details=fields
@@ -2672,6 +2638,7 @@ footer .tag{color:var(--gold)}
 
   /* Enable only after every inquiry handler has been registered. */
   form.querySelector('fieldset').disabled=false;
+  document.getElementById('request-form-unavailable').hidden=true;
 
 })();
 </script>
