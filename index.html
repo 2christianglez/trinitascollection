@@ -1394,6 +1394,42 @@ footer .tag{color:var(--gold)}
 @media(min-width:1000px) and (max-width:1199px){#request .primary-fields .field label{min-height:2.6em;display:flex;align-items:flex-end}#request-watch::placeholder{font-size:.87rem}}
 @media(max-width:360px){#request-watch::placeholder{font-size:.86rem}}
 
+
+/* Compact typography and viewport layout; preserve original colors and controls. */
+body{font-size:1.0625rem;line-height:1.5}
+p{margin-bottom:.65rem}
+header nav a{font-size:13px;letter-spacing:.12em}
+h2, #concierge h2, #how-it-works h2, #about h2{font-size:clamp(1.65rem,2.5vw,2rem);margin-bottom:14px}
+h3{font-size:1.05rem;margin-bottom:.4rem}
+main section:not(.hero), #about.ta-founder, #founder{padding-block:14px}
+.hero img{width:min(300px,76vw,42svh);margin-bottom:10px}
+.hero-tag{font-size:clamp(1rem,1.7vw,1.25rem)}
+.kicker{margin-bottom:5px}
+.page-subtitle,.pursuit-note,.founder-beyond p{font-size:1.0625rem;line-height:1.45;margin-bottom:8px}
+.service-copy,.service-copy p,.showcase.service-copy p{max-width:1100px}
+.service-copy p,.showcase.service-copy p,#about .ta-founder__copy p{font-size:1.0625rem;line-height:1.5;margin-bottom:8px}
+#about .ta-founder__copy{max-width:1100px}
+#about .ta-founder__copy h3,.service-copy h3{font-size:1.05rem;margin:10px 0 4px}
+.service-copy .actions{margin-top:12px}
+.ta-signed-quote .ta-quote-text{font-size:clamp(1.25rem,2.4vw,1.85rem);line-height:1.35;margin-bottom:8px}
+#about .ta-signed-quote,#pursuit .ta-signed-quote{margin:12px auto}
+.ta-signature-art{width:min(310px,86%)}
+#founder-letter{max-width:1100px;padding-top:14px}
+#founder-letter .ta-letter-body{max-width:1050px;font-size:1.0625rem;line-height:1.5}
+#founder-letter .ta-letter-body p{margin-bottom:.65em}
+#founder-letter .ta-letter-title{font-size:1.65rem}
+#founder-letter .ta-letter-subtitle{font-size:1.05rem;margin-bottom:12px}
+#founder .ta-founder-person-role{margin-bottom:10px}
+.founder-beyond{margin-top:14px;padding-top:12px}
+.step p,#how-it-works .step p,.verification-grid .step p{font-size:1rem;line-height:1.45}
+.step{padding:12px 16px}
+.policy .wire p{font-size:1.0625rem;line-height:1.5}
+.ta-editorial .ed-hero,.ta-editorial .ed-closing{padding:24px 20px}
+.ta-editorial .ed-chapter{padding-block:22px}
+.ta-editorial .ed-title{font-size:clamp(1.7rem,3vw,2.3rem)}
+.ta-editorial .ed-copy p{line-height:1.5;margin-bottom:12px}
+@media(max-width:768px){main section:not(.hero),#about.ta-founder,#founder{padding:16px}header nav a{font-size:12px;letter-spacing:.07em}.ta-signed-quote .ta-quote-text{font-size:1.35rem}}
+
 </style>
   <noscript><style>dialog.privacy-dialog{position:static;display:block;max-height:none;margin:20px auto}.privacy-dialog-inner{max-height:none;overflow:visible}.modal-close,button[data-open-policy]{display:none}</style></noscript>
 
@@ -1710,7 +1746,7 @@ footer .tag{color:var(--gold)}
                      type="text"
                      name="location"
                      autocomplete="off"
-                     placeholder="e.g., Texas, USA">
+                     placeholder="e.g., Los Angeles, CA">
             </div>
 
             <div class="form-subheading watch-heading">Timepiece Specifications</div>
@@ -2645,6 +2681,8 @@ footer .tag{color:var(--gold)}
 
 </body>
 </html>
+
+
 
 
 
