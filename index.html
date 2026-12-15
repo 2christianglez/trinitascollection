@@ -1395,41 +1395,180 @@ footer .tag{color:var(--gold)}
 @media(max-width:360px){#request-watch::placeholder{font-size:.86rem}}
 
 
-/* Compact typography and viewport layout; preserve original colors and controls. */
-body{font-size:1.0625rem;line-height:1.5}
-p{margin-bottom:.65rem}
-header nav a{font-size:13px;letter-spacing:.12em}
-h2, #concierge h2, #how-it-works h2, #about h2{font-size:clamp(1.65rem,2.5vw,2rem);margin-bottom:14px}
-h3{font-size:1.05rem;margin-bottom:.4rem}
-main section:not(.hero), #about.ta-founder, #founder{padding-block:14px}
-.hero img{width:min(300px,76vw,42svh);margin-bottom:10px}
-.hero-tag{font-size:clamp(1rem,1.7vw,1.25rem)}
-.kicker{margin-bottom:5px}
-.page-subtitle,.pursuit-note,.founder-beyond p{font-size:1.0625rem;line-height:1.45;margin-bottom:8px}
-.service-copy,.service-copy p,.showcase.service-copy p{max-width:1100px}
-.service-copy p,.showcase.service-copy p,#about .ta-founder__copy p{font-size:1.0625rem;line-height:1.5;margin-bottom:8px}
-#about .ta-founder__copy{max-width:1100px}
-#about .ta-founder__copy h3,.service-copy h3{font-size:1.05rem;margin:10px 0 4px}
-.service-copy .actions{margin-top:12px}
-.ta-signed-quote .ta-quote-text{font-size:clamp(1.25rem,2.4vw,1.85rem);line-height:1.35;margin-bottom:8px}
-#about .ta-signed-quote,#pursuit .ta-signed-quote{margin:12px auto}
-.ta-signature-art{width:min(310px,86%)}
-#founder-letter{max-width:1100px;padding-top:14px}
-#founder-letter .ta-letter-body{max-width:1050px;font-size:1.0625rem;line-height:1.5}
-#founder-letter .ta-letter-body p{margin-bottom:.65em}
-#founder-letter .ta-letter-title{font-size:1.65rem}
-#founder-letter .ta-letter-subtitle{font-size:1.05rem;margin-bottom:12px}
-#founder .ta-founder-person-role{margin-bottom:10px}
-.founder-beyond{margin-top:14px;padding-top:12px}
-.step p,#how-it-works .step p,.verification-grid .step p{font-size:1rem;line-height:1.45}
-.step{padding:12px 16px}
-.policy .wire p{font-size:1.0625rem;line-height:1.5}
-.ta-editorial .ed-hero,.ta-editorial .ed-closing{padding:24px 20px}
-.ta-editorial .ed-chapter{padding-block:22px}
-.ta-editorial .ed-title{font-size:clamp(1.7rem,3vw,2.3rem)}
-.ta-editorial .ed-copy p{line-height:1.5;margin-bottom:12px}
-@media(max-width:768px){main section:not(.hero),#about.ta-founder,#founder{padding:16px}header nav a{font-size:12px;letter-spacing:.07em}.ta-signed-quote .ta-quote-text{font-size:1.35rem}}
+/* =====================================================================
+   TRINITAS SIZE AND FIT OVERRIDES
+   Paste this whole block as the LAST thing inside the main style section
+   of the page, right after the final rule and before that section closes.
+   It changes sizes and spacing only. No wording, colors, fonts,
+   logos or gold buttons are touched.
+   Every selector starts with "html body" so it outranks the earlier rules.
+   ===================================================================== */
 
+/* ---- Base text: was 22px / 1.85, now 17px / 1.6 ---- */
+html body{font-size:1.0625rem;line-height:1.6}
+html body p{margin-bottom:.8rem}
+
+/* ---- Navigation and footer: slimmer bars leave more room for content ---- */
+html body header{padding-top:2px;padding-bottom:2px}
+html body header nav a{min-height:40px}
+@media(min-width:769px){html body header nav a{font-size:.8125rem}}
+html body footer{padding:6px 16px 8px;font-size:.78rem;line-height:1.35}
+html body footer p{margin-bottom:1px}
+html body .legal-links{font-size:.78rem;margin-top:3px}
+
+/* ---- Section spacing: was 22px to 44px top and bottom, now 12px ---- */
+html body #about.ta-founder,
+html body #founder,
+html body #pursuit,
+html body #concierge,
+html body #how-it-works,
+html body #authenticity,
+html body #request,
+html body #contact,
+html body #privacy{padding-top:12px;padding-bottom:12px}
+html body main .hero{padding-top:12px;padding-bottom:12px}
+
+/* ---- Home: logo and tagline ---- */
+html body .hero img{width:min(290px,64vw,42vh);width:min(290px,64vw,42svh);margin-bottom:10px}
+html body h1.hero-tag{font-size:clamp(1rem,1.5vw,1.2rem)}
+html body .hero .btn{margin-top:14px}
+
+/* ---- Page headings: was up to 2.5rem, now up to 1.75rem ---- */
+html body h2,
+html body #concierge h2,
+html body #how-it-works h2,
+html body #authenticity h2,
+html body #request h2,
+html body #privacy h2,
+html body #founder h2,
+html body #about .ta-founder__heading{
+  font-size:clamp(1.35rem,2.2vw,1.75rem);
+  margin-bottom:12px;
+  letter-spacing:.1em;
+}
+html body .kicker{font-size:.78rem;margin-bottom:.5rem}
+html body .page-subtitle{margin-bottom:8px}
+html body .pursuit-note,
+html body .page-subtitle,
+html body .founder-beyond p{font-size:clamp(.98rem,1.3vw,1.1rem)}
+
+/* ---- Signed quotations: was up to 2.3rem with a 390px signature ---- */
+html body .ta-signed-quote{margin:8px auto 14px}
+html body #about .ta-signed-quote,
+html body #pursuit .ta-signed-quote{margin:8px auto 14px}
+html body .ta-signed-quote .ta-quote-text{
+  font-size:clamp(1.1rem,2vw,1.5rem);
+  line-height:1.38;
+  margin-bottom:8px;
+}
+html body .ta-signed-mark{max-width:380px}
+html body .ta-signature-art{width:min(300px,78%);margin-bottom:4px}
+html body .ta-signature-divider{margin:2px auto 4px}
+html body .ta-signature-divider i{width:20px;height:20px}
+html body .ta-signed-mark .ta-signature-caption{font-size:.7rem}
+
+/* ---- About page copy ---- */
+html body #about .ta-founder__copy p{font-size:.97rem;line-height:1.45;margin:0 0 .45em}
+html body #about .ta-founder__copy h3,
+html body .service-copy h3{font-size:.95rem;margin:.55rem 0 .25rem}
+html body #about .ta-founder__eyebrow{margin-bottom:2px}
+html body #about .ta-founder__heading{margin-bottom:6px}
+html body #about .ta-founder__action{margin-top:8px}
+html body #about .ta-signed-quote{margin:6px auto 8px}
+html body #about .ta-signed-quote .ta-quote-text{font-size:clamp(1.05rem,1.7vw,1.3rem);line-height:1.32;margin-bottom:4px}
+html body #about .ta-signature-art{width:min(260px,70%);margin-bottom:2px}
+html body #about.ta-founder>.ta-founder__inner{max-width:1180px}
+html body #about .ta-founder__copy{max-width:1120px}
+
+/* ---- Founder page and letter ---- */
+html body #founder-letter{padding-top:14px}
+html body #founder-letter .ta-letter-title{font-size:clamp(1.35rem,2.6vw,1.8rem);margin-bottom:6px}
+html body #founder-letter .ta-letter-subtitle{font-size:clamp(.98rem,1.4vw,1.1rem);margin-bottom:12px}
+html body #founder-letter .ta-letter-body{font-size:1rem;line-height:1.55}
+html body #founder-letter .ta-letter-body p{margin:0 0 .7em}
+html body #founder-letter .ta-letter-signoff>p{font-size:1rem}
+html body .founder-beyond{margin-top:16px;padding-top:14px}
+html body .founder-beyond h3{font-size:1.1rem;margin-bottom:4px}
+
+/* ---- Concierge ---- */
+html body .service-copy p,
+html body .showcase p{
+  font-size:clamp(.98rem,1.25vw,1.0625rem);
+  line-height:1.5;
+  margin-bottom:.6rem;
+}
+html body .service-copy .actions{margin-top:12px}
+
+/* ---- How It Works and Our Standard of Verification ---- */
+html body .steps{gap:12px;margin-bottom:12px}
+html body :is(#how-it-works,#authenticity) .step{padding:12px 16px}
+html body :is(#how-it-works,#authenticity) .step p{font-size:.98rem;line-height:1.45}
+html body :is(#how-it-works,#authenticity) .step-title{font-size:1rem;margin-bottom:5px}
+html body :is(#how-it-works,#authenticity) .step-num{width:30px;height:30px;font-size:1rem;margin-bottom:6px}
+html body .verification-intro{font-size:.98rem;margin-bottom:10px}
+@media(min-width:1000px){html body .verification-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html body #authenticity .btn{margin-top:14px}
+
+/* ---- Request a Watch: smaller labels, fields and notes ---- */
+html body .response-note{font-size:.95rem;margin-bottom:6px}
+html body #request .form-intro{font-size:.9rem;line-height:1.4}
+html body #request .all-optional{font-size:.85rem;margin-bottom:6px}
+html body .request-form{padding:10px 14px}
+html body .request-form .field label,
+html body .request-form .form-subheading{font-size:.78rem}
+html body .request-form .field input,
+html body .request-form .field select,
+html body .request-form .field textarea{font-size:1rem;min-height:40px;padding:6px 10px}
+html body .request-form .field textarea{min-height:56px}
+html body .form-note{font-size:.8rem;margin-top:5px}
+
+/* ---- Privacy Policy and Terms of Use dialogs ---- */
+html body .policy h3{font-size:1rem;margin-top:1.4rem}
+html body .policy .wire{padding:1rem 1.2rem}
+html body .policy .wire h3{font-size:1.15rem;margin-bottom:.6rem;padding-bottom:.5rem}
+html body .policy .wire p{font-size:1.0625rem;line-height:1.55}
+
+/* ---- Beyond the Timepiece (full-screen editorial) ---- */
+html body .ta-editorial{font-size:1rem;line-height:1.6}
+html body .ta-editorial .ed-hero{padding:20px 16px}
+html body .ta-editorial .ed-title{font-size:clamp(1.5rem,3.4vw,2.25rem)}
+html body .ta-editorial .ed-subtitle{font-size:clamp(.98rem,1.5vw,1.1rem);margin:10px auto}
+html body .ta-editorial .ed-chapter{padding-top:22px;padding-bottom:22px}
+html body .ta-editorial .ed-chapter h2{font-size:clamp(1.35rem,2.4vw,1.8rem);margin-bottom:0}
+html body .ta-editorial .ed-numeral{font-size:2rem;margin:6px 0}
+html body .ta-editorial .ed-motto{font-size:1rem;margin:6px 0 12px}
+html body .ta-editorial .ed-copy p{font-size:1rem;line-height:1.6;margin-bottom:.8em}
+html body .ta-editorial .ed-closing{padding:26px 16px}
+html body .ta-editorial .ed-creed{font-size:clamp(1.25rem,2.8vw,1.8rem);margin:14px 0}
+
+/* ---- Small phones: keep the navigation labels as they were ---- */
+@media(max-width:768px){
+  html body header{padding-left:8px;padding-right:8px}
+  html body header nav a{min-height:44px}
+  html body .request-form .field input,
+  html body .request-form .field select{min-height:44px}
+  html body #about.ta-founder,
+  html body #founder,
+  html body #pursuit,
+  html body #concierge,
+  html body #how-it-works,
+  html body #authenticity,
+  html body #request,
+  html body #contact,
+  html body #privacy{padding-left:16px;padding-right:16px}
+}
+
+/* ---- OPTIONAL: two-column founder letter on wide screens.
+        Cuts the letter's height roughly in half. Remove the comment marks
+        around this block to turn it on.
+@media(min-width:1100px){
+  html body #founder>.wrap,
+  html body #founder-letter,
+  html body #founder-letter .wrap{max-width:1040px}
+  html body #founder-letter .ta-letter-body{max-width:1000px;column-count:2;column-gap:48px}
+  html body #founder-letter .ta-letter-body p{break-inside:avoid}
+}
+*/
 </style>
   <noscript><style>dialog.privacy-dialog{position:static;display:block;max-height:none;margin:20px auto}.privacy-dialog-inner{max-height:none;overflow:visible}.modal-close,button[data-open-policy]{display:none}</style></noscript>
 
@@ -2681,8 +2820,3 @@ main section:not(.hero), #about.ta-founder, #founder{padding-block:14px}
 
 </body>
 </html>
-
-
-
-
-
