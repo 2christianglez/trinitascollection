@@ -65,6 +65,7 @@
 /* Foundations and accessibility */
 *, *::before, *::after { box-sizing: border-box; }
 html { min-height: 100%; overflow-y: auto; background: var(--base); scroll-padding-top: calc(var(--nav-height) + 8px); -webkit-text-size-adjust: 100%; }
+html.js { overflow-anchor: none; }
 body {
   margin: 0; min-height: 100vh; min-height: 100svh;
   display: flex; flex-direction: column; min-width: 0;
@@ -185,6 +186,7 @@ main > section:not(.hero, #founder, #request, #contact)::before, .request-form::
 .ta-signature-divider span { width: 66px; max-width: 23%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 .ta-signature-divider i { display: block; flex: none; width: 23px; height: 23px; background: var(--trinity-watermark) center / contain no-repeat; }
 .ta-signature-caption { color: var(--gold); font: 600 .75rem/1.5 var(--type-display); letter-spacing: .22em; margin: 0; }
+.ta-founder-name { font: 500 clamp(1.375rem, 1.15rem + .7vw, 1.75rem)/1.3 var(--type-display); color: var(--gold-highlight); margin: 2px auto 3px; }
 .ta-signature-company, .ta-founder-person-role { color: var(--gold); font: italic 500 1rem/1.45 var(--type-display); margin: 3px auto 10px; }
 
 /* About and founder letter */
@@ -239,6 +241,7 @@ main > section:not(.hero, #founder, #request, #contact)::before, .request-form::
 }
 
 /* Request form and email preparation */
+#request { justify-content: flex-start; }
 #request > .wrap { max-width: 1290px; }
 .response-note { max-width: var(--reading-width); margin: 0 auto 8px; font-style: italic; }
 .form-intro { max-width: 96ch; margin: 0 auto 8px; font: 400 var(--body-size)/1.65 var(--type-body); }
@@ -444,6 +447,21 @@ footer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
   footer p { margin-block: 0; }
   footer { padding-top: 4px; padding-bottom: max(4px, env(safe-area-inset-bottom)); }
 }
+/* Short laptop viewport: keep the collapsed inquiry compact without shrinking
+   fonts, touch targets, or restricting document height. Expanded details and
+   the email panel still extend naturally in the document. */
+@media (min-width: 1000px) and (max-height: 800px) {
+  #request { padding-block: 6px; }
+  #request .kicker { margin-bottom: 2px; }
+  #request h2 { margin-bottom: 4px; }
+  #request .response-note { margin-bottom: 3px; }
+  #request .form-intro { max-width: min(1140px, 100%); margin-bottom: 3px; }
+  #request .request-form { padding: 7px 13px; }
+  #request .primary-fields { row-gap: 3px; }
+  #request .primary-fields .field { gap: 2px; }
+  #request .primary-fields .form-subheading { padding-bottom: 3px; }
+  #request .more-specs, #request .request-form .actions, #request .form-note { margin-top: 4px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
   :is(.btn, .modal-close, .ed-return):is(:hover, :active) { transform: none; }
@@ -571,6 +589,7 @@ footer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
     <div class="wrap">
       <p class="kicker">The Person Behind the Pursuit</p>
       <h2 id="ta-founder-heading">Meet the Founder</h2>
+      <p class="ta-founder-name">Christian Alexander</p>
       <p class="ta-founder-person-role">Founder, Trinitas Aeterna Trading LLC</p>
       <div id="founder-letter" role="region" aria-labelledby="ta-letter-heading" tabindex="-1">
         <h3 id="ta-letter-heading" class="ta-letter-title">An Enduring Legacy</h3>
@@ -1350,6 +1369,32 @@ footer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
   if('scrollRestoration' in history)history.scrollRestoration='manual';
 
   let lastViewHash = null;
+  let viewScrollGeneration = 0;
+  let initialInteraction = false;
+  const initialViewHash = location.hash;
+  const cancelDeferredTop = () => {
+    initialInteraction = true;
+    viewScrollGeneration++;
+  };
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
+    window.addEventListener(type, cancelDeferredTop, {capture:true, passive:true})
+  );
+  function scrollViewTop(view, hash) {
+    const ticket = ++viewScrollGeneration;
+    const stillCurrent = () => ticket === viewScrollGeneration &&
+      location.hash === hash && root.dataset.view === view.id &&
+      !root.classList.contains('modal-open');
+    const top = () => window.scrollTo({top:0,left:0,behavior:'instant'});
+    if (!stillCurrent()) return;
+    top();
+    // Wait for the new section to participate in layout and for the browser's
+    // fragment navigation/scroll restoration to finish, then verify its top.
+    requestAnimationFrame(() => {
+      if (!stillCurrent()) return;
+      top();
+      requestAnimationFrame(() => { if (stillCurrent()) top(); });
+    });
+  }
   const isEditorialHash = id => id === 'ta-beyond-the-timepiece' || Boolean(id && document.getElementById(id)?.closest('.ed-chapter'));
   const showView=(focus=false,forceTop=false)=>{
     const hash = location.hash.slice(1);
@@ -1401,7 +1446,7 @@ footer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
           if(location.hash==='#founder-letter')destination.scrollIntoView({block:'start',behavior:'auto'});
         });
       } else {
-        window.scrollTo({top:0,left:0,behavior:"instant"});
+        scrollViewTop(view, location.hash);
       }
     }
 
@@ -1439,7 +1484,13 @@ footer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
   );
 
   showView();
-  window.addEventListener("load",()=>{if(location.hash!=="#founder-letter"&&!isEditorialHash(location.hash.slice(1)))requestAnimationFrame(()=>window.scrollTo(0,0));},{once:true});
+  window.addEventListener('load', () => {
+    if (initialInteraction || location.hash !== initialViewHash ||
+        location.hash === '#founder-letter' || isEditorialHash(location.hash.slice(1)) ||
+        ['#privacy','#privacy-dialog','#terms-dialog'].includes(location.hash)) return;
+    const active = views.find(v => v.id === root.dataset.view);
+    if (active) scrollViewTop(active, location.hash);
+  }, {once:true});
   syncEditorialHash();
 
   /* Preserve original copyright behavior */
@@ -1783,8 +1834,3 @@ footer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
 
 </body>
 </html>
-
-
-
-
-
