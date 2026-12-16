@@ -1951,7 +1951,7 @@ html body .ta-signature-art,html body .founder-signature{filter:brightness(1.48)
     <a href="#concierge">Concierge</a>
     <a href="#request">Request</a>
     <a href="#contact">Contact</a>
-    <a href="#privacy">Privacy</a>
+    <a href="#privacy" data-open-policy="privacy-dialog" aria-haspopup="dialog" aria-controls="privacy-dialog">Privacy</a>
   </nav>
 </header>
 
@@ -2783,7 +2783,8 @@ html body .ta-signature-art,html body .founder-signature{filter:brightness(1.48)
     const previousHash = lastViewHash;
     lastViewHash = hash;
     const letterLink = hash === 'founder-letter';
-    const viewId = letterLink || isEditorialHash(hash) ? 'founder' : hash;
+    const legalHash = ['privacy','privacy-dialog','terms-dialog'].includes(hash);
+    const viewId = legalHash ? (root.dataset.view || 'home') : letterLink || isEditorialHash(hash) ? 'founder' : hash;
     const view = views.find(v=>v.id===viewId)||views[0];
 
     if (!view) return;
@@ -2835,7 +2836,7 @@ html body .ta-signature-art,html body .founder-signature{filter:brightness(1.48)
 
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#"]');
-    if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+    if(!a||a.hasAttribute('data-open-policy')||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
     const target=a.getAttribute('href');
     if(target!=='#founder-letter'&&!views.some(v=>'#'+v.id===target))return;
     e.preventDefault();
@@ -2895,6 +2896,9 @@ html body .ta-signature-art,html body .founder-signature{filter:brightness(1.48)
     d.addEventListener('close', () => {
       syncModalState();
       if (switchingPolicy || policies.some(p => p.open) || editorial?.open) return;
+      if (['#privacy','#privacy-dialog','#terms-dialog'].includes(location.hash)) {
+        try { history.replaceState(history.state, '', '#' + (root.dataset.view || 'home')); } catch (_) {}
+      }
       if (legalOpener?.isConnected && legalOpener.getClientRects().length) focusQuietly(legalOpener);
       else focusActiveView();
     });
@@ -2903,9 +2907,16 @@ html body .ta-signature-art,html body .founder-signature{filter:brightness(1.48)
     d.addEventListener('pointerdown', e => {outsideDown=outside(e);});
     d.addEventListener('click', e => {if(outsideDown && outside(e)) closePolicy(d); outsideDown=false;});
   });
-  window.addEventListener('popstate', () => policies.forEach(closePolicy));
-  window.addEventListener('hashchange', () => policies.forEach(closePolicy));
-  if (['privacy-dialog','terms-dialog'].includes(location.hash.slice(1))) openPolicy(location.hash.slice(1), null);
+  const syncPolicyHash = () => {
+    const hash = location.hash.slice(1);
+    const id = hash === 'privacy' ? 'privacy-dialog' : hash;
+    if (['privacy-dialog','terms-dialog'].includes(id)) {
+      if (!document.getElementById(id).open) openPolicy(id, null);
+    } else policies.forEach(closePolicy);
+  };
+  window.addEventListener('popstate', syncPolicyHash);
+  window.addEventListener('hashchange', syncPolicyHash);
+  syncPolicyHash();
 
   /* Private inquiry */
 
