@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trinitas Collection | Private Timepiece Acquisitions</title>
   <meta name="description" content="Trinitas Collection is the website of Trinitas Aeterna Trading LLC, dedicated to private timepiece sourcing and acquisitions. Begin your pursuit with a personal consultation.">
   <meta name="theme-color" content="#0a170f">
@@ -152,7 +152,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       min-height:100svh;
       display:flex;
       flex-direction:column;
-      overflow-x:hidden;
       background:
         radial-gradient(ellipse 900px 620px at 50% 18%,rgba(29,67,45,.42),transparent 72%),
         radial-gradient(ellipse 760px 520px at 12% 72%,rgba(19,48,32,.22),transparent 72%),
@@ -1893,7 +1892,7 @@ html body #about .ta-signature-art{width:min(225px,75%);margin:2px auto}
 html body #about .ta-signature-divider{margin:1px auto}
 html body #about .ta-signature-caption{margin:1px auto;font-size:11px}
 html body #about .actions{margin:5px auto 0;gap:10px}
-html body #about .actions .btn{padding:8px 14px;min-height:36px}
+html body #about .actions .btn{padding:9px 14px;min-height:44px}
 html body #pursuit{justify-content:center}
 html body .ta-signature-art,html body .founder-signature{filter:brightness(1.48) saturate(1.03) drop-shadow(0 1px 2px #0005)}
 @media(max-width:768px){html body header nav a,html body header nav a[aria-current]{font-size:13px;min-height:44px}html body #about .ta-founder__copy p{line-height:1.5;margin-bottom:8px}html body h1.hero-tag{font-size:19px}}
@@ -1922,26 +1921,7 @@ html body #contact .card .sig-info,html body #contact .card .sig-info a {
 }
 html body #contact .card .sig-info a:hover {color:#FFE7A3;-webkit-text-fill-color:#FFE7A3}
 html body #contact .card .actions {gap:12px;margin:12px auto 0}
-html body #contact .card .actions .btn {
-  font:500 13px/1.4 "Segoe UI",Arial,sans-serif;
-  letter-spacing:.09em; min-height:42px; padding:10px 12px;
-  border:1px solid #C5A059; border-radius:5px;
-  background:rgba(10,29,19,.6); color:#F2EFE9;
-  -webkit-text-fill-color:currentColor; box-shadow:none;
-  text-shadow:none; filter:none; transform:none;
-  transition:background-color .2s ease,color .2s ease;
-}
-html body #contact .card .actions .btn:is(:hover,:active) {
-  background:#C5A059; color:#0A1D13; box-shadow:none;
-  filter:none; transform:none;
-}
-html body #contact .card .actions .btn:focus-visible {
-  outline:2px solid #FFF0B8; outline-offset:3px;
-}
-@media(forced-colors:active){
- html body #contact .card .actions .btn{background:ButtonFace;color:ButtonText;border-color:ButtonText}
- html body #contact .card .actions .btn:is(:hover,:active){background:Highlight;color:HighlightText}
-}
+
 html body #contact .card .sig-info {margin-top:12px}
 @media(max-width:768px){
  html body #contact .card .founder-headline{font-size:21px}
@@ -1953,7 +1933,7 @@ html body #contact .card .sig-info {margin-top:12px}
 }
 
 
-/* Concierge-only editorial cards and outlined actions. */
+/* Concierge editorial cards; actions use the shared metallic button style. */
 html body #concierge .service-copy{max-width:1080px}
 html body #concierge .service-copy > p{max-width:940px;margin:0 auto 14px;text-align:center}
 html body #concierge .concierge-pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
@@ -1961,14 +1941,158 @@ html body #concierge .concierge-pillar{display:grid;grid-template-rows:auto 1fr 
 html body #concierge .service-copy .concierge-pillar h3{font:500 17px/1.3 "Trinitas Form",Georgia,serif;letter-spacing:.07em;text-align:center;text-transform:uppercase;color:#FFE7A3;-webkit-text-fill-color:#FFE7A3;margin:0;padding:0 0 9px;border-bottom:1px solid #C5A05955}
 html body #concierge .service-copy .concierge-pillar p{font:400 16px/1.45 Georgia,"Times New Roman",serif;color:#F2EFE9;-webkit-text-fill-color:#F2EFE9;margin:0;text-align:left}
 html body #concierge .service-copy .actions{display:flex;justify-content:center;gap:12px;margin:16px auto 0}
-html body #concierge .service-copy .actions .btn{flex:0 1 220px;min-height:42px;padding:10px 12px;font:500 13px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.09em;border:1px solid #C5A059;border-radius:5px;background:rgba(10,29,19,.6);color:#F2EFE9;-webkit-text-fill-color:currentColor;box-shadow:none;text-shadow:none;filter:none;transform:none;transition:background-color .2s ease,color .2s ease}
-html body #concierge .service-copy .actions .btn:is(:hover,:active){background:#C5A059;color:#0A1D13;box-shadow:none;filter:none;transform:none}
-html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid #FFF0B8;outline-offset:3px}
+html body #concierge .service-copy .actions .btn{flex:0 1 220px}
 @media(max-width:768px){html body #concierge .concierge-pillars{grid-template-columns:1fr;gap:12px}html body #concierge .concierge-pillar{grid-template-rows:auto auto auto;padding:16px}html body #concierge .service-copy .actions .btn{min-height:44px;flex:1 1 180px}}
-@media(forced-colors:active){html body #concierge .service-copy .concierge-pillar :is(h3,p){color:CanvasText;-webkit-text-fill-color:CanvasText}html body #concierge .service-copy .actions .btn{background:ButtonFace;color:ButtonText;border-color:ButtonText}html body #concierge .service-copy .actions .btn:is(:hover,:active){background:Highlight;color:HighlightText}}
+@media(forced-colors:active){html body #concierge .service-copy .concierge-pillar :is(h3,p){color:CanvasText;-webkit-text-fill-color:CanvasText}}
+
+/* =========================================================
+   Responsive and accessibility audit: authoritative end rules.
+   No public copy, contact information, image URLs, or fonts changed.
+   ========================================================= */
+html body {
+  font-size:clamp(1rem,.97rem + .2vw,1.125rem);
+  line-height:1.6;
+  overflow-wrap:break-word;
+}
+html body main, html body main > section, html body .wrap,
+html body .request-form, html body .request-form fieldset { min-width:0; max-width:100%; }
+html body header { padding:3px clamp(8px,2vw,24px); }
+html body header nav { gap:0 clamp(8px,1.65vw,26px); }
+html body header nav a, html body header nav a[aria-current] {
+  min-height:44px; min-width:44px; padding:5px 3px;
+  font-size:clamp(.78rem,.73rem + .2vw,.9375rem);
+}
+html body main>section:focus-visible, html body #founder-letter:focus-visible {
+  outline:2px solid var(--gold); outline-offset:-4px;
+}
+html body main>section:not(.hero) { padding-inline:clamp(16px,3.5vw,48px); }
+html body main>section:not(.hero)>.wrap { max-width:1180px; }
+html body #about.ta-founder>.ta-founder__inner { max-width:1080px; padding-inline:0; }
+html body #about .ta-founder__copy { max-width:1000px; }
+html body #about .ta-founder__copy p { font:400 clamp(1rem,.96rem + .13vw,1.08rem)/1.6 Georgia,"Times New Roman",serif; margin:0 0 .55em; }
+html body #about .ta-founder__copy h3 { margin:.6em 0 .25em; }
+html body #about .ta-signed-quote { margin:10px auto 8px; }
+html body #founder>.wrap { max-width:900px; }
+html body #founder-letter, html body #founder-letter .ta-letter-body { width:100%; max-width:70ch; }
+html body #founder-letter .ta-letter-body { font-size:clamp(1.0625rem,1rem + .27vw,1.25rem); line-height:1.7; }
+html body #founder-letter .ta-letter-body p { margin-bottom:.85em; }
+html body .site-identity, html body .privacy-intro, html body .verification-intro { max-width:70ch; }
+html body #contact .card .card-intro { line-height:1.6; max-width:70ch; }
+html body #concierge .service-copy { max-width:1100px; }
+html body #concierge .service-copy>p { max-width:74ch; line-height:1.6; }
+html body #concierge .concierge-pillar { background:linear-gradient(150deg,#142d20,#0b2015); border-color:#C5A05999; padding:clamp(16px,1.9vw,22px); gap:12px; }
+html body #concierge .service-copy .concierge-pillar p { font:400 clamp(1rem,.97rem + .1vw,1.0625rem)/1.6 Georgia,"Times New Roman",serif; max-width:70ch; }
+@supports(grid-template-rows:subgrid) {
+  @media(min-width:769px) {
+    html body #concierge .concierge-pillar { grid-row:span 3; grid-template-rows:subgrid; }
+  }
+}
+html body :is(#how-it-works,#authenticity) .step p { line-height:1.6; }
+html body .request-form .field label, html body .request-form .form-subheading {
+  font-size:.875rem; line-height:1.3; overflow-wrap:anywhere;
+}
+html body .request-form .field input,
+html body .request-form .field select,
+html body .request-form .field textarea,
+html body .email-fallback textarea {
+  font-size:1rem; min-height:44px; max-width:100%; line-height:1.4;
+  border-color:#A88A52;
+}
+html body .request-form .field textarea { min-height:70px; }
+html body .more-specs summary { min-height:44px; }
+html body #request .primary-fields .field label { min-height:0; }
+html body #request .form-intro { font-size:1rem; line-height:1.55; max-width:75ch; }
+html body #request .response-note { font-size:1rem; }
+html body #request .all-optional { font-size:.9rem; }
+html body #request .form-note { line-height:1.5; }
+html body #request .reference-example { overflow-wrap:anywhere; }
+@media(min-width:1200px){html body #request .primary-fields .field label{min-height:2.6em;display:flex;align-items:flex-end}}
+/* The five-field desktop row needs sufficient width; leave the watch full-width on tablets. */
+@media(max-width:1199px) {
+  html body #request .primary-fields { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+  html body #request .primary-fields :is(.client-heading,.watch-heading,.watch-field) { grid-column:1/-1; grid-row:auto; }
+  html body #request .primary-fields .field:not(.watch-field) { grid-column:auto; grid-row:auto; }
+}
+@media(max-width:480px) {
+  html body #request .primary-fields, html body #request .more-specs .form-grid { grid-template-columns:minmax(0,1fr); }
+  html body #request .primary-fields .field { grid-column:1/-1; }
+  html body #contact .card .actions { grid-template-columns:minmax(0,1fr); max-width:320px; }
+  html body #contact .sig-info { flex-direction:column; }
+  html body #contact .contact-separator { display:none; }
+  html body .actions { gap:12px; }
+}
+/* One gold finish, one type treatment, minimum 44px controls. No hard bevel stripe. */
+html body :is(.btn,.privacy-button,.modal-close,.ta-editorial .ed-return),
+html body #about .actions .btn {
+  min-height:44px; min-width:44px; padding:9px 15px;
+  border:1px solid #E4C578; border-radius:7px;
+  font:700 .8125rem/1.4 Georgia,"Times New Roman",serif;
+  letter-spacing:.055em; text-transform:uppercase;
+  color:#211708; -webkit-text-fill-color:currentColor;
+  background:linear-gradient(145deg,#F9E7AE 0%,#EBCB7D 46%,#CEAA58 100%);
+  box-shadow:inset 0 1px 2px #fff7,inset 0 -2px 4px #825B2429,0 3px 7px #0007;
+  text-shadow:none; white-space:normal; overflow-wrap:anywhere;
+  transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+html body :is(.btn,.privacy-button,.modal-close,.ta-editorial .ed-return):hover,
+html body #about .actions .btn:hover { filter:brightness(1.04); transform:translateY(-1px); }
+html body :is(.btn,.privacy-button,.modal-close,.ta-editorial .ed-return):active,
+html body #about .actions .btn:active { filter:none; transform:translateY(1px); box-shadow:inset 0 2px 5px #50330940,0 1px 3px #0007; }
+html body :is(.btn,.privacy-button,.modal-close,.ta-editorial .ed-return):focus-visible { outline:2px solid #FFF0B8; outline-offset:3px; }
+html body :is(.legal-links,.sig-info) a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; }
+html body .sig-info a { max-width:100%; overflow-wrap:anywhere; word-break:break-word; display:inline-block; padding-block:10px; }
+html body footer p { line-height:1.45; }
+html body footer .legal-links { margin:2px auto 0; }
+
+/* Separate permanent close bar and scroll area prevent clipping and hidden controls. */
+html.modal-open, html.modal-open body { overflow:hidden; }
+html body dialog.privacy-dialog {
+  width:min(64rem,calc(100% - 24px));
+  max-width:calc(100% - 24px);
+  max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px);
+  border-radius:12px; overflow:hidden; margin:auto;
+}
+html body dialog.privacy-dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr); }
+html body .policy-controls {
+  display:flex; justify-content:flex-end; align-items:center;
+  padding:8px clamp(12px,3vw,24px); border-bottom:1px solid #D6B06750;
+  background:#142e1f;
+}
+html body .policy-controls .modal-close { position:static; float:none; }
+html body .privacy-dialog-inner {
+  min-height:0; max-height:none; overflow:auto;
+  padding:clamp(16px,3vw,32px) clamp(16px,4vw,48px);
+  overscroll-behavior:contain; scrollbar-gutter:stable;
+  font-size:clamp(1rem,.97rem + .2vw,1.125rem); line-height:1.7;
+  overflow-wrap:anywhere;
+}
+html body .policy > :is(p,h2,h3,ul,.wire) { max-width:70ch; margin-inline:auto; }
+html body .policy h2 { line-height:1.25; }
+html body .policy .wire { padding:clamp(12px,2.3vw,20px); }
+html body .policy .wire p { font-size:inherit; line-height:1.7; }
+html body .wire a { white-space:normal; overflow-wrap:anywhere; }
+html body .ta-editorial { height:100vh; height:100dvh; max-height:100vh; max-height:100dvh; width:100%; overflow:auto; }
+html body .ta-editorial .ed-topbar { padding:8px clamp(12px,3vw,36px); padding-top:max(8px,env(safe-area-inset-top)); }
+html body .ta-editorial .ed-copy { max-width:70ch; }
+html body .ta-editorial .ed-copy p { font-size:clamp(1.0625rem,1rem + .2vw,1.1875rem);line-height:1.7; }
+html body .ta-editorial .ed-footer { padding-bottom:max(22px,env(safe-area-inset-bottom)); }
+html:not(.editorial-ready) body .ta-editorial { height:auto;max-height:none;overflow:visible; }
+/* A very short landscape viewport should not lose most of its height to navigation. */
+@media(max-height:480px) and (max-width:1024px) {
+  html body header { position:relative; }
+  html { scroll-padding-top:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html body :is(.btn,.privacy-button,.modal-close,.ta-editorial .ed-return) { transition:none; transform:none; }
+}
+@media(forced-colors:active) {
+  html body :is(.btn,.privacy-button,.modal-close,.ta-editorial .ed-return), html body #about .actions .btn { background:ButtonFace; color:ButtonText; -webkit-text-fill-color:ButtonText; border-color:ButtonText; box-shadow:none; filter:none; }
+  html body :is(.btn,.privacy-button,.modal-close,.ta-editorial .ed-return):focus-visible { outline-color:Highlight; }
+  html body #concierge .concierge-pillar, html body .policy-controls { background:Canvas; border-color:CanvasText; }
+}
 
 </style>
-  <noscript><style>dialog.privacy-dialog{position:static;display:block;max-height:none;margin:20px auto}.privacy-dialog-inner{max-height:none;overflow:visible}.modal-close,button[data-open-policy]{display:none}</style></noscript>
+  <noscript><style>html body dialog.privacy-dialog{position:static;display:block;max-height:none;overflow:visible;margin:20px auto}html body .privacy-dialog-inner{max-height:none;overflow:visible}.policy-controls,.modal-close,button[data-open-policy]{display:none}</style></noscript>
 
   <link rel="canonical" href="https://trinitascollection.com/">
   <meta property="og:site_name" content="Trinitas Collection">
@@ -2028,7 +2152,7 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
 
   <!-- Original homepage -->
 
-  <section class="hero" id="home">
+  <section class="hero" id="home" aria-labelledby="home-title">
     <div class="wrap">
 
       <img src="3LOGO.2026.png"
@@ -2037,7 +2161,7 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
            alt="Trinitas Aeterna Trading LLC logo"
            fetchpriority="high">
 
-      <h1 class="hero-tag">Private Timepiece Acquisitions</h1>
+      <h1 class="hero-tag" id="home-title">Private Timepiece Acquisitions</h1>
 <p class="site-identity">Trinitas Collection is the website of Trinitas Aeterna Trading LLC.</p>
 
       <a class="btn" href="#pursuit">Begin Your Pursuit</a>
@@ -2054,7 +2178,7 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
       <p class="ta-founder__eyebrow">Our Foundation</p>
       <h2 id="ta-about-heading" class="ta-founder__heading">About Trinitas</h2>
       <div class="ta-founder__copy">
-        <p>Trinitas Aeterna Trading LLC is a privately owned company dedicated to locating the specific watch meant for your collection. With no retail storefront or pre-held stock to push, every search begins with a direct conversation with founder Christian Alexander, concluding with vetted, fully insured transit to ensure the timepiece arrives safely in your collection.</p>
+        <p>Trinitas Aeterna Trading LLC is a privately owned company dedicated to locating the specific watch meant for your collection. With no retail storefront or pre-held stock to push, every search begins with a direct conversation with founder Christian Alexander, with delivery arrangements and transit insurance terms carefully established for each acquisition.</p>
         <h3>The Meaning Behind the Name</h3>
         <p><em>Trinitas Aeterna</em> is Latin for "Eternal Trinity," a name chosen to honor God, Jesus, and the Holy Spirit. This faith is the foundation upon which the company was built and the standard that governs how every client is treated. In a business rooted in personal trust, it serves as the founder's daily commitment to honesty, transparency, and doing right by the person on the other end of every transaction.</p>
         <h3>The Hallmark of Integrity</h3>
@@ -2115,10 +2239,10 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
 
   <!-- Pursuit -->
 
-  <section id="pursuit">
+  <section id="pursuit" aria-labelledby="pursuit-title">
     <div class="wrap">
       <div class="ask">
-        <p class="kicker">The Pursuit</p>
+        <p class="kicker" id="pursuit-title">The Pursuit</p>
 
         <figure class="ta-signed-quote" aria-label="Quotation by Christian Alexander">
         <blockquote class="ta-quote-text"><span class="ta-quote-line">&ldquo;What is the one watch you&rsquo;ve been pursuing</span>
@@ -2143,10 +2267,10 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
 
   <!-- Concierge -->
 
-  <section id="concierge">
+  <section id="concierge" aria-labelledby="concierge-title-view">
     <div class="wrap">
       <p class="kicker">Private Acquisitions</p>
-      <h2>Concierge</h2>
+      <h2 id="concierge-title-view">Concierge</h2>
       <p class="page-subtitle">Your pursuit deserves dedicated attention.</p>
       <div class="showcase service-copy">
         <p>The private concierge service of Trinitas Aeterna Trading LLC is designed around the individual seeking a particular timepiece. Each search begins with a thorough understanding of your preferences, desired reference, condition requirements, and intended investment level.</p>
@@ -2171,10 +2295,10 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
 
   <!-- How It Works -->
 
-  <section id="how-it-works">
+  <section id="how-it-works" aria-labelledby="how-it-works-title-view">
     <div class="wrap">
 
-      <h2>How It Works</h2>
+      <h2 id="how-it-works-title-view">How It Works</h2>
 
       <ol class="steps">
 
@@ -2199,7 +2323,7 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
         <li class="step">
           <span class="step-num" aria-hidden="true">4</span>
           <h3 class="step-title">Authentication and Fulfillment</h3>
-          <p>Following independent authentication, your timepiece is shipped overnight with specialized transit insurance covering its full value and a signature required upon delivery.</p>
+          <p>Following independent authentication, your timepiece is delivered in accordance with the insured delivery arrangements established and approved prior to your acquisition.</p>
         </li>
 
       </ol>
@@ -2213,8 +2337,8 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
 
   <!-- Verification -->
 
-  <section id="authenticity"><div class="wrap">
-      <h2>Our Standard of Verification</h2>
+  <section id="authenticity" aria-labelledby="authenticity-title-view"><div class="wrap">
+      <h2 id="authenticity-title-view">Our Standard of Verification</h2>
       <p class="page-subtitle">Confidence begins with verification.</p>
       <p class="verification-intro">The following standards guide every acquisition conducted by Trinitas Aeterna Trading LLC.</p>
       <ul class="steps verification-grid">
@@ -2222,7 +2346,7 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
         <li class="step"><h3 class="step-title">Complete Transparency</h3><p>Condition, accompanying accessories, and available provenance are disclosed before any acquisition proceeds.</p></li>
         <li class="step"><h3 class="step-title">Financial Clarity</h3><p>All pricing, applicable fees, and acquisition terms are disclosed in writing for your formal approval before any financial commitment is made.</p></li>
         <li class="step"><h3 class="step-title">Secure Payment</h3><p>For your protection, all wire transfer instructions must be verified by calling the founder directly at the company's published business telephone number before funds are transferred to Trinitas Aeterna Trading LLC.</p></li>
-        <li class="step"><h3 class="step-title">Protected Delivery</h3><p>Every authenticated timepiece is shipped overnight with specialized transit insurance covering its full value and a signature required upon delivery.</p></li>
+        <li class="step"><h3 class="step-title">Protected Delivery</h3><p>Insured delivery arrangements, transit coverage limits, and signature requirements are established and presented for your review and approval before any financial commitment.</p></li>
         <li class="step"><h3 class="step-title">Direct Communication</h3><p>From initial inquiry to final delivery, clients communicate directly with the founder.</p></li>
       </ul>
       <a class="btn" href="#request">Request a Watch</a>
@@ -2232,12 +2356,12 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
 
   <!-- Private Request -->
 
-  <section id="request">
+  <section id="request" aria-labelledby="request-title-view">
     <div class="wrap">
 
       <div class="kicker">Private Request</div>
 
-      <h2>Request a Watch</h2>
+      <h2 id="request-title-view">Request a Watch</h2>
 
       <p class="response-note">Your search begins with a personal review and a direct reply within 24 hours.</p>
 
@@ -2433,7 +2557,7 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
 
   <!-- Borderless founder contact profile -->
 
-  <section id="contact">
+  <section id="contact" aria-labelledby="contact-title">
 
     <div class="card">
 
@@ -2450,7 +2574,7 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
 
       <hr class="contact-divider" aria-hidden="true">
 
-      <h2 class="founder-headline">Chasing a specific watch?</h2>
+      <h2 class="founder-headline" id="contact-title">Chasing a specific watch?</h2>
 
       <p class="card-intro">Complimentary private consultation. Share the timepiece you are pursuing, and together we can explore the possibilities.<br>I review every request personally and reply directly within 24 hours.</p>
 
@@ -2519,10 +2643,10 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
 
   <!-- Privacy -->
 
-  <section id="privacy">
+  <section id="privacy" aria-labelledby="privacy-title-view">
     <div class="wrap">
 
-      <h2>Privacy</h2>
+      <h2 id="privacy-title-view">Privacy</h2>
 
       <p class="privacy-intro">Our Privacy Policy, including Wire Transfer Safety, is available here.</p>
 
@@ -2614,8 +2738,9 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
 
 <!-- Complete original Privacy Policy -->
 
-<dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title"><div class="privacy-dialog-inner policy">
-<button class="modal-close" type="button" data-close-policy aria-label="Close Privacy Policy">Close</button>
+<dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+<div class="policy-controls"><button class="modal-close" type="button" data-close-policy aria-label="Close Privacy Policy">Close</button></div>
+<div class="privacy-dialog-inner policy">
 <h2 id="privacy-title">Privacy Policy</h2>
 <p class="meta"><strong><span class="inline-gold">Trinitas Aeterna Trading LLC</span></strong></p>
 <!-- Set this fixed date to the actual publication date before deployment if different. -->
@@ -2666,8 +2791,9 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
 <p>You may contact Trinitas Aeterna Trading LLC with privacy questions or requests concerning personal information handled directly by our company, including requests for access, correction, or deletion.</p>
 <p>Requests will be reviewed and addressed in accordance with applicable law, subject to appropriate identity verification and legitimate information retention requirements.</p><p><strong>Christian Alexander</strong><br>Founder, Trinitas Aeterna Trading LLC</p><p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br><strong>Telephone:</strong> <a href="tel:+13106003351">(310) 600-3351</a><br><strong>Website:</strong> <a href="https://trinitascollection.com">https://trinitascollection.com</a></p><p>This Privacy Policy may be updated to reflect changes in our business practices, website operations, or applicable legal requirements. Any revised version will be published with an updated effective date.</p><p>Nothing in this Privacy Policy is intended to waive or limit any rights or remedies that cannot lawfully be waived or limited.</p>
 </div></dialog>
-<dialog class="privacy-dialog" id="terms-dialog" aria-labelledby="terms-title"><div class="privacy-dialog-inner policy">
-<button class="modal-close" type="button" data-close-policy aria-label="Close Terms of Use">Close</button>
+<dialog class="privacy-dialog" id="terms-dialog" aria-labelledby="terms-title">
+<div class="policy-controls"><button class="modal-close" type="button" data-close-policy aria-label="Close Terms of Use">Close</button></div>
+<div class="privacy-dialog-inner policy">
 <h2 id="terms-title">Terms of Use</h2>
 <p class="meta"><strong><span class="inline-gold">Trinitas Aeterna Trading LLC</span></strong></p>
 <!-- Set this fixed date to the actual publication date before deployment if different. -->
@@ -2816,7 +2942,7 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
           showView(false,true);
         }
       }
-      if (!document.getElementById('privacy-dialog')?.open) {
+      if (restoreEditorialFocus && !document.getElementById('privacy-dialog')?.open && !document.getElementById('terms-dialog')?.open) {
         if (editorialOpener?.isConnected && editorialOpener.getClientRects().length) {
           focusQuietly(editorialOpener);
         } else {
@@ -3237,6 +3363,8 @@ html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid
 
 </body>
 </html>
+
+
 
 
 
