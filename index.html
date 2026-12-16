@@ -1952,6 +1952,21 @@ html body #contact .card .sig-info {margin-top:12px}
  html body #contact .card :is(.founder-headline,.card-intro,.sig-role,.sig-info,.sig-info a){color:CanvasText;-webkit-text-fill-color:CanvasText;text-shadow:none}
 }
 
+
+/* Concierge-only editorial cards and outlined actions. */
+html body #concierge .service-copy{max-width:1080px}
+html body #concierge .service-copy > p{max-width:940px;margin:0 auto 14px;text-align:center}
+html body #concierge .concierge-pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+html body #concierge .concierge-pillar{display:grid;grid-template-rows:auto 1fr auto;gap:10px;padding:16px 20px;border:1px solid #C5A05999;border-radius:6px;background:rgba(10,29,19,.35);min-width:0}
+html body #concierge .service-copy .concierge-pillar h3{font:500 17px/1.3 "Trinitas Form",Georgia,serif;letter-spacing:.07em;text-align:center;text-transform:uppercase;color:#FFE7A3;-webkit-text-fill-color:#FFE7A3;margin:0;padding:0 0 9px;border-bottom:1px solid #C5A05955}
+html body #concierge .service-copy .concierge-pillar p{font:400 16px/1.45 Georgia,"Times New Roman",serif;color:#F2EFE9;-webkit-text-fill-color:#F2EFE9;margin:0;text-align:left}
+html body #concierge .service-copy .actions{display:flex;justify-content:center;gap:12px;margin:16px auto 0}
+html body #concierge .service-copy .actions .btn{flex:0 1 220px;min-height:42px;padding:10px 12px;font:500 13px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.09em;border:1px solid #C5A059;border-radius:5px;background:rgba(10,29,19,.6);color:#F2EFE9;-webkit-text-fill-color:currentColor;box-shadow:none;text-shadow:none;filter:none;transform:none;transition:background-color .2s ease,color .2s ease}
+html body #concierge .service-copy .actions .btn:is(:hover,:active){background:#C5A059;color:#0A1D13;box-shadow:none;filter:none;transform:none}
+html body #concierge .service-copy .actions .btn:focus-visible{outline:2px solid #FFF0B8;outline-offset:3px}
+@media(max-width:768px){html body #concierge .concierge-pillars{grid-template-columns:1fr;gap:12px}html body #concierge .concierge-pillar{grid-template-rows:auto auto auto;padding:16px}html body #concierge .service-copy .actions .btn{min-height:44px;flex:1 1 180px}}
+@media(forced-colors:active){html body #concierge .service-copy .concierge-pillar :is(h3,p){color:CanvasText;-webkit-text-fill-color:CanvasText}html body #concierge .service-copy .actions .btn{background:ButtonFace;color:ButtonText;border-color:ButtonText}html body #concierge .service-copy .actions .btn:is(:hover,:active){background:Highlight;color:HighlightText}}
+
 </style>
   <noscript><style>dialog.privacy-dialog{position:static;display:block;max-height:none;margin:20px auto}.privacy-dialog-inner{max-height:none;overflow:visible}.modal-close,button[data-open-policy]{display:none}</style></noscript>
 
@@ -2135,12 +2150,19 @@ html body #contact .card .sig-info {margin-top:12px}
       <p class="page-subtitle">Your pursuit deserves dedicated attention.</p>
       <div class="showcase service-copy">
         <p>The private concierge service of Trinitas Aeterna Trading LLC is designed around the individual seeking a particular timepiece. Each search begins with a thorough understanding of your preferences, desired reference, condition requirements, and intended investment level.</p>
-        <h3>The Art of Acquisition</h3>
-        <p>Every search is conducted with discretion, diligence, and exacting care. Prospective timepieces are carefully evaluated for authenticity, originality, condition, accompanying accessories, available provenance, and market value against your specific requirements.</p>
-        <p>The objective is to present thoughtfully vetted opportunities, allowing you to make an informed acquisition decision with confidence, without pressure, and entirely on your own terms.</p>
-        <h3>Clarity Before Commitment</h3>
-        <p>All pricing, applicable fees, delivery arrangements, and acquisition terms are clearly disclosed for your review and approval before any financial commitment is made.</p>
-        <div class="actions view-links"><a class="btn" href="#how-it-works">How It Works</a><a class="btn" href="#request">Request a Watch</a></div>
+        <div class="concierge-pillars">
+          <article class="concierge-pillar">
+            <h3>The Art of Acquisition</h3>
+            <p>Every search is conducted with discretion and exacting care. Each prospective timepiece is rigorously vetted for authenticity, originality, condition, available provenance, and market value against your specific requirements.</p>
+            <p>The objective is to present thoughtfully curated opportunities, allowing you to acquire with confidence, without pressure, and entirely on your own terms.</p>
+          </article>
+          <article class="concierge-pillar">
+            <h3>Transparency by Design</h3>
+            <p>Before any funds are committed, all pricing, applicable fees, insured delivery arrangements, and acquisition terms are clearly disclosed for your careful consideration and formal approval.</p>
+            <p>You retain control throughout the entire acquisition process, moving forward with complete confidence and only when every detail aligns with your expectations.</p>
+          </article>
+        </div>
+        <div class="actions view-links"><a class="btn" href="#how-it-works">How It Works</a><a class="btn" href="#request">Find Your Timepiece</a></div>
       </div>
     </div>
   </section>
