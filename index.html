@@ -1468,17 +1468,17 @@ html body .ta-signature-divider i{width:20px;height:20px}
 html body .ta-signed-mark .ta-signature-caption{font-size:.7rem}
 
 /* ---- About page copy ---- */
-html body #about .ta-founder__copy p{font-size:.97rem;line-height:1.45;margin:0 0 .45em}
+html body #about .ta-founder__copy p{font-size:1rem;line-height:1.5;margin:0 0 .55em}
 html body #about .ta-founder__copy h3,
 html body .service-copy h3{font-size:.95rem;margin:.55rem 0 .25rem}
 html body #about .ta-founder__eyebrow{margin-bottom:2px}
-html body #about .ta-founder__heading{margin-bottom:6px}
+html body #about .ta-founder__heading{margin-bottom:12px}
 html body #about .ta-founder__action{margin-top:8px}
 html body #about .ta-signed-quote{margin:6px auto 8px}
 html body #about .ta-signed-quote .ta-quote-text{font-size:clamp(1.05rem,1.7vw,1.3rem);line-height:1.32;margin-bottom:4px}
 html body #about .ta-signature-art{width:min(260px,70%);margin-bottom:2px}
-html body #about.ta-founder>.ta-founder__inner{max-width:1180px}
-html body #about .ta-founder__copy{max-width:1120px}
+html body #about.ta-founder>.ta-founder__inner{max-width:1080px;padding-inline:clamp(12px,3vw,32px)}
+html body #about .ta-founder__copy{width:100%;max-width:1000px;margin-inline:auto}
 
 /* ---- Founder page and letter ---- */
 html body #founder-letter{padding-top:14px}
@@ -1574,19 +1574,19 @@ html body .ta-editorial .ed-creed{font-size:clamp(1.25rem,2.8vw,1.8rem);margin:1
    Earlier size locks stay in place for the rest of the site.
    This block wins for the founder view, navigation chrome, and crest. */
 html body header{
-  padding:14px 22px 10px;
+  padding:4px 22px;
   background:#07140e;
   border-bottom:1px solid rgba(198,168,106,.34);
 }
 html body header::after{display:none}
 html body header nav{gap:0 clamp(16px,2.2vw,30px)}
 html body header nav a{
-  min-height:32px;
-  padding:2px 0 8px;
-  font:600 11.5px/1 "Trinitas Form",Georgia,serif;
-  letter-spacing:.2em;
-  color:#C6A15A;
-  text-shadow:none;
+  min-height:40px;
+  padding:2px 0 5px;
+  font:600 13px/1.2 "Trinitas Form",Georgia,serif;
+  letter-spacing:.12em;
+  color:#E3C57A;
+  text-shadow:0 1px 0 #76501f,0 2px 3px #000a;
 }
 html body header nav a[aria-current]{color:#F6F3EA}
 html body header nav a:hover::after,
@@ -1606,16 +1606,16 @@ html body #founder{
   position:relative;
   justify-content:flex-start;
   align-items:center;
-  padding:68px 28px 76px;
+  padding:18px 28px 30px;
   text-align:center;
 }
-html body #founder>.wrap{position:relative;z-index:1;max-width:760px}
+html body #founder>.wrap{position:relative;z-index:1;max-width:860px}
 html body main section#founder::before,
 html body #founder::before{content:none!important;display:none!important}
 html body #founder .founder-crest{
   position:absolute;
   left:50%;
-  top:292px;
+  top:220px;
   z-index:0;
   width:min(460px,78vw);
   height:min(460px,78vw);
@@ -1627,7 +1627,7 @@ html body #founder .founder-crest{
   pointer-events:none;
 }
 html body #founder .kicker{
-  margin:0 0 16px;
+  margin:0 0 8px;
   padding-left:.24em;
   color:#C3BBA9;
   font:500 12px/1.4 "Trinitas Form",Georgia,serif;
@@ -1676,7 +1676,7 @@ html body #founder .ta-founder-person-role{
   text-shadow:none;
 }
 html body #founder-letter{
-  max-width:620px;
+  max-width:800px;
   margin:0 auto;
   padding:0;
   border:0;
@@ -1686,7 +1686,7 @@ html body #founder-letter::before{
   display:block;
   width:228px;
   height:1px;
-  margin:58px auto 22px;
+  margin:20px auto 10px;
   background:rgba(216,184,112,.78);
 }
 html body #founder-letter .ta-letter-title{
@@ -1702,22 +1702,22 @@ html body #founder-letter .ta-letter-title{
   filter:none;
 }
 html body #founder-letter .ta-letter-subtitle{
-  margin:0 0 26px;
+  margin:0 0 14px;
   color:#D8D3C8;
   font:italic 500 15px/1.45 "Trinitas Form",Georgia,serif;
   letter-spacing:.012em;
   text-shadow:none;
 }
 html body #founder-letter .ta-letter-body{
-  max-width:620px;
+  max-width:800px;
   margin:0 auto;
   column-count:1;
   color:var(--founder-ivory);
   text-align:left;
-  font:400 17.5px/1.65 "Trinitas Form",Georgia,"Times New Roman",serif;
+  font:400 17.5px/1.55 "Trinitas Form",Georgia,"Times New Roman",serif;
 }
 html body #founder-letter .ta-letter-body p{
-  margin:0 0 1.35em;
+  margin:0 0 .8em;
   color:inherit;
   font:inherit;
   letter-spacing:0;
@@ -1744,7 +1744,7 @@ html body #founder .ta-signature-company{
   font:italic 500 14px/1.45 "Trinitas Form",Georgia,serif;
 }
 html body .founder-beyond{
-  max-width:620px;
+  max-width:800px;
   margin:34px auto 0;
   padding-top:26px;
   border-top:1px solid rgba(214,176,103,.28);
@@ -1769,8 +1769,8 @@ html body .founder-beyond p{
 @media(max-width:768px){
   html body header{padding:8px 8px 7px}
   html body header nav{gap:0 10px}
-  html body header nav a{min-height:44px;padding-bottom:2px;font-size:10px;letter-spacing:.11em}
-  html body #founder{padding:32px 18px 48px}
+  html body header nav a{min-height:44px;padding-bottom:2px;font-size:12px;letter-spacing:.08em}
+  html body #founder{padding:18px 18px 28px}
   html body #founder .founder-crest{top:250px;opacity:.13}
   html body #founder .kicker{letter-spacing:.16em;padding-left:.16em;font-size:11px;margin-bottom:12px}
   html body #founder #ta-founder-heading{font-size:17px;letter-spacing:.1em;padding-left:.1em}
@@ -1778,7 +1778,7 @@ html body .founder-beyond p{
   html body #founder .ta-founder-person-role{font-size:14px}
   html body #founder-letter,
   html body #founder-letter .ta-letter-body{max-width:100%}
-  html body #founder-letter::before{margin-top:32px;width:148px}
+  html body #founder-letter::before{margin-top:18px;width:148px}
   html body #founder-letter .ta-letter-title{font-size:22px}
   html body #founder-letter .ta-letter-body{font-size:16.5px;line-height:1.62}
 }
@@ -1792,6 +1792,14 @@ html body .founder-beyond p{
   }
 }
 
+
+/* Metallic typography: solid fallback and subtle raised edge. */
+html body #about .ta-founder__heading,html body #about .ta-founder__copy h3,html body #founder #ta-founder-heading,html body #founder-letter .ta-letter-title,html body .founder-beyond h3{color:#E8C77E;text-shadow:0 1px 0 #795421,0 2px 3px #000b}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+html body #about .ta-founder__heading,html body #about .ta-founder__copy h3,html body #founder #ta-founder-heading,html body #founder-letter .ta-letter-title,html body .founder-beyond h3{background:linear-gradient(180deg,#fff0c7 0%,#e9c77e 43%,#b58a40 58%,#e6c581 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 #795421) drop-shadow(0 2px 2px #0008)}
+html body #founder .ta-founder-person-name{filter:drop-shadow(0 1px 0 #795421) drop-shadow(0 2px 2px #0008)}
+}
+@media(forced-colors:active){html body #about .ta-founder__heading,html body #about .ta-founder__copy h3,html body #founder #ta-founder-heading,html body #founder-letter .ta-letter-title,html body .founder-beyond h3{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText;filter:none;text-shadow:none}}
 </style>
   <noscript><style>dialog.privacy-dialog{position:static;display:block;max-height:none;margin:20px auto}.privacy-dialog-inner{max-height:none;overflow:visible}.modal-close,button[data-open-policy]{display:none}</style></noscript>
 
@@ -2109,7 +2117,7 @@ html body .founder-beyond p{
                      type="text"
                      name="location"
                      autocomplete="off"
-                     placeholder="e.g., Los Angeles, CA">
+                     placeholder="e.g., LOS ANGELES, CA">
             </div>
 
             <div class="form-subheading watch-heading">Timepiece Specifications</div>
