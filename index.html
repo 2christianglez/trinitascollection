@@ -1834,14 +1834,27 @@ html body #contact .sig-info{margin-top:16px}
 @media(forced-colors:active){html body main :is(h1,h2,h3),html body #founder #ta-founder-heading,html body #founder-letter .ta-letter-title,html body #about .ta-founder__heading,html body #about .ta-founder__copy h3,html body .ta-editorial :is(h2,h3){background:none;color:CanvasText;-webkit-text-fill-color:CanvasText;filter:none;text-shadow:none}html body :is(.btn,.privacy-button,.modal-close,.ta-editorial .ed-return){background:ButtonFace;color:ButtonText;box-shadow:none}}
 
 
-/* Compact laptop layout; original request form grid retained. */
-html body #request .field input::placeholder,html body #request .field textarea::placeholder{font:inherit;letter-spacing:inherit;text-transform:none;opacity:1}
-html body #request #request-location::placeholder{font:inherit;text-transform:none}
-html body .ta-signed-quote .ta-quote-text,html body .ta-signed-mark .ta-signature-caption,html body #founder .ta-founder-person-role,html body #contact .sig-info a{color:#F5D98A}
-html body main>section:not(.hero){justify-content:flex-start}
-html body #about .ta-founder__copy{max-width:1060px}
-html body #about .ta-founder__copy p{font:400 16px/1.4 Georgia,"Times New Roman",serif;margin:0 0 6px}
-html body #about .ta-founder__copy h3{margin:7px 0 3px}
+/* Final shared typography and viewport layout. Form structure is protected. */
+:root{--gold:#FFE7A3;--gold-highlight:#FFF5D1;--gold-bright:#FFE7A3;--gold-mid:#F0CD79;--gold-shadow:#7A581B;--copy:#FBF9F2}
+html body{font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.5}
+html body header nav a,html body header nav a[aria-current]{font:600 13px/1.25 "Trinitas Form",Georgia,serif;letter-spacing:.12em;color:#FFE7A3;text-shadow:0 1px 0 #7A581B;min-height:40px;padding:4px 0}
+html body header nav a[aria-current]{color:#FFF5D1}
+html body main :is(h1,h2,h3),html body #founder #ta-founder-heading,html body #founder-letter .ta-letter-title,html body #about .ta-founder__heading,html body #about .ta-founder__copy h3,html body .ta-editorial :is(h2,h3){font-family:"Trinitas Form",Georgia,serif;color:#FFE7A3;background:none;-webkit-text-fill-color:currentColor;text-shadow:0 1px 0 #8C6328,0 2px 2px #0008;filter:none}
+@supports (-webkit-background-clip:text){html body main :is(h1,h2,h3),html body #founder #ta-founder-heading,html body #founder-letter .ta-letter-title,html body #about .ta-founder__heading,html body #about .ta-founder__copy h3,html body .ta-editorial :is(h2,h3){background:linear-gradient(180deg,#FFF5D1 0%,#FFE7A3 42%,#E9C36E 72%,#FFE7A3 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 #8C6328) drop-shadow(0 2px 1px #0007)}}
+html body main .kicker,html body #founder .kicker{font:600 13px/1.3 "Trinitas Form",Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#FFE7A3;text-shadow:0 1px 0 #7A581B;margin:0 0 8px;padding:0}
+html body main section:not(.hero)> .wrap>h2,html body #about .ta-founder__heading,html body #founder #ta-founder-heading{font-size:28px;font-weight:600;line-height:1.2;letter-spacing:.1em;margin-bottom:10px}
+html body #about .ta-founder__copy h3,html body #concierge .service-copy h3{font-size:17px;font-weight:600;line-height:1.25;letter-spacing:.07em;margin:9px 0 4px;text-align:left}
+html body #about .ta-founder__copy,html body #concierge .service-copy{max-width:1000px;margin-inline:auto;text-align:left}
+html body #about .ta-founder__copy p,html body #concierge .service-copy p{max-width:none;font:400 16px/1.45 Georgia,"Times New Roman",serif;margin:0 0 7px;text-align:left;color:#FBF9F2}
+html body .ta-signed-quote .ta-quote-text,html body .ta-signed-mark .ta-signature-caption,html body #founder .ta-founder-person-role,html body #contact .sig-info a,html body .page-subtitle,html body .pursuit-note{color:#FFE7A3}
+html body .founder-signature,html body .ta-signature-art{filter:brightness(1.48) saturate(1.03) drop-shadow(0 1px 2px #0005)}
+html body main>section:not(.hero){justify-content:center}
+html body main>section:is(#founder,#privacy){justify-content:flex-start}
+html body #pursuit{justify-content:center;padding-block:24px}
+html body #pursuit .ask{margin:0 auto}
+html body #pursuit .ta-signed-quote{margin:14px auto 18px}
+html body #pursuit .ta-quote-text{font-size:24px;line-height:1.4}
+html body #pursuit .pursuit-note{margin:12px auto}
 html body #about .ta-signed-quote{margin:5px auto}
 html body #about .ta-signed-quote .ta-quote-text{font-size:20px;line-height:1.3;margin-bottom:4px}
 html body #about .ta-signature-art{width:min(250px,75%);margin:3px auto}
@@ -1854,15 +1867,15 @@ html body #contact .contact-divider{margin:8px auto}
 html body #contact .card-intro{margin:8px auto;line-height:1.45}
 html body #contact .actions{margin:10px auto;gap:10px}
 html body #contact .sig-info{margin-top:8px}
+html body #request .field input::placeholder,html body #request .field textarea::placeholder,html body #request #request-location::placeholder{font:inherit;letter-spacing:inherit;text-transform:none;opacity:1}
 @media(min-width:769px) and (max-height:800px){
- html body main>section:not(.hero):not(#founder):not(#privacy){padding-block:10px}
- html body main>section:not(.hero) h2{margin-bottom:8px}
- html body .service-copy p,html body .showcase p{line-height:1.4;margin-bottom:6px}
+ html body main>section:not(.hero):not(#founder):not(#privacy):not(#pursuit){padding-block:10px}
  html body .steps{gap:8px;margin-bottom:8px}
  html body :is(#how-it-works,#authenticity) .step{padding:9px 12px}
  html body footer{padding:4px 12px;font-size:12px;line-height:1.25}
 }
-@media(max-width:768px){html body #about .ta-founder__copy p{font-size:16px;line-height:1.5}}
+@media(max-width:768px){html body header nav a,html body header nav a[aria-current]{font-size:12px;min-height:44px;letter-spacing:.08em}html body main section:not(.hero)>.wrap>h2,html body #about .ta-founder__heading,html body #founder #ta-founder-heading{font-size:24px}html body #pursuit .ta-quote-text{font-size:21px}html body #about .ta-founder__copy p,html body #concierge .service-copy p{line-height:1.5}}
+@media(forced-colors:active){html body main :is(h1,h2,h3),html body #founder #ta-founder-heading,html body #founder-letter .ta-letter-title,html body #about .ta-founder__heading,html body #about .ta-founder__copy h3,html body .ta-editorial :is(h2,h3){background:none;color:CanvasText;-webkit-text-fill-color:CanvasText;filter:none;text-shadow:none}}
 
 </style>
   <noscript><style>dialog.privacy-dialog{position:static;display:block;max-height:none;margin:20px auto}.privacy-dialog-inner{max-height:none;overflow:visible}.modal-close,button[data-open-policy]{display:none}</style></noscript>
