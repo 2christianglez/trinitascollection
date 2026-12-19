@@ -24,7 +24,6 @@ Original outlines and default shaping retained for the included characters.
 Subset families are named Trinitas Signature and Trinitas Form.
 Signature subset: Christian Alexander, Founder.
 Form Medium and Medium Italic subsets: ASCII and common site punctuation.
-Form Bold subset: the uppercase labels and subheadings used by this page.
 Additional input characters use the declared Georgia/serif fallback.
 Copyright 2010 The Allura Project Authors (https://github.com/googlefonts/allura)
 Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
@@ -495,7 +494,6 @@ main>section,.wrap { min-width:0; max-width:100%; }
 
 
 
-#ta-beyond-the-timepiece { scroll-margin-top:var(--nav-height); }
 @media (min-width: 769px) and (max-height: 700px) {
   #about.ta-founder { padding-block:10px; }
   
@@ -913,7 +911,7 @@ html body #contact .actions { margin:10px auto; gap:10px; }
 html body #contact .sig-info { margin-top:8px; }
 html body #request .field input::placeholder,html body #request .field textarea::placeholder,html body #request #request-location::placeholder { font:inherit; letter-spacing:inherit; text-transform:none; opacity:1; }
 @media(min-width:769px) and (max-height:800px) {
-  html body main>section:not(.hero):not(#founder):not(#beyond):not(#privacy):not(#pursuit) { padding-block:10px; }
+  html body main>section:not(.hero):not(#founder):not(#privacy):not(#pursuit) { padding-block:10px; }
   html body .steps { gap:8px; margin-bottom:8px; }
   html body :is(#how-it-works,#authenticity) .step { padding:9px 12px; }
   html body footer { padding:4px 12px; font-size:12px; line-height:1.25; }
@@ -1313,45 +1311,7 @@ html body #about .foundation-actions {
 html body #about .foundation-actions .btn {width:auto;min-width:0;white-space:nowrap;margin:0;}
 html body #founder-letter .ta-letter-body p {text-wrap:pretty;}
 
-/* Beyond is a standard routed page, not a dialog. */
-html body main>section#beyond {
-  justify-content:flex-start; padding:clamp(25px,4vh,52px) 24px clamp(28px,5vh,60px);
-}
-html body main>section#beyond::before {
-  top:220px;width:min(460px,78vw);height:min(460px,78vw);transform:translate(-50%,-42%);
-  -webkit-mask-image:radial-gradient(circle,#000 46%,transparent 74%);
-  mask-image:radial-gradient(circle,#000 46%,transparent 74%);
-}
-html body #beyond>.wrap {width:100%;max-width:710px;}
-html body #beyond #ta-editorial-title {margin-bottom:18px;}
-html body #beyond .reflection-subtitle {
-  font:italic 500 16px/1.6 var(--heading-font); color:var(--heading-gold);margin:0 auto 18px;
-}
-html body #beyond .reflection-subtitle span,html body #beyond .reflection-creed span {display:block;}
-html body #beyond .reflection-role,html body #beyond .ta-signature-company {
-  color:#D4B168;font:italic 500 16px/1.4 var(--heading-font);margin:0 auto;
-}
-html body #beyond .reflection-list {display:grid;gap:52px;margin:52px auto 0;}
-html body #beyond .reflection {min-width:0;scroll-margin-top:12px;}
-html body #beyond .reflection h3 {
-  font:500 25px/1.3 var(--heading-font);letter-spacing:.01em;text-transform:none;
-  margin:0 auto 6px;padding:0;text-align:center;
-}
-html body #beyond .reflection-motto {
-  font:italic 500 15px/1.45 var(--heading-font);color:#D8D3C8;margin:0 auto 18px;text-align:center;
-}
-html body #beyond .reflection-copy {
-  max-width:710px;margin:auto;text-align:left;font:400 18px/1.85 var(--heading-font);color:var(--copy);
-}
-html body #beyond .reflection-copy p {font:inherit;letter-spacing:0;text-shadow:none;margin:0 0 1.1em;text-wrap:pretty;}
-html body #beyond .reflection-copy p:last-child {margin-bottom:0;}
-html body #beyond .reflection-copy :is(em,strong) {color:inherit;-webkit-text-fill-color:currentColor;font-weight:inherit;text-shadow:none;}
-html body #beyond .reflection-closing {margin:56px auto 0;text-align:center;}
-html body #beyond .reflection-brand {font:500 16px/1.4 var(--heading-font);letter-spacing:.1em;color:var(--heading-gold);margin:0 auto 18px;}
-html body #beyond .reflection-creed {font:500 23px/1.6 var(--heading-font);color:var(--heading-gold);margin:0 auto 22px;}
-html body #beyond .reflection-closing .ta-signature-caption {font:500 14px/1.4 var(--heading-font);letter-spacing:.18em;color:var(--heading-gold);margin:0;}
-
-/* The actual signature PNG is unchanged; a matched-size masked layer sweeps once.
+/* Use the signature artwork as the exact mask for the gold sweep.
    Individual instances are observed after their page is displayed. */
 html body .signature-sheen-wrapper {
   position:relative;display:block;width:min(340px,85%);aspect-ratio:1474/340;margin:8px auto;
@@ -1473,9 +1433,6 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 @media(max-width:768px) {
   html body #about .foundation-actions {flex-direction:column;align-items:center;width:100%;}
   html body #about .foundation-actions .btn {width:min(320px,100%);white-space:normal;}
-  html body main>section#beyond {padding:28px 18px 35px;}
-  html body #beyond .reflection-list {gap:48px;}
-  html body #beyond .reflection-copy {font-size:17px;}
 }
 @media(prefers-reduced-motion:reduce), (forced-colors:active) {
   .signature-sheen-wrapper::after {display:none!important;animation:none!important;}
@@ -1483,8 +1440,7 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 @media(forced-colors:active) {
   html body dialog.privacy-dialog {background:Canvas;color:CanvasText;}
   html body dialog.privacy-dialog .policy-header {background:Canvas;}
-  html body .privacy-dialog-inner::before,html body #beyond::before {display:none;}
-  html body #beyond :is(.reflection-subtitle,.reflection-motto,.reflection-brand,.reflection-creed,.reflection-role,.ta-signature-caption),
+  html body .privacy-dialog-inner::before {display:none;}
   html body .policy-reading .policy-subheading {color:CanvasText;-webkit-text-fill-color:CanvasText;}
 }
 
@@ -1581,18 +1537,17 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
   html body header { padding: 3px 8px; }
   html body header nav {
     display: grid;
-    grid-template-columns: repeat(20, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
     max-width: 540px;
   }
   html body header nav a, html body header nav a[aria-current] {
-    grid-column: span 4;
+    grid-column: auto;
     min-width: 0;
     font-size: clamp(12px, 3.35vw, 14px);
     letter-spacing: .045em;
     overflow-wrap: anywhere;
   }
-  html body header nav a:nth-child(n+6) { grid-column: span 5; }
 
   html body main .hero { padding: 8px 14px; }
   html body #home .logo-sheen-wrapper {
@@ -1629,23 +1584,18 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
     margin-top: 12px;
   }
 
-  html body #founder, html body main > section#beyond { padding: 18px 16px 22px; }
-  html body #founder #ta-founder-heading, html body #beyond #ta-editorial-title,
-  html body #founder-letter .ta-letter-subtitle, html body #beyond .reflection-subtitle {
+  html body #founder { padding: 18px 16px 22px; }
+  html body #founder #ta-founder-heading,
+  html body #founder-letter .ta-letter-subtitle {
     margin-bottom: 12px;
   }
-  html body :is(#founder, #beyond, #pursuit) .signature-sheen-wrapper {
+  html body :is(#founder, #pursuit) .signature-sheen-wrapper {
     width: min(270px, 75%);
     margin-block: 6px;
   }
   html body #founder-letter::before { margin-block: 14px; }
-  html body #founder-letter .ta-letter-body,
-  html body #beyond .reflection-copy { line-height: 1.65; }
-  html body #founder-letter .ta-letter-body p,
-  html body #beyond .reflection-copy p:not(:last-child) { margin-bottom: .85em; }
-  html body #beyond .reflection-list { margin-top: 26px; gap: 30px; }
-  html body #beyond .reflection-motto { margin-bottom: 12px; }
-  html body #beyond .reflection-closing { margin-top: 30px; }
+  html body #founder-letter .ta-letter-body { line-height: 1.65; }
+  html body #founder-letter .ta-letter-body p { margin-bottom: .85em; }
   html body #pursuit .ta-signed-quote { margin: 10px auto 12px; }
   html body #pursuit .ta-quote-text {
     font-size: clamp(20px, 5vw, 23px);
@@ -1730,6 +1680,75 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
   html body header nav a, html body header nav a[aria-current] { letter-spacing: 0; }
   html body #request .client-fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Three seconds of movement and two seconds at rest. */
+@keyframes founderGold {
+  0% { background-position:100% 0; }
+  60%,100% { background-position:0% 0; }
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  #founder .signature-sheen-wrapper.signature-arrival-sheen::after {
+    animation:founderGold 5s ease-in-out .6s infinite both paused;
+  }
+  #founder .signature-sheen-wrapper.sweep-active::after {animation-play-state:running;}
+}
+
+/* Keep the attribution aligned to the quotation, independent of the CTA. */
+html body #pursuit .ta-signed-quote {
+  width:fit-content;max-width:100%;margin:10px auto 36px;
+}
+html body #pursuit .ta-quote-text {
+  margin:0 auto 20px;text-wrap:balance;
+}
+html body #pursuit .ta-signed-mark {
+  width:clamp(240px,28vw,260px);max-width:100%;margin:0 0 0 auto;
+}
+html body #pursuit .ta-signed-mark .signature-sheen-wrapper {
+  width:100%;margin:0 auto 8px;
+}
+html body #pursuit .ta-signature-divider {gap:8px;}
+html body #pursuit .ta-signature-divider span {width:44px;}
+html body #pursuit .ta-signature-divider i {width:17px;height:17px;}
+html body #pursuit .ask .actions {margin-top:0;}
+@media (max-width:600px) {
+  html body #pursuit .ta-signed-quote {margin-bottom:30px;}
+  html body #pursuit .ta-signed-mark {width:clamp(200px,55vw,220px);margin:0 auto;}
+}
+html body #request .inquiry-notice {margin:14px auto 0;text-align:center;}
+html body #contact .card .card-intro {font-size:17px;}
+html body #contact .card .sig-info,
+html body #contact .card .sig-info a {font-size:15px;}
+html body #contact .card .actions .btn {font-size:14px;min-height:44px;}
+html body footer p:not(.tag) {font-size:13px;}
+html body footer .legal-links a {font-size:14px;}
+@media (forced-colors:none) {
+  html body #contact .card .founder-headline,
+  html body #contact .card .sig-info,
+  html body #contact .card .sig-info :is(a,.contact-separator),
+  html body #contact .card .actions .btn,
+  html body footer .legal-links a {
+    color:var(--heading-gold);-webkit-text-fill-color:var(--heading-gold);
+  }
+  html body footer .legal-links span {color:#D6B067;}
+  html body footer p:not(.tag,.legal-links) {color:var(--button-ink);}
+}
+
+/* Match the legal link text and give direct contact links a larger touch area. */
+html body footer .legal-links span { font-size: 14px; }
+@media (max-width: 1024px), (any-pointer: coarse) {
+  html body #contact .card .sig-info a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+@media (max-width: 480px) {
+  html body #request #request-notes {
+    min-height: 100px;
+    min-height: calc(4lh + 16px);
+  }
+}
 </style>
   <noscript><style>html body dialog.privacy-dialog{position:static;display:block;width:100%;height:auto;max-height:none;margin:20px auto;overflow:visible}html body dialog.privacy-dialog .privacy-dialog-inner,html body dialog.privacy-dialog .policy-scroll{height:auto;max-height:none;overflow:visible;display:block}html body .modal-close,html body .policy-bottom-actions{display:none!important}</style></noscript>
 
@@ -1779,12 +1798,11 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
     <a class="nav-home" href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#founder">Founder</a>
-    <a href="#beyond">Beyond</a>
     <a href="#pursuit">Pursuit</a>
-    <a href="#concierge">Concierge</a>
+    <a href="#concierge">Acquire</a>
+    <a href="#authenticity">Integrity</a>
     <a href="#request">Request</a>
     <a href="#contact">Contact</a>
-    <a href="#privacy" data-open-policy="privacy-dialog" aria-haspopup="dialog" aria-controls="privacy-dialog">Privacy</a>
   </nav>
 </header>
 
@@ -1817,11 +1835,11 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
     <div class="wrap ta-founder__inner">
       <h2 id="ta-about-heading" class="ta-founder__heading">Our Foundation</h2>
       <div class="ta-founder__copy">
-        <p>Trinitas Aeterna Trading LLC is a privately owned company dedicated to locating the specific watch meant for your collection. With no retail storefront or pre-held stock to push, every search begins with a direct conversation with founder Christian Alexander, concluding with vetted, fully insured transit to ensure the timepiece arrives safely in your collection.</p>
+        <p>Trinitas Aeterna Trading LLC is a privately owned firm dedicated to the sourcing and acquisition of fine timepieces. Working exclusively by private appointment, I take the time to understand your personal taste, your aspirations, and what makes a particular watch meaningful to you.</p>
         <h3>The Meaning Behind the Name</h3>
-        <p><em>Trinitas Aeterna</em> is Latin for "Eternal Trinity," a name chosen to honor God, Jesus, and the Holy Spirit. This faith is the foundation upon which the company was built and the standard that governs how every client is treated. In a business rooted in personal trust, it serves as the founder's daily commitment to honesty, transparency, and doing right by the person on the other end of every transaction.</p>
+        <p><em>Trinitas Aeterna</em>, Latin for “Eternal Trinity,” honors God the Father, Jesus Christ, and the Holy Spirit. My faith is the cornerstone of my life and business, guiding how I serve you and the care I bring to every search.</p>
         <h3>The Hallmark of Integrity</h3>
-        <p>Every timepiece undergoes independent authentication prior to delivery. Trinitas Aeterna Trading LLC ensures complete transparency regarding condition, accessories, and available provenance before any acquisition proceeds. From initial inquiry to final delivery, clients communicate directly with the founder.</p>
+        <p>For me, the true measure of a successful acquisition goes far beyond the timepiece itself. It lives in the quiet confidence you feel throughout your search, the discretion with which your privacy is protected, and the enduring trust we build together long after the watch reaches your wrist.</p>
       </div>
     </div>
     <div class="actions foundation-actions">
@@ -1834,12 +1852,12 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
   <section id="founder" aria-labelledby="ta-founder-heading">
     <div class="founder-crest" aria-hidden="true"></div>
     <div class="wrap">
-      <h2 id="ta-founder-heading">The Person Behind the Pursuit</h2>
+      <h2 id="ta-founder-heading">Behind the Pursuit</h2>
       <div class="signature-sheen-wrapper"><img class="founder-signature" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="async"></div>
       <p class="ta-founder-person-role">Founder, Trinitas Aeterna Trading LLC</p>
       <div id="founder-letter" role="region" aria-labelledby="ta-letter-heading" tabindex="-1">
         <h3 id="ta-letter-heading" class="ta-letter-title">An Enduring Legacy</h3>
-        <p class="ta-letter-subtitle">A personal letter from the founder</p>
+        <p class="ta-letter-subtitle">A personal letter to you.</p>
         <article class="ta-letter-body" aria-labelledby="ta-letter-heading">
 <p>A remarkable timepiece does more than measure time. It honors the moments God gives us, celebrates milestones of hard work and grace, and carries a family's story from one generation to the next.</p>
 <p>I have loved watches for as long as I can remember, drawn to their intricate craftsmanship, timeless beauty, and the stories they carry. That lifelong appreciation grew into a desire to help others discover timepieces that hold personal meaning for them.</p>
@@ -1863,74 +1881,6 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 
   <hr class="divider">
 
-  <section id="beyond" aria-labelledby="ta-editorial-title">
-    <div class="wrap">
-      <h2 id="ta-editorial-title">Beyond the Timepiece</h2>
-      <p class="reflection-subtitle"><span>The faith that grounds me.</span><span>The principles that guide me.</span><span>The purpose behind the pursuit.</span></p>
-      <div class="signature-sheen-wrapper"><img class="founder-signature" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="async"></div>
-      <p class="reflection-role">Founder, Trinitas Aeterna Trading LLC</p>
-      <div class="reflection-list">
-<article id="ta-the-foundation" class="reflection" aria-labelledby="ta-chapter-one-title" tabindex="-1">
-<h3 id="ta-chapter-one-title">The Foundation</h3>
-<p class="reflection-motto">Faith before enterprise.</p>
-<div class="reflection-copy">
-<p>Before Trinitas Aeterna represents a commercial endeavor, it represents a personal conviction.</p>
-<p>Its name, signifying <strong><em>Eternal Trinity</em></strong>, honors <strong><em>the Father, the Son, and the Holy Spirit</em></strong>. I regard that name not merely as an expression of my Christian faith, but as a reminder of the responsibility that accompanies it.</p>
-<p>I believe that the significance of a name is ultimately reflected in the conduct of the person who bears it. For that reason, my aspiration for Trinitas Aeterna extends beyond commercial achievement.</p>
-<p>I seek to honor God through the integrity of my work, the sincerity of my intentions, and the manner in which I serve others.</p>
-</div>
-</article><article id="ta-the-conviction" class="reflection" aria-labelledby="ta-chapter-two-title" tabindex="-1">
-<h3 id="ta-chapter-two-title">The Conviction</h3>
-<p class="reflection-motto">Character before convenience.</p>
-<div class="reflection-copy">
-<p>I believe that personal convictions should not change according to circumstance, commercial opportunity, or financial incentive.</p>
-<p>Integrity has its greatest significance when maintaining it requires patience, restraint, or the willingness to forgo an opportunity.</p>
-<p>I do not regard my faith as a means of distinguishing myself commercially. I regard it as a standard to which I hold myself accountable.</p>
-<p>The decisions I make should remain consistent with the values I profess, regardless of whether those decisions are commercially advantageous.</p>
-</div>
-</article><article id="ta-the-stewardship" class="reflection" aria-labelledby="ta-chapter-three-title" tabindex="-1">
-<h3 id="ta-chapter-three-title">Stewardship</h3>
-<p class="reflection-motto">Responsibility before reward.</p>
-<div class="reflection-copy">
-<p>I believe stewardship reaches far beyond material possessions. It embraces the opportunities God places before us and the sacred responsibilities He entrusts to our care.</p>
-<p>I hold this calling close to my heart. My work, my reputation, and the relationships I form are not merely the results of effort. They are gifts placed in my hands, meant to be tended with integrity, gratitude, and quiet faithfulness.</p>
-<p>True success is never measured by what we gather for ourselves. It is found in how carefully and lovingly we care for all that has been entrusted to us.</p>
-</div>
-</article><article id="ta-the-pursuit" class="reflection" aria-labelledby="ta-chapter-four-title" tabindex="-1">
-<h3 id="ta-chapter-four-title">The Pursuit</h3>
-<p class="reflection-motto">Understanding before acquisition.</p>
-<div class="reflection-copy">
-<p>My appreciation for fine horology extends beyond the appearance or recognition of a particular timepiece.</p>
-<p>I find significance in mechanical ingenuity, craftsmanship, proportion, history, and the countless details that distinguish one reference from another.</p>
-<p>Yet the meaning of a timepiece ultimately belongs to the individual pursuing it.</p>
-<p>A particular reference may represent a personal milestone, an appreciation for watchmaking, a connection to history, or an aspiration held for many years.</p>
-<p>My approach begins with understanding that motivation. Only then can the pursuit become genuinely personal.</p>
-<p>I believe that finding the right timepiece begins with understanding the person for whom it is intended.</p>
-</div>
-</article><article id="ta-chapter-five" class="reflection" aria-labelledby="ta-chapter-five-title" tabindex="-1">
-<h3 id="ta-chapter-five-title">Beyond the Timepiece</h3>
-<p class="reflection-motto">Purpose before transaction.</p>
-<div class="reflection-copy">
-<p>A timepiece measures the passage of time. The principles by which I live determine how I seek to use it.</p>
-<p>Although fine horology is the professional pursuit behind Trinitas Aeterna, it is not the ultimate measure of its purpose.</p>
-<p>My aspiration is to build an enterprise whose identity is reflected not only in the timepieces I help individuals pursue, but in the character, care, and accountability with which I serve.</p>
-<p>I seek to honor God through honest work and remain faithful to the standards I profess, irrespective of commercial success.</p>
-<p>For me, that is what lies beyond the timepiece.</p>
-</div>
-</article>
-      </div>
-      <div class="reflection-closing">
-        <div class="authentic-trinity" aria-hidden="true"></div>
-        <p class="reflection-brand">TRINITAS AETERNA</p>
-        <p class="reflection-creed"><span>Anchored in Faith.</span><span>Driven by Integrity.</span><span>Dedicated to Stewardship.</span></p>
-        <div class="signature-sheen-wrapper"><img class="founder-signature" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="async"></div>
-        <p class="ta-signature-caption">FOUNDER</p>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
   <!-- Pursuit -->
 
   <section id="pursuit" aria-labelledby="pursuit-heading">
@@ -1939,8 +1889,7 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
         <h2 id="pursuit-heading">The Pursuit</h2>
 
         <figure class="ta-signed-quote" aria-label="Quotation by Christian Alexander">
-        <blockquote class="ta-quote-text"><span class="ta-quote-line">&ldquo;What is the one watch you&rsquo;ve been pursuing</span>
-          <span class="ta-quote-line">that nobody else has been able to put on your wrist?&rdquo;</span></blockquote>
+        <blockquote class="ta-quote-text"><span class="ta-quote-line">&ldquo;What is the one watch you have never stopped thinking about?&rdquo;</span></blockquote>
         <figcaption><div class="ta-signed-mark">
           <div class="signature-sheen-wrapper"><img class="ta-signature-art" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="sync"></div>
           <div class="ta-signature-divider" aria-hidden="true"><span></span><i></i><span></span></div>
@@ -1948,7 +1897,6 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
         </div></figcaption>
       </figure>
 
-        <p class="pursuit-note">Every pursuit begins with a conversation.</p>
         <div class="actions view-links">
           <a class="btn" href="#request">Begin Your Pursuit</a>
         </div>
@@ -1963,20 +1911,20 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 
   <section id="concierge">
     <div class="wrap">
-      <h2>Private Acquisitions Concierge</h2>
-      <p class="page-subtitle">Your pursuit deserves dedicated attention.</p>
+      <h2>Private Watch Acquisition</h2>
+      <p class="page-subtitle">Your search deserves my personal attention.</p>
       <div class="showcase service-copy">
-        <p>The private concierge service of Trinitas Aeterna Trading LLC is designed around the individual seeking a particular timepiece. Each search begins with a thorough understanding of your preferences, desired reference, condition requirements, and intended investment level.</p>
+        <p>Perhaps you know the exact reference you want. Perhaps you have only a photograph, a memory, or an idea of what you would love to wear. Wherever your search begins, I will take the time to understand what matters most to you.</p>
         <div class="concierge-pillars">
           <article class="concierge-pillar">
             <h3>The Art of Acquisition</h3>
-            <p>Every search is conducted with discretion and exacting care. Each prospective timepiece is rigorously vetted for authenticity, originality, condition, available provenance, and market value against your specific requirements.</p>
-            <p>The objective is to present thoughtfully curated opportunities, allowing you to acquire with confidence, without pressure, and entirely on your own terms.</p>
+            <p>The smallest details make all the difference. A particular dial, the proportions of a case, or the subtle differences between two references.</p>
+            <p>I approach your search with patience, discretion, and genuine care for every detail that draws you to a watch.</p>
           </article>
           <article class="concierge-pillar">
-            <h3>Transparency by Design</h3>
-            <p>Before any funds are committed, all pricing, applicable fees, insured delivery arrangements, and acquisition terms are clearly disclosed for your careful consideration and formal approval.</p>
-            <p>You retain control throughout the entire acquisition process, moving forward with complete confidence and only when every detail aligns with your expectations.</p>
+            <h3>Guidance Without Compromise</h3>
+            <p>When I locate a timepiece worthy of your consideration, I will share why it stands out, any reservations I may have, and whether I believe the asking price is justified.</p>
+            <p>You are free to ask questions, reflect, and proceed at your own pace, without pressure or obligation.</p>
           </article>
         </div>
         <div class="actions view-links"><a class="btn" href="#how-it-works">How It Works</a><a class="btn" href="#request">Find Your Timepiece</a></div>
@@ -1997,26 +1945,26 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 
         <li class="step">
           <span class="step-num" aria-hidden="true">1</span>
-          <h3 class="step-title">Define Your Pursuit</h3>
-          <p>Share your desired brand, model, reference, condition preferences, and intended investment level, or request personal guidance from the founder.</p>
+          <h3 class="step-title">Your Consultation</h3>
+          <p>Share the timepiece you have in mind, your preferred condition, and your desired price range. If you are still exploring your options, I will personally guide you.</p>
         </li>
 
         <li class="step">
           <span class="step-num" aria-hidden="true">2</span>
           <h3 class="step-title">Private Sourcing</h3>
-          <p>Trinitas Aeterna Trading LLC conducts a discreet search, evaluating prospective timepieces for originality, condition, available provenance, and market value against your requirements.</p>
+          <p>I conduct a discreet search, evaluating prospective timepieces for originality, condition, available provenance, and current market value, guided by your individual preferences.</p>
         </li>
 
         <li class="step">
           <span class="step-num" aria-hidden="true">3</span>
-          <h3 class="step-title">Timepiece Review</h3>
-          <p>Review the available photographs, condition, accompanying accessories, provenance information, total pricing, and acquisition terms before making any financial commitment.</p>
+          <h3 class="step-title">Review and Approval</h3>
+          <p>I present available photographs, supporting documentation, condition details, and complete pricing for your review. You decide whether to proceed before making any financial commitment.</p>
         </li>
 
         <li class="step">
           <span class="step-num" aria-hidden="true">4</span>
-          <h3 class="step-title">Authentication and Fulfillment</h3>
-          <p>After independent authentication, we confirm whether overnight delivery and transit insurance are available before dispatch. A signature is required upon delivery.</p>
+          <h3 class="step-title">Authentication and Delivery</h3>
+          <p>Your timepiece undergoes independent authentication. Before dispatch, I confirm available delivery options, transit insurance terms, and applicable coverage limits. A signature is required upon delivery.</p>
         </li>
 
       </ol>
@@ -2031,16 +1979,14 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
   <!-- Verification -->
 
   <section id="authenticity"><div class="wrap">
-      <h2>Our Standard of Verification</h2>
-      <p class="page-subtitle">Confidence begins with verification.</p>
-      <p class="verification-intro">The following standards guide every acquisition conducted by Trinitas Aeterna Trading LLC.</p>
+      <h2>Integrity in Every Acquisition</h2>
       <ul class="steps verification-grid">
-        <li class="step"><h3 class="step-title">Independent Authentication</h3><p>Every timepiece undergoes independent authentication prior to delivery.</p></li>
-        <li class="step"><h3 class="step-title">Complete Transparency</h3><p>Condition, accompanying accessories, and available provenance are disclosed before any acquisition proceeds.</p></li>
-        <li class="step"><h3 class="step-title">Financial Clarity</h3><p>All pricing, applicable fees, and acquisition terms are disclosed in writing for your formal approval before any financial commitment is made.</p></li>
-        <li class="step"><h3 class="step-title">Secure Payment</h3><p>Wire instructions for Trinitas Aeterna Trading LLC are issued solely by Christian Alexander on behalf of the company. Before transferring funds, clients must verbally verify payment instructions by calling the published business number at <a href="tel:+13106003351">(310) 600-3351</a>.</p></li>
-        <li class="step"><h3 class="step-title">Protected Delivery</h3><p>Overnight delivery and transit insurance are subject to availability. We confirm delivery terms and any coverage limits before dispatch. A signature is required upon delivery.</p></li>
-        <li class="step"><h3 class="step-title">Direct Communication</h3><p>From initial inquiry to final delivery, clients communicate directly with the founder.</p></li>
+        <li class="step"><h3 class="step-title">Independent Authentication</h3><p>Every timepiece undergoes independent authentication before delivery. I will explain how your watch is authenticated and what documentation accompanies it.</p></li>
+        <li class="step"><h3 class="step-title">Condition &amp; Provenance</h3><p>You deserve to know exactly what you are acquiring. I disclose known imperfections, available service history, accompanying accessories, and documented provenance.</p></li>
+        <li class="step"><h3 class="step-title">Financial Clarity</h3><p>Before you commit, I provide a written breakdown of the purchase price, applicable taxes, fees, and acquisition terms for your review and approval.</p></li>
+        <li class="step"><h3 class="step-title">Secure Payment</h3><p>Direct payments are accepted exclusively through the designated business account of Trinitas Aeterna Trading LLC. Always verify payment instructions by calling the published business number at <a href="tel:+13106003351">(310) 600-3351</a> before transferring funds.</p></li>
+        <li class="step"><h3 class="step-title">Delivery &amp; Coverage</h3><p>Before dispatch, I confirm your delivery arrangements, available transit insurance, and applicable coverage limits. Overnight delivery is subject to availability. A signature is required upon delivery.</p></li>
+        <li class="step"><h3 class="step-title">Personal Accountability</h3><p>From your first inquiry through delivery, you work directly with me. I take personal responsibility for keeping you informed and addressing your questions along the way.</p></li>
       </ul>
       <a class="btn" href="#request">Request a Watch</a>
     </div></section>
@@ -2052,13 +1998,11 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
   <section id="request">
     <div class="wrap">
 
-      <h2>Request a Watch</h2>
+      <h2>Begin Your Search</h2>
 
-      <p class="response-note">Your search begins with a personal review and a direct reply within 24 hours.</p>
+      <p class="response-note">Your inquiry comes straight to me. I read every message personally and respond within 24 hours.</p>
 
-      <p class="form-intro">Share as much or as little as you wish. Whether you have a specific timepiece in mind or would appreciate personal guidance, I am here to assist. Each button prepares a private inquiry in your text messages, email, or WhatsApp. No form entries are stored in a website database.</p>
-
-      <p class="form-intro all-optional">All fields are optional. There is no purchase obligation.</p>
+      <p class="form-intro">Share only what you know, whether that is a specific reference or simply a style you admire. Every field is optional, and reaching out carries zero obligation.</p>
 
       <form class="request-form plaque" id="watch-request-form" novalidate>
 
@@ -2068,7 +2012,7 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 
           <div class="primary-fields">
 <div class="primary-client">
-<div class="form-subheading client-heading">Client Information</div>
+<div class="form-subheading client-heading">Your Information</div>
 <div class="client-fields">
 <div class="field">
               <label for="request-name">Name</label>
@@ -2097,18 +2041,18 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
                      placeholder="+1 (555) 000-0000">
             </div>
 <div class="field">
-              <label for="request-location">Shipping state / country</label>
+              <label for="request-location">State / Country</label>
               <input id="request-location"
                      type="text"
                      name="location"
                      autocomplete="off"
-                     placeholder="e.g., Los Angeles, CA">
+                     placeholder="e.g., Texas, USA">
             </div>
 </div></div>
 <div class="primary-watch">
-<div class="form-subheading watch-heading">Timepiece Specifications</div>
+<div class="form-subheading watch-heading">Your Timepiece</div>
 <div class="field full watch-field">
-              <label for="request-watch">Brand, model &amp; reference</label>
+              <label for="request-watch">Brand, Model &amp; Reference</label>
               <input id="request-watch"
                      type="text"
                      name="watch"
@@ -2121,7 +2065,7 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
           <details class="more-specs">
 
             <summary>
-              <span class="form-subheading">Additional Specifications</span>
+              <span class="form-subheading">Your Preferences</span>
             </summary>
 
             <div class="form-grid">
@@ -2131,38 +2075,36 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
                 <input id="request-year"
                        type="text"
                        name="year"
-                       placeholder="Open">
+                       placeholder="Any year or decade">
               </div>
 
               <div class="field">
-                <label for="request-condition">Condition Preference</label>
+                <label for="request-condition">Preferred Condition</label>
 
                 <select id="request-condition" name="condition">
-                  <option value="">Not specified</option>
+                  <option value="">No preference</option>
                   <option>Unworn</option>
                   <option>Mint / Like New</option>
                   <option>Excellent</option>
                   <option>Very Good</option>
                   <option>Good</option>
-                  <option>Open to All Conditions</option>
                 </select>
               </div>
 
               <div class="field">
-                <label for="request-box">Box &amp; papers</label>
+                <label for="request-box">Box &amp; Papers</label>
 
                 <select id="request-box" name="boxPapers">
-                  <option value="">Not specified</option>
+                  <option value="">No preference</option>
                   <option>Full Set (Box &amp; Papers)</option>
                   <option>Watch &amp; Papers Only</option>
                   <option>Watch &amp; Box Only</option>
                   <option>Watch Only</option>
-                  <option>Open to Any</option>
                 </select>
               </div>
 
               <div class="field">
-                <label for="request-budget">Intended Investment Level (USD)</label>
+                <label for="request-budget">Preferred Price Range (USD)</label>
                 <input id="request-budget"
                        type="text"
                        name="budget"
@@ -2170,30 +2112,30 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
               </div>
 
               <div class="field">
-                <label for="request-timeline">Acquisition Timeline</label>
+                <label for="request-timeline">Preferred Timeline</label>
 
                 <select id="request-timeline" name="timeline">
-                  <option value="">Not specified</option>
-                  <option>Ready to acquire immediately</option>
-                  <option>Within 30 days</option>
-                  <option>1 to 3 months</option>
-                  <option>Long-term search / No rush</option>
+                  <option value="">No preference</option>
+                  <option>Ready to Acquire</option>
+                  <option>Within 30 Days</option>
+                  <option>1–3 Months</option>
+                  <option>No Rush</option>
                 </select>
               </div>
 
               <div class="field full">
-                <label for="request-notes">Personal Preferences &amp; Additional Details</label>
+                <label for="request-notes">Additional Preferences</label>
 
                 <textarea id="request-notes"
                           name="notes"
-                          placeholder="Dial color, bracelet or strap preference, service history, special occasion, or any other details important to your pursuit."></textarea>
+                          placeholder="Dial color, bracelet or strap, service history, a special occasion, or anything else you would like me to know."></textarea>
               </div>
 
             </div>
           </details>
 
           <p class="form-alert" id="request-form-alert" role="alert" hidden></p>
-
+          <p class="form-intro inquiry-notice">Choose how you would like to contact me. Nothing is sent until you send your inquiry through your chosen application. This website does not store your form entries in a database.</p>
           <div class="actions">
             <button class="btn" type="button" id="request-text">Send by Text</button>
             <button class="btn" type="submit">Send by Email</button>
@@ -2262,9 +2204,9 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 
       <hr class="contact-divider" aria-hidden="true">
 
-      <h2 class="founder-headline">Pursuing a specific watch?</h2>
+      <h2 class="founder-headline">Have a question or just want to talk watches?</h2>
 
-      <p class="card-intro">Complimentary private consultation. Share what you have in mind, and together we can explore the possibilities.<br>I review every request personally and reply directly within 24 hours.</p>
+      <p class="card-intro">Reach out anytime. I'm here to help.</p>
 
       <div class="actions">
 
@@ -2325,26 +2267,6 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 
     </div>
 
-  </section>
-
-  <hr class="divider">
-
-  <!-- Privacy -->
-
-  <section id="privacy">
-    <div class="wrap">
-
-      <h2>Privacy</h2>
-
-      <p class="privacy-intro">Our Privacy Policy, including Wire Transfer Safety, is available here.</p>
-
-      <button class="privacy-button"
-              type="button"
-              data-open-policy="privacy-dialog"
-              aria-haspopup="dialog"
-              aria-controls="privacy-dialog">Privacy Policy</button>
-
-    </div>
   </section>
 
 </main>
@@ -2467,7 +2389,7 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 <footer>
   <p class="tag">The official website of Trinitas Aeterna Trading LLC.</p>
   <p>&copy; <span id="year">2026</span> Trinitas Aeterna Trading LLC. All rights reserved.</p>
-  <p class="small">Trinitas Aeterna Trading LLC operates as an independent private watch sourcing and acquisition firm and is not affiliated with, sponsored by, or an authorized dealer for any watch brand or manufacturer.</p>
+  <p class="small">An independent private watch sourcing and acquisition firm. Not affiliated with, sponsored by, or an authorized dealer for any watch brand or manufacturer.</p>
   <p class="legal-links"><a href="#privacy-dialog" data-open-policy="privacy-dialog" aria-haspopup="dialog" aria-controls="privacy-dialog">Privacy Policy</a><span aria-hidden="true"> | </span><a href="#terms-dialog" data-open-policy="terms-dialog" aria-haspopup="dialog" aria-controls="terms-dialog">Terms of Use</a></p>
 </footer>
 
@@ -2515,7 +2437,7 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
     });
   }
 
-  /* Each signature plays once when genuinely visible during a visit. */
+  /* Founder signatures repeat while visible. Other signatures play once per visit. */
   const signatureMarks = [...document.querySelectorAll('.signature-sheen-wrapper')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const forced = matchMedia('(forced-colors: active)');
@@ -2525,6 +2447,13 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
   const signatureObserver = typeof IntersectionObserver === 'function' ?
     new IntersectionObserver(entries => {
       entries.forEach(({target,isIntersecting,intersectionRatio}) => {
+        if (target.closest('#founder')) {
+          const visible = isIntersecting && intersectionRatio >= .55 && canSweep() &&
+            target.closest('main>section')?.classList.contains('is-active');
+          if (visible) target.classList.add('signature-arrival-sheen');
+          target.classList.toggle('sweep-active', Boolean(visible));
+          return;
+        }
         if (isIntersecting && intersectionRatio >= .55 && canSweep() &&
             target.closest('main>section')?.classList.contains('is-active') &&
             !seenSignatures.has(target)) {
@@ -2536,6 +2465,7 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
     }, {threshold:[0,.55]}) : null;
   const refreshSignatures = () => {
     signatureObserver?.disconnect();
+    signatureMarks.forEach(mark => mark.classList.remove('sweep-active'));
     if (!canSweep()) return;
     signatureMarks.forEach(mark => {
       if (!seenSignatures.has(mark) && mark.closest('main>section')?.classList.contains('is-active'))
@@ -2550,15 +2480,13 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
   forced.addEventListener?.('change',refreshSignatures);
 
   let lastViewHash = null;
-  const beyondAnchor = id => id && document.getElementById(id)?.closest('#beyond .reflection');
-  const isBeyondHash = id => id === 'ta-beyond-the-timepiece' || Boolean(beyondAnchor(id));
   const showView=(focus=false,forceTop=false)=>{
     const hash = location.hash.slice(1);
     const previousHash = lastViewHash;
     lastViewHash = hash;
     const letterLink = hash === 'founder-letter';
     const legalHash = ['privacy','privacy-dialog','terms-dialog'].includes(hash);
-    const viewId = legalHash ? (root.dataset.view || 'home') : letterLink ? 'founder' : isBeyondHash(hash) ? 'beyond' : hash;
+    const viewId = legalHash ? (root.dataset.view || 'home') : letterLink ? 'founder' : hash;
     const view = views.find(v=>v.id===viewId)||views[0];
 
     if (!view) return;
@@ -2572,7 +2500,7 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 
     if (changed) {
       signatureMarks.forEach(mark => {
-        mark.classList.remove('signature-arrival-sheen');
+        mark.classList.remove('signature-arrival-sheen','sweep-active');
         seenSignatures.delete(mark);
       });
       pursuitQuote?.classList.remove('pursuit-arrival-sheen');
@@ -2596,7 +2524,7 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
         key===view.id ||
         (
           key==='concierge' &&
-          ['how-it-works','authenticity'].includes(view.id)
+          view.id==='how-it-works'
         )
       ) {
         a.setAttribute('aria-current','page');
@@ -2607,14 +2535,14 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
     });
 
     measureHeader();
-    const samePageAnchorChanged = previousHash !== hash && (hash === 'about' || letterLink || hash === 'beyond' || isBeyondHash(hash));
+    const samePageAnchorChanged = previousHash !== hash && (hash === 'about' || letterLink);
     if (changed || forceTop || samePageAnchorChanged) {
-      const destination = letterLink ? document.getElementById('founder-letter') : beyondAnchor(hash) || view;
+      const destination = letterLink ? document.getElementById('founder-letter') : view;
       if(focus) {
         destination.tabIndex=-1;
         focusQuietly(destination);
       }
-      if (letterLink || beyondAnchor(hash)) {
+      if (letterLink) {
         requestAnimationFrame(()=>{
           if(location.hash==='#'+hash)destination.scrollIntoView({block:'start',behavior:'auto'});
         });
@@ -2639,7 +2567,7 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
     showView(true,true);
   });
   // View and modal routing are synchronized together below.
-  window.addEventListener("load",()=>{if(location.hash!=="#founder-letter"&&!isBeyondHash(location.hash.slice(1)))requestAnimationFrame(()=>window.scrollTo(0,0));},{once:true});
+  window.addEventListener("load",()=>{if(location.hash!=="#founder-letter")requestAnimationFrame(()=>window.scrollTo(0,0));},{once:true});
 
   /* Preserve original copyright behavior */
 
@@ -2752,14 +2680,14 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
       ['Name','name'],
       ['Email','email'],
       ['Phone / WhatsApp','phone'],
-      ['Shipping state / country','location'],
-      ['Brand, model & reference','watch'],
+      ['State / Country','location'],
+      ['Brand, Model & Reference','watch'],
       ['Preferred Year or Decade','year'],
-      ['Condition Preference','condition'],
-      ['Box & papers','boxPapers'],
-      ['Intended Investment Level (USD)','budget'],
-      ['Acquisition Timeline','timeline'],
-      ['Personal Preferences & Additional Details','notes']
+      ['Preferred Condition','condition'],
+      ['Box & Papers','boxPapers'],
+      ['Preferred Price Range (USD)','budget'],
+      ['Preferred Timeline','timeline'],
+      ['Additional Preferences','notes']
     ];
 
     const details=fields
@@ -2929,9 +2857,7 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 
     if(!valid())return;
 
-    const subject=field('watch')
-      ? `Private Watch Request: ${field('watch')}`
-      : 'Private Watch Consultation';
+    const subject='Private Watch Consultation';
 
     prepareEmail(
       document.getElementById('form-email-fallback'),
