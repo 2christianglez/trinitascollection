@@ -609,7 +609,7 @@ footer .tag { color:var(--gold); }
   #founder-letter { border-color:CanvasText; }
 }
 
-#about .ta-founder__copy h3,.service-copy h3 { color:var(--gold); font-size:clamp(1.05rem,1.6vw,1.25rem); margin:1.1rem 0 .45rem; letter-spacing:.06em; text-align:left; }
+#about .ta-founder__copy h3,.service-copy h3 { color:var(--gold); font-size:clamp(1.05rem,1.6vw,1.25rem); margin:1.1rem 0 .45rem; letter-spacing:.06em; text-align:center; }
 .inline-policy-link,.legal-links a { color:var(--ta-quote-gold); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }
 #founder { justify-content:flex-start; padding-block:clamp(22px,4vw,44px); }
 #founder>.wrap { max-width:1000px; }
@@ -886,7 +886,7 @@ html body #about .ta-founder__heading,
 html body #about .ta-founder__copy h3 { font-family:var(--heading-font); color:var(--heading-gold); background:none; -webkit-text-fill-color:currentColor; text-shadow:0 1px 0 #8C6328,0 2px 2px #0008; filter:none; }
 
 html body main section:not(.hero)> .wrap>h2,html body #about .ta-founder__heading,html body #founder #ta-founder-heading { font-size:28px; font-weight:600; line-height:1.2; letter-spacing:.1em; margin-bottom:10px; }
-html body #about .ta-founder__copy h3,html body #concierge .service-copy h3 { font-size:17px; font-weight:600; line-height:1.25; letter-spacing:.07em; margin:9px 0 4px; text-align:left; }
+html body #about .ta-founder__copy h3,html body #concierge .service-copy h3 { font-size:17px; font-weight:600; line-height:1.25; letter-spacing:.07em; margin:9px 0 4px; text-align:center; }
 html body #about .ta-founder__copy,html body #concierge .service-copy { max-width:1000px; margin-inline:auto; text-align:left; }
 html body #about .ta-founder__copy p,html body #concierge .service-copy p { max-width:none; font:400 16px/1.45 var(--body-font); margin:0 0 7px; text-align:left; color:var(--copy); }
 html body .ta-signed-quote .ta-quote-text,html body .ta-signed-mark .ta-signature-caption,html body #founder .ta-founder-person-role,html body #contact .sig-info a,html body .page-subtitle,html body .pursuit-note { color:var(--heading-gold); }
@@ -1954,6 +1954,89 @@ html body :is(.btn, .privacy-button, a.btn)::after {
 html body :is(.btn, .privacy-button, a.btn):focus-visible {
   outline: 2px solid #E5C158;
   outline-offset: 3px;
+}
+
+
+/* Center the two subheadings inside Our Foundation */
+html body #about .ta-founder__copy h3 {
+  text-align: center !important;
+}
+
+
+/* ========== Forced continuous 24K Gold Shimmer ========== */
+@keyframes goldBarShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* --- ALL Signatures: continuous infinite 24K gold metallic shimmer --- */
+html body .signature-sheen-wrapper {
+  background: linear-gradient(110deg, #C59B27 0%, #E5C158 35%, #FFF2B2 50%, #E5C158 65%, #C59B27 100%) !important;
+  background-size: 200% 100% !important;
+  -webkit-mask-image: url("Signature-Clean.png") !important;
+  mask-image: url("Signature-Clean.png") !important;
+  -webkit-mask-size: contain !important;
+  mask-size: contain !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  animation: goldBarShimmer 3.2s linear infinite !important;
+  position: relative !important;
+}
+html body .signature-sheen-wrapper > img {
+  opacity: 0 !important;
+  filter: none !important;
+}
+/* Extra light-sweep overlay for stronger visible movement */
+html body .signature-sheen-wrapper::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,242,178,0.55) 50%, transparent 70%) !important;
+  background-size: 200% 100% !important;
+  -webkit-mask: url("Signature-Clean.png") center / contain no-repeat !important;
+  mask: url("Signature-Clean.png") center / contain no-repeat !important;
+  animation: goldBarShimmer 3.2s linear infinite !important;
+  z-index: 1 !important;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  html body .signature-sheen-wrapper,
+  html body .signature-sheen-wrapper::after {
+    animation: none !important;
+  }
+}
+
+/* --- ALL Quotes & reflective questions: 24K gold + infinite shimmer --- */
+html body .ta-quote-text,
+html body blockquote.ta-quote-text,
+html body #pursuit .ta-quote-text,
+html body #pursuit .ta-quote-text .ta-quote-line,
+html body .ta-quote-text span,
+html body .ta-quote-text em,
+html body .ta-quote-text p {
+  background: linear-gradient(110deg, #C59B27 0%, #E5C158 35%, #FFF2B2 50%, #E5C158 65%, #C59B27 100%) !important;
+  background-size: 200% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  animation: goldBarShimmer 3.2s linear infinite !important;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  html body .ta-quote-text,
+  html body blockquote.ta-quote-text,
+  html body #pursuit .ta-quote-text,
+  html body #pursuit .ta-quote-text .ta-quote-line,
+  html body .ta-quote-text span,
+  html body .ta-quote-text em,
+  html body .ta-quote-text p {
+    animation: none !important;
+    background: none !important;
+    -webkit-text-fill-color: #E5C158 !important;
+    color: #E5C158 !important;
+  }
 }
 
 </style>
