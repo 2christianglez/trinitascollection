@@ -136,7 +136,7 @@ p { margin-bottom:1.15rem; }
 :focus-visible { outline:2px solid #D6B067; outline-offset:3px; }
 header { position:sticky; top:0; z-index:20; background:#0a170f; flex:none; padding:8px 24px; }
 header::after { content:""; position:absolute; left:0; right:0; top:100%; height:12px; background:linear-gradient(180deg,#0a170f,transparent); pointer-events:none; }
-header nav { display:flex; flex-wrap:wrap; justify-content:center; gap:0 clamp(12px,2.1vw,28px); max-width:1180px; margin:auto; }
+header nav { display:flex; flex-wrap:wrap; justify-content:center; gap:0 clamp(12px,2.1vw,28px); max-width:1080px; margin:auto; }
 header nav a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 2px; font-size:15px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; position:relative; color:var(--gold); }
 header nav a:hover::after,
     header nav a:focus-visible::after,
@@ -145,8 +145,8 @@ header nav a:hover::after,
 .js[data-view=home] .nav-home { display:inline-flex; }
 .js:not([data-view=home]) .nav-home { display:inline-flex; }
 main { flex:1 0 auto; display:flex; flex-direction:column; }
-main section:not(.hero) { position:relative; isolation:isolate; flex:1 0 auto; min-width:0; padding:22px clamp(20px,4vw,56px); display:flex; flex-direction:column; justify-content:center; align-items:center; }
-main section:not(.hero)>.wrap { width:100%; max-width:1180px; }
+main section:not(.hero) { position:relative; isolation:isolate; flex:1 0 auto; min-width:0; padding:18px clamp(18px,3vw,40px); display:flex; flex-direction:column; justify-content:center; align-items:center; }
+main section:not(.hero)>.wrap { width:100%; max-width:1080px; }
 .wrap { margin:0 auto; }
 .js main>section:not(.is-active) { display:none; }
 .js main>hr { display:none; }
@@ -563,7 +563,7 @@ footer .tag { color:var(--gold); }
 .ta-signed-mark .ta-signature-company { margin:3px 0 0; color:var(--secondary); font:.85rem/1.5 Georgia,serif; letter-spacing:.02em; }
 
 
-#pursuit .ta-signed-quote { margin:0 auto 25px; }
+#pursuit .ta-signed-quote { margin:0 auto 14px; }
 #founder-letter { justify-content:flex-start; padding-block:clamp(24px,5vw,54px); }
 #founder-letter .ta-letter-title { margin:0 auto 8px; font-size:clamp(1.8rem,4vw,2.65rem); letter-spacing:.07em; }
 #founder-letter .ta-letter-subtitle { margin:0 auto 24px; color:var(--ta-quote-gold); font:italic 500 clamp(1.1rem,2vw,1.4rem)/1.5 var(--heading-font); }
@@ -855,7 +855,7 @@ html body #founder #ta-founder-heading,
 html body #founder-letter .ta-letter-title,
 html body #about .ta-founder__heading,
 html body #about .ta-founder__copy h3 { color:var(--gold); text-shadow:0 1px 0 #7A581B,0 2px 3px #0009; }
-html body .founder-signature,html body .ta-signature-art { display:block; width:min(340px,85%); height:auto; margin:8px auto; object-fit:contain; filter:brightness(1.28) saturate(1.08) drop-shadow(0 1px 2px #0005); }
+html body .founder-signature,html body .ta-signature-art { display:block; width:min(340px,85%); height:auto; margin:8px auto; object-fit:contain; filter:brightness(1.38) saturate(0.78) hue-rotate(-16deg) contrast(1.08) drop-shadow(0 1px 2px #0005); }
 html body #founder { padding:24px 24px 40px; }
 
 html body #founder-letter,html body #founder-letter .ta-letter-body { max-width:800px; }
@@ -890,7 +890,7 @@ html body #about .ta-founder__copy h3,html body #concierge .service-copy h3 { fo
 html body #about .ta-founder__copy,html body #concierge .service-copy { max-width:1000px; margin-inline:auto; text-align:left; }
 html body #about .ta-founder__copy p,html body #concierge .service-copy p { max-width:none; font:400 16px/1.45 var(--body-font); margin:0 0 7px; text-align:left; color:var(--copy); }
 html body .ta-signed-quote .ta-quote-text,html body .ta-signed-mark .ta-signature-caption,html body #founder .ta-founder-person-role,html body #contact .sig-info a,html body .page-subtitle,html body .pursuit-note { color:var(--heading-gold); }
-html body .founder-signature,html body .ta-signature-art { filter:brightness(1.48) saturate(1.03) drop-shadow(0 1px 2px #0005); }
+html body .founder-signature,html body .ta-signature-art { filter:brightness(1.38) saturate(0.78) hue-rotate(-16deg) contrast(1.08) drop-shadow(0 1px 2px #0005); }
 html body main>section:not(.hero) { justify-content:center; }
 html body main>section:is(#founder,#privacy) { justify-content:flex-start; }
 html body #pursuit { padding-block:24px; }
@@ -950,7 +950,7 @@ html body #about .ta-founder__copy h3 { margin:7px 0 3px; line-height:1.2; }
 
 html body #about .actions { margin:5px auto 0; gap:10px; }
 html body #pursuit { justify-content:center; }
-html body .ta-signature-art,html body .founder-signature { filter:brightness(1.48) saturate(1.03) drop-shadow(0 1px 2px #0005); }
+html body .ta-signature-art,html body .founder-signature { filter:brightness(1.38) saturate(0.78) hue-rotate(-16deg) contrast(1.08) drop-shadow(0 1px 2px #0005); }
 @media(max-width:768px) {
   html body header nav a,html body header nav a[aria-current] { font-size:13px; min-height:44px; }
   html body #about .ta-founder__copy p { line-height:1.5; margin-bottom:8px; }
@@ -1331,7 +1331,7 @@ html body #contact .card .signature-sheen-wrapper>.founder-signature {margin:0;}
     background-size:250% 100%;background-position:150% 0;
     -webkit-mask:url("Signature-Clean.png") center/contain no-repeat;
     mask:url("Signature-Clean.png") center/contain no-repeat;
-    animation:taSignatureSweep 1.5s ease-in-out .6s 1;
+    animation:taCrestSheen 3.5s ease-in-out .6s infinite;
   }
 }
 @keyframes taSignatureSweep {0%{background-position:150% 0;}100%{background-position:-150% 0;}}
@@ -1688,17 +1688,17 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 }
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   #founder .signature-sheen-wrapper.signature-arrival-sheen::after {
-    animation:founderGold 5s ease-in-out .6s infinite both paused;
+    animation:taCrestSheen 3.5s ease-in-out .6s infinite both paused;
   }
   #founder .signature-sheen-wrapper.sweep-active::after {animation-play-state:running;}
 }
 
 /* Keep the attribution aligned to the quotation, independent of the CTA. */
 html body #pursuit .ta-signed-quote {
-  width:fit-content;max-width:100%;margin:10px auto 36px;
+  width:fit-content;max-width:100%;margin:6px auto 22px;
 }
 html body #pursuit .ta-quote-text {
-  margin:0 auto 20px;text-wrap:balance;
+  margin:0 auto 8px;text-wrap:balance;
 }
 html body #pursuit .ta-signed-mark {
   width:clamp(240px,28vw,260px);max-width:100%;margin:0 0 0 auto;
@@ -1711,7 +1711,7 @@ html body #pursuit .ta-signature-divider span {width:44px;}
 html body #pursuit .ta-signature-divider i {width:17px;height:17px;}
 html body #pursuit .ask .actions {margin-top:0;}
 @media (max-width:600px) {
-  html body #pursuit .ta-signed-quote {margin-bottom:30px;}
+  html body #pursuit .ta-signed-quote {margin-bottom:18px;}
   html body #pursuit .ta-signed-mark {width:clamp(200px,55vw,220px);margin:0 auto;}
 }
 html body #request .inquiry-notice {margin:14px auto 0;text-align:center;}
@@ -1749,6 +1749,20 @@ html body footer .legal-links span { font-size: 14px; }
     min-height: calc(4lh + 16px);
   }
 }
+
+/* Desktop scale refinement (PC viewports) */
+@media (min-width: 1024px) {
+  html body main section:not(.hero) { padding-block: 16px 28px; }
+  html body #home .logo-sheen-wrapper { width: min(260px, 36vh); width: min(260px, 36svh); }
+  html body .hero-tag { font-size: clamp(1.05rem, 1.5vw, 1.25rem); }
+  html body #about .ta-founder__copy p,
+  html body #concierge .service-copy p { font-size: 15.5px; line-height: 1.5; }
+  html body #founder-letter .ta-letter-body { font-size: 17px; line-height: 1.6; }
+  html body #pursuit .ta-quote-text { font-size: clamp(1.35rem, 2.2vw, 1.85rem); }
+  html body .plaque,
+  html body #contact .card { max-width: 920px; }
+}
+
 </style>
   <noscript><style>html body dialog.privacy-dialog{position:static;display:block;width:100%;height:auto;max-height:none;margin:20px auto;overflow:visible}html body dialog.privacy-dialog .privacy-dialog-inner,html body dialog.privacy-dialog .policy-scroll{height:auto;max-height:none;overflow:visible;display:block}html body .modal-close,html body .policy-bottom-actions{display:none!important}</style></noscript>
 
@@ -2041,12 +2055,12 @@ html body footer .legal-links span { font-size: 14px; }
                      placeholder="+1 (555) 000-0000">
             </div>
 <div class="field">
-              <label for="request-location">State / Country</label>
+              <label for="request-location">City / State</label>
               <input id="request-location"
                      type="text"
                      name="location"
                      autocomplete="off"
-                     placeholder="e.g., Texas, USA">
+                     placeholder="E.g., Los Angeles, CA">
             </div>
 </div></div>
 <div class="primary-watch">
@@ -2473,7 +2487,7 @@ html body footer .legal-links span { font-size: 14px; }
     });
   };
   signatureMarks.forEach(mark => mark.addEventListener('animationend', event => {
-    if (event.animationName === 'taSignatureSweep') mark.classList.remove('signature-arrival-sheen');
+    if (event.animationName === 'taCrestSheen' || event.animationName === 'taSignatureSweep') mark.classList.remove('signature-arrival-sheen');
   }));
   document.addEventListener('visibilitychange',refreshSignatures);
   reduced.addEventListener?.('change',refreshSignatures);
@@ -2680,7 +2694,7 @@ html body footer .legal-links span { font-size: 14px; }
       ['Name','name'],
       ['Email','email'],
       ['Phone / WhatsApp','phone'],
-      ['State / Country','location'],
+      ['City / State','location'],
       ['Brand, Model & Reference','watch'],
       ['Preferred Year or Decade','year'],
       ['Preferred Condition','condition'],
