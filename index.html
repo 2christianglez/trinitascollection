@@ -2080,19 +2080,27 @@ html body .ta-quote-text p {
 }
   </script>
 
+
 <style id="final-24k-overrides">
-/* ============================================================
-   FINAL 24K BULLION GOLD OVERRIDES
-   Highest specificity – forces bright 24K gold + continuous shimmer
-   on every quote and every signature. Nothing else is touched.
-   ============================================================ */
+/* ================================================================
+   FINAL 24K BULLION GOLD OVERRIDES – highest possible specificity
+   Forces bright 24K gold + continuous looping shimmer on every
+   quote and every signature. Placed last so nothing can override it.
+   ================================================================ */
 
 @keyframes bullionSweep {
   0%   { background-position: 200% center; }
   100% { background-position: -200% center; }
 }
 
-/* ---------- ALL QUOTES (Pursuit + Contact + any other) ---------- */
+/* ---------- 1. Center the two subheadings in OUR FOUNDATION ---------- */
+html body #about .ta-founder__copy h3,
+html body #about.ta-founder .ta-founder__copy h3,
+html body section#about h3 {
+  text-align: center !important;
+}
+
+/* ---------- 2. Bright 24K Bullion Gold + Endless Shimmer on ALL Quotes ---------- */
 html body .ta-quote-text,
 html body blockquote.ta-quote-text,
 html body #pursuit .ta-quote-text,
@@ -2100,11 +2108,20 @@ html body #contact .ta-quote-text,
 html body .contact-quote,
 html body .ta-quote-text .ta-quote-line,
 html body .ta-quote-text span,
-html body .contact-quote .ta-quote-line {
-  background-image: linear-gradient(110deg, #D4AF37 0%, #F7E28B 28%, #FFF7CC 45%, #FFFFFF 50%, #FFF7CC 55%, #F7E28B 72%, #D4AF37 100%) !important;
+html body .contact-quote .ta-quote-line,
+html body #pursuit .ta-quote-text span,
+html body #contact .contact-quote span {
+  background-image: linear-gradient(110deg,
+    #D4AF37 0%,
+    #F7E28B 28%,
+    #FFF7CC 45%,
+    #FFFFFF 50%,
+    #FFF7CC 55%,
+    #F7E28B 72%,
+    #D4AF37 100%) !important;
   background-size: 250% 100% !important;
   background-repeat: no-repeat !important;
-  display: inline-block !important;
+  background-position: 0% center !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
@@ -2115,36 +2132,44 @@ html body .contact-quote .ta-quote-line {
   font-weight: 500 !important;
   text-shadow: none !important;
   filter: none !important;
+  display: inline-block !important;
 }
 
-/* Contact quote layout – two centered lines */
-html body #contact .contact-quote,
-html body #contact blockquote.ta-quote-text {
+/* Layout for the Contact 2-line quote */
+html body #contact .contact-quote {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   text-align: center !important;
-  gap: 0.2em !important;
-  margin: 14px auto 20px !important;
-  max-width: 28em !important;
-  font-size: clamp(1.05rem, 2.2vw, 1.35rem) !important;
+  gap: 0.18em !important;
+  margin: 14px auto 22px !important;
+  max-width: 30em !important;
+  font-size: clamp(1.05rem, 2.3vw, 1.4rem) !important;
   line-height: 1.4 !important;
 }
 html body #contact .contact-quote .ta-quote-line {
   display: block !important;
   white-space: nowrap !important;
 }
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   html body #contact .contact-quote .ta-quote-line {
     white-space: normal !important;
   }
 }
 
-/* ---------- ALL SIGNATURES (Pursuit + Founder + Contact) ---------- */
+/* ---------- 3. Bright 24K Bullion Gold + Endless Shimmer on ALL Signatures ---------- */
 html body .signature-sheen-wrapper {
-  background-image: linear-gradient(110deg, #D4AF37 0%, #F7E28B 28%, #FFF7CC 45%, #FFFFFF 50%, #FFF7CC 55%, #F7E28B 72%, #D4AF37 100%) !important;
+  background-image: linear-gradient(110deg,
+    #D4AF37 0%,
+    #F7E28B 28%,
+    #FFF7CC 45%,
+    #FFFFFF 50%,
+    #FFF7CC 55%,
+    #F7E28B 72%,
+    #D4AF37 100%) !important;
   background-size: 250% 100% !important;
   background-repeat: no-repeat !important;
+  background-position: 0% center !important;
   -webkit-mask-image: url("Signature-Clean.png") !important;
   mask-image: url("Signature-Clean.png") !important;
   -webkit-mask-size: contain !important;
@@ -2160,17 +2185,20 @@ html body .signature-sheen-wrapper > img,
 html body .signature-sheen-wrapper > .founder-signature,
 html body .signature-sheen-wrapper > .ta-signature-art {
   opacity: 0 !important;
+  visibility: hidden !important;
   filter: none !important;
-  visibility: hidden !important; /* keep layout space, hide original color */
 }
 
-/* Extra bright light-sweep overlay for stronger visible movement on signatures */
+/* Bright light-sweep overlay that also loops forever */
 html body .signature-sheen-wrapper::after {
   content: "" !important;
   position: absolute !important;
   inset: 0 !important;
   pointer-events: none !important;
-  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.65) 50%, transparent 75%) !important;
+  background: linear-gradient(110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.7) 50%,
+    transparent 80%) !important;
   background-size: 250% 100% !important;
   -webkit-mask: url("Signature-Clean.png") center / contain no-repeat !important;
   mask: url("Signature-Clean.png") center / contain no-repeat !important;
@@ -2178,7 +2206,7 @@ html body .signature-sheen-wrapper::after {
   z-index: 2 !important;
 }
 
-/* Respect reduced motion */
+/* Reduced motion fallback – still show bright gold, just no movement */
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   html body .ta-quote-text,
   html body blockquote.ta-quote-text,
