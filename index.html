@@ -1788,6 +1788,41 @@ html body #pursuit #pursuit-heading { margin-top: 0; margin-bottom: 10px; }
 html body .ta-signature-divider span { display: none !important; width: 0 !important; }
 html body .ta-signature-divider { gap: 0; }
 
+
+/* Pursuit quote — exactly 3 centered lines */
+html body #pursuit .ta-quote-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.15em;
+  font-size: clamp(1.15rem, 2.4vw, 1.75rem);
+  line-height: 1.35;
+  max-width: 34em;
+  margin-left: auto;
+  margin-right: auto;
+}
+html body #pursuit .ta-quote-text .ta-quote-line {
+  display: block;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  html body #pursuit .ta-quote-text {
+    font-size: clamp(0.98rem, 4.2vw, 1.25rem);
+  }
+  html body #pursuit .ta-quote-text .ta-quote-line {
+    white-space: normal; /* allow soft wrap only on very narrow screens if needed */
+  }
+}
+
+
+/* Founder section: refined smaller signature, no repetitive subtitle */
+html body #founder > .wrap > .signature-sheen-wrapper.founder-main-sig,
+html body #founder > .wrap > .founder-main-sig {
+  width: min(240px, 62%) !important;
+  margin: 6px auto 14px !important;
+}
+
 @media (min-width: 1024px) {
   html body main section:not(.hero) { padding-block: 16px 28px; }
   html body #home .logo-sheen-wrapper { width: min(260px, 36vh); width: min(260px, 36svh); }
@@ -1798,6 +1833,127 @@ html body .ta-signature-divider { gap: 0; }
   html body #pursuit .ta-quote-text { font-size: clamp(1.35rem, 2.2vw, 1.85rem); }
   html body .plaque,
   html body #contact .card { max-width: 920px; }
+}
+
+
+/* === Unified 24K Gold + continuous taCrestSheen on ALL signatures === */
+html body .signature-sheen-wrapper {
+  background: linear-gradient(135deg, #F7E28B 0%, #E5C158 45%, #D4AF37 75%, #C59B27 100%) !important;
+  -webkit-mask-image: url("Signature-Clean.png") !important;
+  mask-image: url("Signature-Clean.png") !important;
+  -webkit-mask-size: contain !important;
+  mask-size: contain !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  position: relative;
+}
+html body .signature-sheen-wrapper > img {
+  opacity: 0 !important;
+  filter: none !important;
+}
+/* Always-on continuous sheen for every signature (same as logo) */
+@supports ((mask-image:url("Signature-Clean.png")) or (-webkit-mask-image:url("Signature-Clean.png"))) {
+  html body .signature-sheen-wrapper::after {
+    content: "" !important;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 38%, rgba(255,248,220,.32) 50%, transparent 62%);
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    -webkit-mask: url("Signature-Clean.png") center / contain no-repeat;
+    mask: url("Signature-Clean.png") center / contain no-repeat;
+    animation: taCrestSheen 3.5s ease-in-out .6s infinite;
+    z-index: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  html body .signature-sheen-wrapper::after { animation: none !important; }
+}
+
+/* === 24K Gold continuous sheen on ALL quotes === */
+html body .ta-quote-text,
+html body blockquote.ta-quote-text,
+html body #pursuit .ta-quote-text {
+  background: linear-gradient(135deg, #F7E28B 0%, #E5C158 45%, #D4AF37 75%, #C59B27 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: taCrestSheen 3.5s ease-in-out .6s infinite;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  html body .ta-quote-text,
+  html body blockquote.ta-quote-text,
+  html body #pursuit .ta-quote-text {
+    animation: none !important;
+    background: none !important;
+    -webkit-text-fill-color: var(--heading-gold);
+    color: var(--heading-gold);
+  }
+}
+
+
+/* Contact personal note — warm italic serif under signature */
+html body #contact .founder-headline,
+html body #contact .card-intro {
+  font-family: "Trinitas Form", Georgia, "Palatino Linotype", Palatino, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+html body #contact .founder-headline {
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  margin: 12px auto 6px;
+  color: var(--heading-gold);
+}
+html body #contact .card-intro {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  margin: 0 auto 18px;
+  color: var(--copy);
+  opacity: 0.95;
+}
+
+
+/* 24K Gold action buttons — clean at rest, sheen on hover */
+html body :is(.btn, .privacy-button, button.btn, a.btn) {
+  border-color: #D4AF37 !important;
+  color: #E5C158 !important;
+  background-color: transparent !important;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: border-color .25s ease, color .25s ease, background-color .25s ease;
+}
+html body :is(.btn, .privacy-button, a.btn)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(247,226,139,.22) 49%, transparent 65%);
+  transform: translateX(-125%);
+  opacity: 0;
+  z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  html body :is(.btn, .privacy-button, a.btn):hover {
+    border-color: #F7E28B !important;
+    color: #F7E28B !important;
+    background-color: rgba(212, 175, 55, 0.08) !important;
+  }
+  html body :is(.btn, .privacy-button, a.btn):hover::after {
+    animation: taButtonSheen .75s ease-out 1;
+    opacity: 1;
+  }
+}
+html body :is(.btn, .privacy-button, a.btn):focus-visible {
+  outline: 2px solid #E5C158;
+  outline-offset: 3px;
 }
 
 </style>
@@ -1903,9 +2059,8 @@ html body .ta-signature-divider { gap: 0; }
   <section id="founder" aria-labelledby="ta-founder-heading">
     <div class="founder-crest" aria-hidden="true"></div>
     <div class="wrap">
-      <h2 id="ta-founder-heading">Behind the Pursuit</h2>
-      <div class="signature-sheen-wrapper"><img class="founder-signature" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="async"></div>
-      <p class="ta-founder-person-role">Founder, Trinitas Aeterna Trading LLC</p>
+      <h2 id="ta-founder-heading">Meet the Founder</h2>
+      <div class="signature-sheen-wrapper founder-main-sig"><img class="founder-signature" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="async"></div>
       <div id="founder-letter" role="region" aria-labelledby="ta-letter-heading" tabindex="-1">
         <h3 id="ta-letter-heading" class="ta-letter-title">An Enduring Legacy</h3>
         <p class="ta-letter-subtitle">A personal letter to you.</p>
@@ -1940,7 +2095,11 @@ html body .ta-signature-divider { gap: 0; }
         <h2 id="pursuit-heading">The Pursuit</h2>
 
         <figure class="ta-signed-quote" aria-label="Quotation by Christian Alexander">
-        <blockquote class="ta-quote-text"><span class="ta-quote-line">&ldquo;Let me ask you... if you could place one timepiece on your wrist today, which one would it be?&rdquo;</span></blockquote>
+        <blockquote class="ta-quote-text">
+          <span class="ta-quote-line">&ldquo;Let me ask you...</span>
+          <span class="ta-quote-line">If you could place one timepiece on your wrist today,</span>
+          <span class="ta-quote-line">Which one would it be?&rdquo;</span>
+        </blockquote>
         <figcaption><div class="ta-signed-mark">
           <div class="signature-sheen-wrapper"><img class="ta-signature-art" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="sync"></div>
           <div class="ta-signature-divider" aria-hidden="true"><i></i></div>
@@ -2092,12 +2251,12 @@ html body .ta-signature-divider { gap: 0; }
                      placeholder="+1 (555) 000-0000">
             </div>
 <div class="field">
-              <label for="request-location">City / State</label>
+              <label for="request-location">City / State / Country</label>
               <input id="request-location"
                      type="text"
                      name="location"
                      autocomplete="off"
-                     placeholder="E.g., Los Angeles, CA">
+                     placeholder="E.g., Los Angeles, CA / USA">
             </div>
 </div></div>
 <div class="primary-watch">
@@ -2731,7 +2890,7 @@ html body .ta-signature-divider { gap: 0; }
       ['Name','name'],
       ['Email','email'],
       ['Phone / WhatsApp','phone'],
-      ['City / State','location'],
+      ['City / State / Country','location'],
       ['Brand, Model & Reference','watch'],
       ['Preferred Year or Decade','year'],
       ['Preferred Condition','condition'],
