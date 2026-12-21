@@ -2079,6 +2079,130 @@ html body .ta-quote-text p {
   ]
 }
   </script>
+
+<style id="final-24k-overrides">
+/* ============================================================
+   FINAL 24K BULLION GOLD OVERRIDES
+   Highest specificity – forces bright 24K gold + continuous shimmer
+   on every quote and every signature. Nothing else is touched.
+   ============================================================ */
+
+@keyframes bullionSweep {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ---------- ALL QUOTES (Pursuit + Contact + any other) ---------- */
+html body .ta-quote-text,
+html body blockquote.ta-quote-text,
+html body #pursuit .ta-quote-text,
+html body #contact .ta-quote-text,
+html body .contact-quote,
+html body .ta-quote-text .ta-quote-line,
+html body .ta-quote-text span,
+html body .contact-quote .ta-quote-line {
+  background-image: linear-gradient(110deg, #D4AF37 0%, #F7E28B 28%, #FFF7CC 45%, #FFFFFF 50%, #FFF7CC 55%, #F7E28B 72%, #D4AF37 100%) !important;
+  background-size: 250% 100% !important;
+  background-repeat: no-repeat !important;
+  display: inline-block !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  animation: bullionSweep 3.5s linear infinite !important;
+  font-family: "Trinitas Form", Georgia, "Palatino Linotype", Palatino, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Contact quote layout – two centered lines */
+html body #contact .contact-quote,
+html body #contact blockquote.ta-quote-text {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  gap: 0.2em !important;
+  margin: 14px auto 20px !important;
+  max-width: 28em !important;
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem) !important;
+  line-height: 1.4 !important;
+}
+html body #contact .contact-quote .ta-quote-line {
+  display: block !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 480px) {
+  html body #contact .contact-quote .ta-quote-line {
+    white-space: normal !important;
+  }
+}
+
+/* ---------- ALL SIGNATURES (Pursuit + Founder + Contact) ---------- */
+html body .signature-sheen-wrapper {
+  background-image: linear-gradient(110deg, #D4AF37 0%, #F7E28B 28%, #FFF7CC 45%, #FFFFFF 50%, #FFF7CC 55%, #F7E28B 72%, #D4AF37 100%) !important;
+  background-size: 250% 100% !important;
+  background-repeat: no-repeat !important;
+  -webkit-mask-image: url("Signature-Clean.png") !important;
+  mask-image: url("Signature-Clean.png") !important;
+  -webkit-mask-size: contain !important;
+  mask-size: contain !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  animation: bullionSweep 3.5s linear infinite !important;
+  position: relative !important;
+}
+html body .signature-sheen-wrapper > img,
+html body .signature-sheen-wrapper > .founder-signature,
+html body .signature-sheen-wrapper > .ta-signature-art {
+  opacity: 0 !important;
+  filter: none !important;
+  visibility: hidden !important; /* keep layout space, hide original color */
+}
+
+/* Extra bright light-sweep overlay for stronger visible movement on signatures */
+html body .signature-sheen-wrapper::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.65) 50%, transparent 75%) !important;
+  background-size: 250% 100% !important;
+  -webkit-mask: url("Signature-Clean.png") center / contain no-repeat !important;
+  mask: url("Signature-Clean.png") center / contain no-repeat !important;
+  animation: bullionSweep 3.5s linear infinite !important;
+  z-index: 2 !important;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  html body .ta-quote-text,
+  html body blockquote.ta-quote-text,
+  html body #pursuit .ta-quote-text,
+  html body #contact .ta-quote-text,
+  html body .contact-quote,
+  html body .ta-quote-text .ta-quote-line,
+  html body .signature-sheen-wrapper,
+  html body .signature-sheen-wrapper::after {
+    animation: none !important;
+  }
+  html body .ta-quote-text,
+  html body blockquote.ta-quote-text,
+  html body #pursuit .ta-quote-text,
+  html body #contact .ta-quote-text,
+  html body .contact-quote,
+  html body .ta-quote-text .ta-quote-line {
+    background: none !important;
+    -webkit-text-fill-color: #F7E28B !important;
+    color: #F7E28B !important;
+  }
+}
+</style>
+
 </head>
 
 <body>
@@ -2497,9 +2621,10 @@ html body .ta-quote-text p {
 
       <hr class="contact-divider" aria-hidden="true">
 
-      <h2 class="founder-headline">Have a question or just want to talk watches?</h2>
-
-      <p class="card-intro">Reach out anytime. I'm here to help.</p>
+      <blockquote class="ta-quote-text contact-quote" aria-label="Personal note from Christian Alexander">
+        <span class="ta-quote-line">&ldquo;Have a question or just want to talk watches?</span>
+        <span class="ta-quote-line">Reach out anytime. I&rsquo;m here to help.&rdquo;</span>
+      </blockquote>
 
       <div class="actions">
 
