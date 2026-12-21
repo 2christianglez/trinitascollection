@@ -694,7 +694,7 @@ html body .page-subtitle { margin-bottom:8px; }
 html body .pursuit-note,
 html body .page-subtitle { font-size:clamp(.98rem,1.3vw,1.1rem); }
 html body .ta-signed-quote { margin:8px auto 14px; }
-html body #pursuit .ta-signed-quote { margin:8px auto 14px; }
+html body #pursuit .ta-signed-quote { margin:2px auto 12px; }
 html body .ta-signed-quote .ta-quote-text { font-size:clamp(1.1rem,2vw,1.5rem); line-height:1.38; margin-bottom:8px; }
 html body .ta-signed-mark { max-width:380px; }
 html body .ta-signature-art { width:min(300px,78%); margin-bottom:4px; }
@@ -855,7 +855,7 @@ html body #founder #ta-founder-heading,
 html body #founder-letter .ta-letter-title,
 html body #about .ta-founder__heading,
 html body #about .ta-founder__copy h3 { color:var(--gold); text-shadow:0 1px 0 #7A581B,0 2px 3px #0009; }
-html body .founder-signature,html body .ta-signature-art { display:block; width:min(340px,85%); height:auto; margin:8px auto; object-fit:contain; filter:brightness(1.38) saturate(0.78) hue-rotate(-16deg) contrast(1.08) drop-shadow(0 1px 2px #0005); }
+html body .founder-signature,html body .ta-signature-art { display:block; width:min(340px,85%); height:auto; margin:8px auto; object-fit:contain; filter:none; }
 html body #founder { padding:24px 24px 40px; }
 
 html body #founder-letter,html body #founder-letter .ta-letter-body { max-width:800px; }
@@ -890,12 +890,12 @@ html body #about .ta-founder__copy h3,html body #concierge .service-copy h3 { fo
 html body #about .ta-founder__copy,html body #concierge .service-copy { max-width:1000px; margin-inline:auto; text-align:left; }
 html body #about .ta-founder__copy p,html body #concierge .service-copy p { max-width:none; font:400 16px/1.45 var(--body-font); margin:0 0 7px; text-align:left; color:var(--copy); }
 html body .ta-signed-quote .ta-quote-text,html body .ta-signed-mark .ta-signature-caption,html body #founder .ta-founder-person-role,html body #contact .sig-info a,html body .page-subtitle,html body .pursuit-note { color:var(--heading-gold); }
-html body .founder-signature,html body .ta-signature-art { filter:brightness(1.38) saturate(0.78) hue-rotate(-16deg) contrast(1.08) drop-shadow(0 1px 2px #0005); }
+html body .founder-signature,html body .ta-signature-art { filter:none; }
 html body main>section:not(.hero) { justify-content:center; }
 html body main>section:is(#founder,#privacy) { justify-content:flex-start; }
-html body #pursuit { padding-block:24px; }
+html body #pursuit { padding-block:0 24px; padding-top:0; }
 html body #pursuit .ask { margin:0 auto; }
-html body #pursuit .ta-signed-quote { margin:14px auto 18px; }
+html body #pursuit .ta-signed-quote { margin:4px auto 18px; }
 html body #pursuit .ta-quote-text { font-size:24px; line-height:1.4; }
 html body #pursuit .pursuit-note { margin:12px auto; }
 
@@ -950,7 +950,7 @@ html body #about .ta-founder__copy h3 { margin:7px 0 3px; line-height:1.2; }
 
 html body #about .actions { margin:5px auto 0; gap:10px; }
 html body #pursuit { justify-content:center; }
-html body .ta-signature-art,html body .founder-signature { filter:brightness(1.38) saturate(0.78) hue-rotate(-16deg) contrast(1.08) drop-shadow(0 1px 2px #0005); }
+html body .ta-signature-art,html body .founder-signature { filter:none; }
 @media(max-width:768px) {
   html body header nav a,html body header nav a[aria-current] { font-size:13px; min-height:44px; }
   html body #about .ta-founder__copy p { line-height:1.5; margin-bottom:8px; }
@@ -1316,6 +1316,33 @@ html body #founder-letter .ta-letter-body p {text-wrap:pretty;}
 html body .signature-sheen-wrapper {
   position:relative;display:block;width:min(340px,85%);aspect-ratio:1474/340;margin:8px auto;
 }
+
+/* 24K Gold Bullion color applied ONLY to Christian Alexander signature */
+html body .signature-sheen-wrapper {
+  background: linear-gradient(135deg, #F7E28B 0%, #E5C158 45%, #D4AF37 75%, #C59B27 100%);
+  -webkit-mask-image: url("Signature-Clean.png");
+  mask-image: url("Signature-Clean.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+html body .signature-sheen-wrapper > .founder-signature,
+html body .signature-sheen-wrapper > .ta-signature-art {
+  opacity: 0; /* shape is provided by the mask on the wrapper; keeps alt text & layout */
+  filter: none !important;
+}
+/* Keep the continuous shimmer (::after) working on top of the gold fill */
+@supports ((mask-image:url("Signature-Clean.png")) or (-webkit-mask-image:url("Signature-Clean.png"))) {
+  html body .signature-sheen-wrapper.signature-arrival-sheen::after,
+  html body .signature-sheen-wrapper.sweep-active::after {
+    /* already defined earlier; ensure it stays above the gold fill */
+    z-index: 1;
+  }
+}
+
 html body .signature-sheen-wrapper>.founder-signature,
 html body .signature-sheen-wrapper>.ta-signature-art {
   display:block;width:100%;max-width:100%;height:auto;margin:0;object-fit:contain;
@@ -1751,6 +1778,16 @@ html body footer .legal-links span { font-size: 14px; }
 }
 
 /* Desktop scale refinement (PC viewports) */
+
+html body #pursuit { padding-top: 0 !important; margin-top: 0; }
+html body #pursuit .wrap { padding-top: 0; }
+html body #pursuit .ask { margin-top: 0; padding-top: 4px; }
+html body #pursuit #pursuit-heading { margin-top: 0; margin-bottom: 10px; }
+
+
+html body .ta-signature-divider span { display: none !important; width: 0 !important; }
+html body .ta-signature-divider { gap: 0; }
+
 @media (min-width: 1024px) {
   html body main section:not(.hero) { padding-block: 16px 28px; }
   html body #home .logo-sheen-wrapper { width: min(260px, 36vh); width: min(260px, 36svh); }
@@ -1903,10 +1940,10 @@ html body footer .legal-links span { font-size: 14px; }
         <h2 id="pursuit-heading">The Pursuit</h2>
 
         <figure class="ta-signed-quote" aria-label="Quotation by Christian Alexander">
-        <blockquote class="ta-quote-text"><span class="ta-quote-line">&ldquo;What is the one watch you have never stopped thinking about?&rdquo;</span></blockquote>
+        <blockquote class="ta-quote-text"><span class="ta-quote-line">&ldquo;Let me ask you... if you could place one timepiece on your wrist today, which one would it be?&rdquo;</span></blockquote>
         <figcaption><div class="ta-signed-mark">
           <div class="signature-sheen-wrapper"><img class="ta-signature-art" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="sync"></div>
-          <div class="ta-signature-divider" aria-hidden="true"><span></span><i></i><span></span></div>
+          <div class="ta-signature-divider" aria-hidden="true"><i></i></div>
           <p class="ta-signature-caption">FOUNDER</p>
         </div></figcaption>
       </figure>
