@@ -2039,6 +2039,12 @@ html body .ta-quote-text p {
   }
 }
 
+/* WEB-09: only the non-native modal path needs explicit display and stacking. */
+html.js body dialog.privacy-dialog:not([open]) { display:none; }
+html.js body dialog.privacy-dialog[data-policy-fallback][open] {
+  display:block; z-index:2147483647; position:fixed; inset:0;
+}
+html.js body [data-policy-background] { pointer-events:none!important; }
 </style>
   <noscript><style>html body dialog.privacy-dialog{position:static;display:block;width:100%;height:auto;max-height:none;margin:20px auto;overflow:visible}html body dialog.privacy-dialog .privacy-dialog-inner,html body dialog.privacy-dialog .policy-scroll{height:auto;max-height:none;overflow:visible;display:block}html body .modal-close,html body .policy-bottom-actions{display:none!important}</style></noscript>
 
@@ -2463,14 +2469,14 @@ html body .signature-sheen-wrapper::after {
               <label for="request-name">Name</label>
               <input id="request-name"
                      type="text"
-                     name="name"
+                     name="name" maxlength="100"
                      autocomplete="name"
                      placeholder="Full name">
             </div>
 <div class="field">
               <label for="request-email">Email</label>
               <input id="request-email"
-                     name="email"
+                     name="email" maxlength="254"
                      type="email"
                      autocomplete="email"
                      inputmode="email"
@@ -2480,7 +2486,7 @@ html body .signature-sheen-wrapper::after {
 <div class="field">
               <label for="request-phone">Phone / WhatsApp</label>
               <input id="request-phone"
-                     name="phone"
+                     name="phone" maxlength="50"
                      type="tel"
                      autocomplete="tel"
                      placeholder="+1 (555) 000-0000">
@@ -2489,7 +2495,7 @@ html body .signature-sheen-wrapper::after {
               <label for="request-location">City / State / Country</label>
               <input id="request-location"
                      type="text"
-                     name="location"
+                     name="location" maxlength="150"
                      autocomplete="off"
                      placeholder="E.g., Los Angeles, CA / USA">
             </div>
@@ -2500,7 +2506,7 @@ html body .signature-sheen-wrapper::after {
               <label for="request-watch">Brand, Model &amp; Reference</label>
               <input id="request-watch"
                      type="text"
-                     name="watch"
+                     name="watch" maxlength="250"
                      placeholder="e.g., Omega Speedmaster Moonwatch" aria-describedby="watch-reference-example">
               <small id="watch-reference-example" class="reference-example">Reference, if known: 310.30.42.50.01.002</small>
             </div>
@@ -2519,7 +2525,7 @@ html body .signature-sheen-wrapper::after {
                 <label for="request-year">Preferred Year or Decade</label>
                 <input id="request-year"
                        type="text"
-                       name="year"
+                       name="year" maxlength="100"
                        placeholder="Any year or decade">
               </div>
 
@@ -2552,7 +2558,7 @@ html body .signature-sheen-wrapper::after {
                 <label for="request-budget">Preferred Price Range (USD)</label>
                 <input id="request-budget"
                        type="text"
-                       name="budget"
+                       name="budget" maxlength="100"
                        placeholder="Open or preferred range">
               </div>
 
@@ -2572,7 +2578,7 @@ html body .signature-sheen-wrapper::after {
                 <label for="request-notes">Additional Preferences</label>
 
                 <textarea id="request-notes"
-                          name="notes"
+                          name="notes" maxlength="1000"
                           placeholder="Dial color, bracelet or strap, service history, a special occasion, or anything else you would like me to know."></textarea>
               </div>
 
@@ -2580,7 +2586,7 @@ html body .signature-sheen-wrapper::after {
           </details>
 
           <p class="form-alert" id="request-form-alert" role="alert" hidden></p>
-          <p class="form-intro inquiry-notice">Choose how you would like to contact me. Nothing is sent until you send your inquiry through your chosen application. This website does not store your form entries in a database.</p>
+          <p class="form-intro inquiry-notice">Choose how you would like to contact me. Your inquiry is prepared within your browser. Your selected communication application may process the prepared information when opened. Your inquiry is not delivered to Trinitas Aeterna Trading LLC until you send it. This website does not store your form entries in a database.</p>
           <div class="actions">
             <button class="btn" type="button" id="request-text">Send by Text</button>
             <button class="btn" type="submit">Send by Email</button>
@@ -2589,9 +2595,10 @@ html body .signature-sheen-wrapper::after {
 
           <div class="email-fallback" id="form-email-fallback" hidden>
 
-            <p>Choose your email application or copy your private inquiry. Nothing is sent until you send it yourself.</p>
+            <p data-preview-intro>Choose your email application or copy your private inquiry. Your inquiry is not delivered until you send it yourself.</p>
+            <p data-length-notice role="status" hidden></p>
 
-            <p>To: Christian@TrinitasCollection.com</p>
+            <p data-preview-recipient>To: Christian@TrinitasCollection.com</p>
 
             <div class="actions">
 
@@ -2611,7 +2618,8 @@ html body .signature-sheen-wrapper::after {
 
             </div>
 
-            <textarea readonly rows="3" aria-label="Copy your inquiry" hidden></textarea>
+            <textarea readonly rows="3" data-inquiry-text aria-label="Copy your inquiry" hidden></textarea>
+            <textarea readonly rows="1" data-address-text aria-label="Copy email address" hidden></textarea>
 
             <p class="copy-status" role="status" aria-live="polite"></p>
 
@@ -2621,7 +2629,7 @@ html body .signature-sheen-wrapper::after {
 
         <p class="form-note" id="request-form-unavailable" role="status">If the request form is unavailable, you can email <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a> directly.</p>
 
-        <p class="form-note">For your security, please do not include banking details, passwords, or identification documents.</p>
+        <p class="form-note">For your security, please do not include banking details, passwords, or identification documents. Read our <a href="#privacy-dialog" data-open-policy="privacy-dialog" aria-haspopup="dialog" aria-controls="privacy-dialog" style="text-decoration:underline;color:inherit">Privacy Policy</a>.</p>
 
       </form>
 
@@ -2654,6 +2662,8 @@ html body .signature-sheen-wrapper::after {
         <span class="ta-quote-line">Reach out anytime. I&rsquo;m here to help.&rdquo;</span>
       </blockquote>
 
+      <p class="card-intro">Private appointments only. No public retail showroom.</p>
+
       <div class="actions">
 
         <a class="btn" id="contact-text" href="sms:+13106003351?body=Hello%20Christian%2C%20I%20would%20like%20to%20discuss%20a%20timepiece%20I%20have%20in%20mind.">Text</a>
@@ -2685,9 +2695,10 @@ html body .signature-sheen-wrapper::after {
 
     <div class="email-fallback" id="card-email-fallback" hidden>
 
-      <p>Choose your email application or copy your private inquiry. Nothing is sent until you send it yourself.</p>
+      <p data-preview-intro>Choose your email application or copy your private inquiry. Your inquiry is not delivered until you send it yourself.</p>
+            <p data-length-notice role="status" hidden></p>
 
-      <p>To: Christian@TrinitasCollection.com</p>
+      <p data-preview-recipient>To: Christian@TrinitasCollection.com</p>
 
       <div class="actions">
 
@@ -2707,7 +2718,8 @@ html body .signature-sheen-wrapper::after {
 
       </div>
 
-      <textarea readonly rows="3" aria-label="Copy your inquiry" hidden></textarea>
+      <textarea readonly rows="3" data-inquiry-text aria-label="Copy your inquiry" hidden></textarea>
+            <textarea readonly rows="1" data-address-text aria-label="Copy email address" hidden></textarea>
 
       <p class="copy-status" role="status" aria-live="polite"></p>
 
@@ -2724,22 +2736,23 @@ html body .signature-sheen-wrapper::after {
 <div class="policy-header">
 <div class="policy-title-block"><h2 id="privacy-title">Privacy Policy</h2>
 <p class="meta"><strong><span class="inline-gold">Trinitas Aeterna Trading LLC</span></strong></p>
-<p class="meta"><strong>Effective Date: <time datetime="2026-12-16">December 16, 2026</time></strong></p>
+<p class="meta"><strong>Effective Date: <time datetime="2027-01-01">January 1, 2027</time></strong></p>
 </div>
 <button class="modal-close" type="button" data-close-policy aria-label="Close Privacy Policy">Close</button>
 </div>
 <div class="policy-scroll" tabindex="0" role="region" aria-label="Privacy Policy document">
 <div class="policy-reading">
-<div class="wire"><h3>Wire Transfer Safety</h3><p>Official wire transfer instructions for direct transactions with Trinitas Aeterna Trading LLC are issued exclusively by Christian Alexander, acting on behalf of the company. Send direct payments only to the designated business bank account held in the name of Trinitas Aeterna Trading LLC. Never send funds to an individual or a third party.</p><p>Before transferring funds, clients must verbally verify all payment instructions by calling the official business telephone number at <a href="tel:+13106003351">(310) 600-3351</a>, as published on TrinitasCollection.com.</p><p>Never rely solely on payment instructions received through email, text message, or WhatsApp. If payment details appear different or unexpected, do not transfer funds until the instructions have been independently verified.</p><p>Always obtain the verification telephone number directly from TrinitasCollection.com, rather than relying on a telephone number provided in a payment message. If you suspect a fraudulent transfer, contact your bank immediately and notify Trinitas Aeterna Trading LLC without delay.</p></div>
+<div class="wire"><h3>Wire Transfer Safety</h3><p>Official wire transfer instructions for direct transactions with Trinitas Aeterna Trading LLC are issued exclusively by Trinitas Aeterna Trading LLC through its authorized representatives. Send direct payments only to the designated business bank account held in the name of Trinitas Aeterna Trading LLC. Never send funds to an individual or a third party.</p><p>Before transferring funds, clients must verbally verify all payment instructions by calling the official business telephone number at <a href="tel:+13106003351">(310) 600-3351</a>, as published on TrinitasCollection.com.</p><p>Never rely solely on payment instructions received through email, text message, or WhatsApp. If payment details appear different or unexpected, do not transfer funds until the instructions have been independently verified.</p><p>Always obtain the verification telephone number directly from TrinitasCollection.com, rather than relying on a telephone number provided in a payment message. If you suspect a fraudulent transfer, contact your bank immediately and notify Trinitas Aeterna Trading LLC without delay.</p></div>
 <h3>1. Purpose and Scope</h3>
 <p>TrinitasCollection.com is owned and operated by Trinitas Aeterna Trading LLC, a Texas limited liability company. All business, transactions, and client communications are conducted solely under Trinitas Aeterna Trading LLC.</p>
 <p>TrinitasCollection.com is an informational website dedicated to private timepiece sourcing and acquisitions. In this Privacy Policy, "we," "us," and "our" refer to Trinitas Aeterna Trading LLC.</p>
 <p>The website does not offer customer account registration, shopping carts, or direct online checkout.</p>
+<p>Trinitas Aeterna Trading LLC operates exclusively by private appointment and does not maintain a public retail showroom.</p>
 <p>This Privacy Policy explains how information received through our website, direct communications, and business transactions is collected, used, maintained, and protected.</p>
 <h3>2. Information We May Receive</h3>
 <h4 class="policy-subheading">A. Information You Provide</h4>
 <p>When you contact us or engage in a transaction, we may receive information including:</p>
-<ul><li>Your name, email address, telephone number, and messaging details.</li><li>Timepiece preferences, reference numbers, photographs, serial numbers, intended investment level, and related correspondence.</li><li>Transaction records, invoices, payment confirmations, shipping addresses, and delivery information.</li><li>Identification information when reasonably necessary for transaction verification, fraud prevention, or applicable legal requirements.</li></ul>
+<ul><li>Your name, email address, telephone number, city, state, country, and messaging details.</li><li>Timepiece preferences, including brand, model, reference number, preferred year, condition, box and papers, price range, and timeline, along with photographs, serial numbers, and related correspondence.</li><li>Transaction records, invoices, payment confirmations, shipping addresses, and delivery information.</li><li>Identification information when reasonably necessary for transaction verification, fraud prevention, or applicable legal requirements.</li></ul>
 <p>All fields within our website inquiry form are optional.</p>
 <h4 class="policy-subheading">B. Website Inquiry Form</h4>
 <p>Our inquiry form prepares a message within your browser. The information entered is not submitted to or stored in a website database.</p>
@@ -2754,17 +2767,21 @@ html body .signature-sheen-wrapper::after {
 <p>Our website hosting, domain registration, and internet infrastructure providers may process limited technical information necessary for website delivery, security, and operational maintenance, in accordance with their respective privacy practices.</p>
 <p>External websites and communication services accessed through links on this website may use their own cookies and tracking technologies, governed by their respective privacy policies.</p>
 <p>Should Trinitas Aeterna Trading LLC introduce non-essential tracking technologies in the future, this Privacy Policy will be updated and applicable consent and privacy controls implemented before those technologies are activated.</p>
+<p><strong>Do Not Track.</strong> We do not track visitors over time or across third-party websites, so our website does not respond differently to Do Not Track signals. We do not authorize third parties to conduct such tracking through our website.</p>
 <h3>3. How We Use Information</h3>
 <p>Information may be used for legitimate business purposes, including:</p>
 <ul><li>Responding to inquiries and providing private consultations.</li><li>Researching, sourcing, evaluating, authenticating, purchasing, and selling timepieces.</li><li>Communicating acquisition opportunities and transaction details.</li><li>Arranging shipping, insurance, and fulfillment.</li><li>Processing and verifying payments.</li><li>Maintaining business, accounting, and tax records.</li><li>Preventing fraud and resolving disputes.</li><li>Complying with applicable legal obligations.</li></ul>
 <h4 class="policy-subheading">Our No Sale Commitment</h4>
 <p>Trinitas Aeterna Trading LLC does not sell, rent, or license personal information to advertisers, data brokers, or other parties for their independent commercial use.</p>
 <p>We do not operate a business model based on monetizing personal information.</p>
+<p>We do not send promotional emails or marketing text messages. Our communications are limited to responding to inquiries, providing requested services, managing transactions and fulfilling applicable legal obligations.</p>
 <h3>4. Third Party Services and Transactions</h3>
 <p>We may disclose information reasonably necessary to provide requested services, complete transactions, protect our business, or comply with applicable law.</p>
 <p>Depending on the circumstances, recipients may include:</p>
 <ul><li>Independent authentication providers.</li><li>Financial institutions.</li><li>Shipping carriers and transit insurance providers.</li><li>Independent online marketplaces.</li><li>Website hosting and communication providers.</li><li>Accounting and legal professionals.</li><li>Governmental or regulatory authorities, when appropriate.</li></ul>
 <p>Information disclosed for these operational purposes is distinct from selling personal information.</p>
+<p>If our business or its assets are merged, sold, or transferred, client information may pass to the successor as part of that transaction, subject to applicable privacy laws, confidentiality obligations, and this Privacy Policy.</p>
+<p>We do not share mobile numbers or text messaging consent with third parties or affiliates for their marketing or promotional purposes.</p>
 <p>Independent service providers may maintain their own privacy policies, security practices, and information retention procedures.</p>
 <h3>5. Payment Information and Financial Transactions</h3>
 <p>Payments for direct client acquisitions are arranged through wire transfers. Transactions conducted through independent online marketplaces may be subject to those platforms' respective payment procedures.</p>
@@ -2778,9 +2795,12 @@ html body .signature-sheen-wrapper::after {
 <p>Information is retained only for as long as reasonably necessary for legitimate business purposes, transaction documentation, accounting and tax requirements, fraud prevention, dispute resolution, and applicable legal obligations.</p>
 <p>Identity verification documents, when collected, are retained only for as long as reasonably necessary for their intended purpose or as required by law.</p>
 <p>Information that is no longer reasonably necessary and is not subject to applicable retention requirements will be securely disposed of in accordance with our retention practices.</p>
-<h3>7. Privacy Inquiries and Policy Updates</h3>
-<p>You may contact Trinitas Aeterna Trading LLC with privacy questions or requests concerning personal information handled directly by our company, including requests for access, correction, or deletion.</p>
-<p>Requests will be reviewed and addressed in accordance with applicable law, subject to appropriate identity verification and legitimate information retention requirements.</p><p><strong>Christian Alexander</strong><br>Founder, Trinitas Aeterna Trading LLC</p><p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br><strong>Telephone:</strong> <a href="tel:+13106003351">(310) 600-3351</a><br><strong>Website:</strong> <a href="https://trinitascollection.com">https://trinitascollection.com</a></p><p>This Privacy Policy may be updated to reflect changes in our business practices, website operations, or applicable legal requirements. Any revised version will be published with an updated effective date.</p><p>Nothing in this Privacy Policy is intended to waive or limit any rights or remedies that cannot lawfully be waived or limited.</p>
+<h3>7. Children's Privacy</h3>
+<p>Our acquisition services are intended for adults aged 18 or older. Individuals under 18 should not independently submit acquisition inquiries or personal information through this website. This website is not directed to children under 13, and we do not knowingly collect their personal information.</p>
+<p>If we learn that we have received personal information from a child under 13, we will discontinue its use and securely delete it unless retention is required by applicable law. If we become aware that we have received personal information from a minor aged 13 through 17, we will restrict further processing and handle it in accordance with applicable law. Parents or legal guardians may contact us using the details below concerning a minor's personal information, including requests for deletion.</p>
+<h3>8. Privacy Inquiries and Policy Updates</h3>
+<p>You may contact Trinitas Aeterna Trading LLC with privacy questions or requests concerning personal information handled directly by our company, including requests for access, correction, or deletion. To make a request, email us with the subject line "Privacy Rights Request" or call us.</p>
+<p>Requests will be reviewed and addressed in accordance with applicable law, subject to appropriate identity verification and legitimate information retention requirements.</p><p><strong>Trinitas Aeterna Trading LLC</strong></p><p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br><strong>Telephone:</strong> <a href="tel:+13106003351">(310) 600-3351</a><br><strong>Website:</strong> <a href="https://trinitascollection.com">https://trinitascollection.com</a></p><p>We may update this Privacy Policy from time to time to reflect changes in our business practices, website operations, or applicable legal requirements. Revised versions will be published on this website with an updated effective date.</p><p>If we make material changes to how we collect, use, disclose, or protect personal information, we will provide prominent notice on our website before those changes take effect, unless otherwise required by applicable law. We encourage visitors to review this Privacy Policy periodically.</p><p>Nothing in this Privacy Policy is intended to waive or limit any rights or remedies that cannot lawfully be waived or limited.</p>
 
 <div class="policy-bottom-actions"><button class="btn" type="button" data-close-policy aria-label="Close Privacy Policy">Close</button></div>
 </div></div></div></dialog>
@@ -2788,7 +2808,7 @@ html body .signature-sheen-wrapper::after {
 <div class="policy-header">
 <div class="policy-title-block"><h2 id="terms-title">Terms of Use</h2>
 <p class="meta"><strong><span class="inline-gold">Trinitas Aeterna Trading LLC</span></strong></p>
-<p class="meta"><strong>Effective Date: <time datetime="2026-12-16">December 16, 2026</time></strong></p>
+<p class="meta"><strong>Effective Date: <time datetime="2027-01-01">January 1, 2027</time></strong></p>
 </div>
 <button class="modal-close" type="button" data-close-policy aria-label="Close Terms of Use">Close</button>
 </div>
@@ -2798,16 +2818,21 @@ html body .signature-sheen-wrapper::after {
 <p>TrinitasCollection.com is owned and operated by Trinitas Aeterna Trading LLC, a Texas limited liability company. All business, transactions, and client communications are conducted solely under Trinitas Aeterna Trading LLC.</p>
 <p>TrinitasCollection.com (the "Website") is an informational website dedicated to private timepiece sourcing and acquisitions. In these Terms of Use, "we," "us," and "our" refer to Trinitas Aeterna Trading LLC.</p>
 <p>These Terms of Use govern the use of the Website and should be read alongside our <a href="#privacy-dialog" data-open-policy="privacy-dialog">Privacy Policy</a>.</p>
+<p>Trinitas Aeterna Trading LLC operates exclusively by private appointment and does not maintain a public retail showroom.</p>
 <h3>2. Inquiries and Acquisition Terms</h3>
-<p>Information presented on this Website is provided for general informational purposes. Illustrative timepiece references and intended investment levels do not constitute offers, guarantees of availability, or commitments regarding pricing.</p>
+<p>Information presented on this Website is provided for general informational purposes. Illustrative timepiece references and acquisition budgets do not constitute offers, guarantees of availability, or commitments regarding pricing.</p>
 <p>Submitting an inquiry does not create a purchase obligation or require any financial commitment.</p>
-<p>Direct acquisitions are subject to separately documented terms, including pricing, applicable fees, condition disclosures, payment arrangements, and delivery provisions, reviewed and approved before any financial commitment is made.</p>
-<p>Official wire transfer instructions for direct transactions with Trinitas Aeterna Trading LLC are issued exclusively by Christian Alexander, acting on behalf of the company. Send direct payments only to the designated business bank account held in the name of Trinitas Aeterna Trading LLC. Never send funds to an individual or a third party.</p>
+<p>You must be at least 18 years of age and have the legal capacity to enter into a binding agreement to submit an acquisition inquiry or engage in a transaction with Trinitas Aeterna Trading LLC.</p>
+<p>For direct client acquisitions, Trinitas Aeterna Trading LLC independently sources and acquires the requested timepiece, receives it for verification, and arranges delivery to the client in accordance with separately agreed acquisition terms. The total acquisition price, applicable fees, taxes, and delivery arrangements are disclosed for client review and approval before any financial commitment is made.</p>
+<p>Each direct acquisition is subject to separately documented terms addressing, as applicable, the timepiece, authenticity, condition, pricing, taxes and fees, payment arrangements, warranty coverage, delivery, transit insurance, cancellation, and returns. These terms are reviewed and approved before any financial commitment is made.</p>
+<p>Unless otherwise expressly provided in a separately agreed written acquisition agreement or required by applicable law, direct timepiece acquisitions are final sale once delivered and accepted. Returns, exchanges, or refunds for a change of mind are not accepted. Nothing in this policy limits mandatory consumer rights or remedies, including applicable warranty rights. Transactions conducted through independent marketplaces remain subject to their applicable terms and protections.</p>
+<p>For direct timepiece acquisitions, anticipated dispatch and insured delivery arrangements will be confirmed in writing before any financial commitment is made. If we cannot dispatch within the agreed timeframe, we will promptly notify the client and obtain consent to a revised shipping schedule or provide a full refund for unshipped merchandise in accordance with applicable law. Nothing in this provision limits mandatory consumer rights or remedies.</p>
+<p>Official wire transfer instructions for direct transactions with Trinitas Aeterna Trading LLC are issued exclusively by Trinitas Aeterna Trading LLC through its authorized representatives. Send direct payments only to the designated business bank account held in the name of Trinitas Aeterna Trading LLC. Never send funds to an individual or a third party.</p>
 <p>Before transferring funds, clients must verbally verify all payment instructions by calling the official business telephone number at <a href="tel:+13106003351">(310) 600-3351</a>, as published on TrinitasCollection.com. Obtain the number directly from the website. If you receive new or changed payment instructions by email, text message, or WhatsApp, do not transfer funds until you have independently verified the instructions by phone. If you suspect a fraudulent transfer, contact your bank immediately and notify Trinitas Aeterna Trading LLC without delay.</p>
-<p>Transactions conducted through independent marketplaces may also be subject to their applicable terms and policies.</p>
+<p>Transactions conducted through independent marketplaces may also be subject to their applicable terms and policies. Marketplace protections that apply to our sourcing purchases do not automatically apply to your separate transaction with Trinitas Aeterna Trading LLC.</p>
 <h3>3. Professional Scope</h3>
 <p>Trinitas Aeterna Trading LLC is an independent watch sourcing and acquisition company.</p>
-<p>References to intended investment levels relate to personal acquisition planning and do not constitute financial or investment advice. We do not provide financial, investment, tax, or legal advice, nor do we guarantee the future value or appreciation of any timepiece.</p>
+<p>References to acquisition budgets relate to personal acquisition planning and do not constitute financial or investment advice. We do not provide financial, investment, tax, or legal advice, nor do we guarantee the future value or appreciation of any timepiece.</p>
 <h3>4. Intellectual Property and Brand Identity</h3>
 <p>The original written works, company branding, logos, signature graphics, and other proprietary materials presented on this Website are protected by applicable intellectual property laws.</p>
 <p>These materials, including <em>An Enduring Legacy</em>, <em>Beyond the Timepiece</em>, and <em>The Trinitas Creed</em>, may not be reproduced, distributed, or commercially exploited without prior written permission from the applicable rights holder, except as permitted by law.</p>
@@ -2825,7 +2850,7 @@ html body .signature-sheen-wrapper::after {
 <p>Nothing in these Terms excludes or limits obligations arising from separately agreed acquisition terms or any consumer rights, remedies, or liabilities that cannot lawfully be excluded or limited.</p>
 <h3>8. Contact and Updates</h3>
 <p>These Terms of Use may be updated from time to time to reflect changes in our business practices, Website operations, or applicable legal requirements. Updates take effect upon publication with a revised effective date and do not modify previously agreed acquisition terms.</p>
-<p>Questions may be directed to:</p><p><strong>Christian Alexander</strong><br>Founder, Trinitas Aeterna Trading LLC</p><p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br><strong>Telephone:</strong> <a href="tel:+13106003351">(310) 600-3351</a><br><strong>Website:</strong> <a href="https://trinitascollection.com">https://trinitascollection.com</a></p>
+<p>Questions may be directed to:</p><p><strong>Trinitas Aeterna Trading LLC</strong></p><p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br><strong>Telephone:</strong> <a href="tel:+13106003351">(310) 600-3351</a><br><strong>Website:</strong> <a href="https://trinitascollection.com">https://trinitascollection.com</a></p>
 
 <div class="policy-bottom-actions"><button class="btn" type="button" data-close-policy aria-label="Close Terms of Use">Close</button></div>
 </div></div></div></dialog>
@@ -2853,7 +2878,7 @@ html body .signature-sheen-wrapper::after {
     try { element.focus({preventScroll:true}); } catch (_) { element.focus(); }
   };
   const syncModalState = () => {
-    root.classList.toggle('modal-open', Boolean(document.getElementById('privacy-dialog')?.open || document.getElementById('terms-dialog')?.open));
+    root.classList.toggle('modal-open', Boolean(document.querySelector('dialog.privacy-dialog[open]')));
     refreshSignatures();
   };
   const focusActiveView = () => {
@@ -3020,78 +3045,127 @@ html body .signature-sheen-wrapper::after {
   document.getElementById('year').textContent=
     String(new Date().getFullYear());
 
-  /* Legal documents: shared accessible dialog controls. */
+  /* Legal documents: native modal or accessible full-viewport fallback. */
   const policies = [...document.querySelectorAll('dialog.privacy-dialog')];
+  const policyIsOpen = d => Boolean(d && d.hasAttribute('open'));
   let legalOpener = null;
   let legalOrigin = null;
-  let switchingPolicy = false;
-  function closePolicy(d) {
-    if (!d.open) return;
-    if (typeof d.close === 'function') d.close(); else d.removeAttribute('open');
+  let activePolicy = null;
+  const policyScroll = new Map();
+  const backgroundState = new Map();
+  function lockPolicyBackground() {
+    for (const el of document.body.children) {
+      if (policies.includes(el) || ['SCRIPT','STYLE','NOSCRIPT','LINK','TEMPLATE'].includes(el.tagName)) continue;
+      if (backgroundState.has(el)) continue;
+      backgroundState.set(el, {inert:el.getAttribute('inert'), hidden:el.getAttribute('aria-hidden'), marker:el.getAttribute('data-policy-background')});
+      el.setAttribute('inert','');
+      el.setAttribute('aria-hidden','true');
+      el.setAttribute('data-policy-background','');
+    }
+  }
+  function unlockPolicyBackground() {
+    for (const [el,state] of backgroundState) {
+      for (const [name,value] of [['inert',state.inert],['aria-hidden',state.hidden],['data-policy-background',state.marker]]) {
+        if (value===null) el.removeAttribute(name); else el.setAttribute(name,value);
+      }
+    }
+    backgroundState.clear();
+  }
+  function finishPolicyClose(d) {
+    if (activePolicy!==d || policyIsOpen(d)) return;
+    activePolicy=null;
+    unlockPolicyBackground();
     syncModalState();
+    if (['#privacy','#privacy-dialog','#terms-dialog'].includes(location.hash)) {
+      try { history.replaceState(history.state, '', '#' + (root.dataset.view || 'home')); synchronizedHash = location.hash; } catch (_) {}
+    }
+    const opener=legalOpener, origin=legalOrigin;
+    legalOpener=null;
+    legalOrigin=null;
+    policyScroll.clear();
+    if (opener && opener.isConnected && opener.getClientRects().length) focusQuietly(opener);
+    else focusActiveView();
+    if (origin && origin.view === root.dataset.view) {
+      window.scrollTo({top:origin.y,left:origin.x,behavior:'instant'});
+    }
+  }
+  function closePolicy(d, switching=false) {
+    if (!policyIsOpen(d)) return;
+    if (d.hasAttribute('data-policy-fallback')) {
+      d.removeAttribute('open');
+    } else if (typeof d.close==='function') {
+      d.close();
+    } else d.removeAttribute('open');
+    d.removeAttribute('aria-modal');
+    d.removeAttribute('data-policy-fallback');
+    if (!switching) finishPolicyClose(d);
   }
   function openPolicy(id, trigger) {
-    const d = document.getElementById(id);
-    if (!d) return;
-    if (!policies.some(p => p.open)) {
-      legalOpener = trigger;
-      legalOrigin = {view:root.dataset.view, x:window.scrollX, y:window.scrollY};
+    const d=document.getElementById(id);
+    if (!d || !policies.includes(d) || (activePolicy===d && policyIsOpen(d))) return;
+    if (!activePolicy) {
+      legalOpener=trigger || document.activeElement;
+      legalOrigin={view:root.dataset.view,x:window.scrollX,y:window.scrollY};
+      policyScroll.clear();
+    } else {
+      const previous=activePolicy;
+      policyScroll.set(previous,previous.querySelector('.policy-scroll').scrollTop);
+      activePolicy=null;
+      closePolicy(previous,true);
     }
-    switchingPolicy = true;
-    policies.filter(p => p !== d && p.open).forEach(closePolicy);
-    if (!d.open) {
-      if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open','');
+    activePolicy=d;
+    unlockPolicyBackground();
+    d.setAttribute('role','dialog');
+    d.setAttribute('aria-modal','true');
+    let native=false;
+    if (typeof d.showModal==='function' && typeof d.close==='function') {
+      try {d.showModal(); native=policyIsOpen(d);} catch (_) {}
     }
-    d.querySelector('.policy-scroll').scrollTop = 0;
+    if (!native) {
+      d.setAttribute('data-policy-fallback','');
+      d.setAttribute('open','');
+    }
     syncModalState();
     focusQuietly(d.querySelector('[data-close-policy]'));
-    switchingPolicy = false;
+    d.querySelector('.policy-scroll').scrollTop=policyScroll.get(d)||0;
+    if (!native) lockPolicyBackground();
   }
-  document.querySelectorAll('[data-open-policy]').forEach(trigger => trigger.addEventListener('click', e => {
+  document.querySelectorAll('[data-open-policy]').forEach(trigger=>trigger.addEventListener('click',e=>{
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    openPolicy(trigger.dataset.openPolicy, trigger);
+    openPolicy(trigger.dataset.openPolicy,trigger);
   }));
-  policies.forEach(d => {
-    d.querySelectorAll('[data-close-policy]').forEach(button => button.addEventListener('click', () => closePolicy(d)));
-    d.addEventListener('cancel', e => {e.preventDefault(); closePolicy(d);});
-    d.addEventListener('keydown', e => {
-      if (e.key !== 'Tab' || !d.open) return;
-      const items = [...d.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')]
-        .filter(el => el.getClientRects().length);
-      if (!items.length) return;
-      const first = items[0], last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        focusQuietly(last);
-        last.scrollIntoView({block:'nearest', behavior:'auto'});
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        focusQuietly(first);
-        first.scrollIntoView({block:'nearest', behavior:'auto'});
-      }
-    });
-    d.addEventListener('close', () => {
-      syncModalState();
-      if (switchingPolicy || policies.some(p => p.open)) return;
-      if (['#privacy','#privacy-dialog','#terms-dialog'].includes(location.hash)) {
-        try { history.replaceState(history.state, '', '#' + (root.dataset.view || 'home')); synchronizedHash = location.hash; } catch (_) {}
-      }
-      if (legalOpener?.isConnected && legalOpener.getClientRects().length) focusQuietly(legalOpener);
-      else focusActiveView();
-      if (legalOrigin && legalOrigin.view === root.dataset.view) {
-        window.scrollTo({top:legalOrigin.y,left:legalOrigin.x,behavior:'instant'});
-      }
-      legalOrigin = null;
-    });
-
+  policies.forEach(d=>{
+    d.querySelectorAll('[data-close-policy]').forEach(button=>button.addEventListener('click',()=>closePolicy(d)));
+    d.addEventListener('cancel',e=>{e.preventDefault();closePolicy(d);});
+    // Native close events can arrive after a switch or re-open; ignore stale events.
+    d.addEventListener('close',()=>finishPolicyClose(d));
   });
-  const syncPolicyHash = () => {
-    const hash = location.hash.slice(1);
-    const id = hash === 'privacy' ? 'privacy-dialog' : hash;
-    if (['privacy-dialog','terms-dialog'].includes(id)) {
-      if (!document.getElementById(id).open) openPolicy(id, null);
-    } else policies.forEach(closePolicy);
+  document.addEventListener('focusin',e=>{
+    if (activePolicy && activePolicy.hasAttribute('data-policy-fallback') && !activePolicy.contains(e.target)) {
+      focusQuietly(activePolicy.querySelector('[data-close-policy]'));
+    }
+  });
+  document.addEventListener('keydown',e=>{
+    const d=activePolicy;
+    if (!policyIsOpen(d)) return;
+    if (e.key==='Escape') {e.preventDefault();closePolicy(d);return;}
+    if (e.key!=='Tab') return;
+    const items=[...d.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')]
+      .filter(el=>el.getClientRects().length);
+    if (!items.length) return;
+    const first=items[0],last=items[items.length-1],focused=document.activeElement;
+    if (!items.includes(focused) || (e.shiftKey && focused===first) || (!e.shiftKey && focused===last)) {
+      e.preventDefault();
+      const next=e.shiftKey?last:first;
+      focusQuietly(next);
+      next.scrollIntoView({block:'nearest',behavior:'auto'});
+    }
+  });
+  const syncPolicyHash=()=>{
+    const hash=location.hash.slice(1),id=hash==='privacy'?'privacy-dialog':hash;
+    if (['privacy-dialog','terms-dialog'].includes(id)) openPolicy(id,null);
+    else if (activePolicy) closePolicy(activePolicy);
   };
   // One history handler coordinates active page and legal overlays.
   // A history traversal may fire popstate and hashchange for the same URL.
@@ -3113,10 +3187,37 @@ html body .signature-sheen-wrapper::after {
   const field=name=>
     String(new FormData(form).get(name)||'').trim();
 
-  form.addEventListener('input',()=>{
-    if(!document.getElementById('form-email-fallback').contains(document.activeElement))
-      document.getElementById('form-email-fallback').hidden=true;
-  });
+  // WEB-07: version and request identity are scoped to each independent preview.
+  const previewState=new WeakMap();
+  function stateFor(panel) {
+    if (!previewState.has(panel)) previewState.set(panel,{inquiryVersion:0,clipboardRequestId:0});
+    return previewState.get(panel);
+  }
+  function invalidatePreview(panel) {
+    const state=stateFor(panel);
+    state.inquiryVersion++;
+    state.clipboardRequestId++;
+  }
+  const formPanel=document.getElementById('form-email-fallback');
+  function resetPreview(panel) {
+    invalidatePreview(panel);
+    panel.hidden=true;
+    delete panel.dataset.message;
+    panel.querySelector('[data-inquiry-text]').value='';
+    panel.querySelector('[data-inquiry-text]').hidden=true;
+    panel.querySelector('[data-address-text]').value='';
+    panel.querySelector('[data-address-text]').hidden=true;
+    panel.querySelector('.copy-status').textContent='';
+    panel.querySelector('[data-length-notice]').hidden=true;
+    panel.querySelector('[data-native]').href='mailto:'+EMAIL;
+    panel.querySelector('[data-gmail]').href='https://mail.google.com/';
+  }
+  function onInquiryEdit(e) {
+    if (!formPanel.contains(e.target)) resetPreview(formPanel);
+  }
+  form.addEventListener('input',onInquiryEdit);
+  form.addEventListener('change',onInquiryEdit);
+  form.addEventListener('reset',()=>resetPreview(formPanel));
 
   /* Omit every blank field from generated messages */
 
@@ -3191,79 +3292,91 @@ html body .signature-sheen-wrapper::after {
 
   });
 
-  /* Email preparation */
-
+  /* WEB-08: conservative limits on the full encoded URL, not field lengths.
+     A long or unencodable message stays intact in a selectable local preview.
+     These are operational guardrails, not universal browser limits. */
+  const URL_LIMITS=Object.freeze({native:1800,gmail:1800,text:1800,whatsapp:2000});
+  const safeURL=(build,limit)=>{
+    try {const url=build();return url.length<=limit?url:null;} catch (_) {return null;}
+  };
   const mailto=(subject,body)=>
     `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const gmail=(subject,body)=>'https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:EMAIL,su:subject,body});
+  const isApple=()=>/iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  const smsURL=body=>`sms:+${PHONE}${isApple()?'&':'?'}body=${encodeURIComponent(body)}`;
+  const whatsappURL=body=>`https://wa.me/${PHONE}?text=${encodeURIComponent(body)}`;
 
-  function prepareEmail(panel,subject,body) {
-
+  function preparePreview(panel,body,method,subject='Private Watch Consultation') {
+    invalidatePreview(panel);
     panel.dataset.message=body;
-
-    panel.querySelector('[data-native]').href=
-      mailto(subject,body);
-
-    panel.querySelector('[data-gmail]').href=
-      'https://mail.google.com/mail/?'+
-      new URLSearchParams({
-        view:'cm',
-        fs:'1',
-        to:EMAIL,
-        su:subject,
-        body
-      });
-
-    const area=panel.querySelector('textarea');
-    area.value=body;
-    area.hidden=true;
-
+    const native=panel.querySelector('[data-native]'),google=panel.querySelector('[data-gmail]');
+    const recipient=panel.querySelector('[data-preview-recipient]'),address=panel.querySelector('[data-copy="address"]');
+    const area=panel.querySelector('[data-inquiry-text]'),notice=panel.querySelector('[data-length-notice]');
+    panel.querySelector('[data-address-text]').value='';
+    panel.querySelector('[data-address-text]').hidden=true;
+    const intro=panel.querySelector('[data-preview-intro]');
     panel.querySelector('.copy-status').textContent='';
-
+    native.removeAttribute('target');native.removeAttribute('rel');
+    const email=method==='Email';
+    google.hidden=!email;address.hidden=!email;
+    let needsCopy=false;
+    if (email) {
+      const nativeURL=safeURL(()=>mailto(subject,body),URL_LIMITS.native);
+      // Confirm valid Unicode for URLSearchParams too, which otherwise replaces lone surrogates.
+      const googleURL=safeURL(()=>{encodeURIComponent(body);return gmail(subject,body);},URL_LIMITS.gmail);
+      native.href=nativeURL||mailto(subject,'');
+      google.href=googleURL||gmail(subject,'');
+      native.textContent=nativeURL?'Open Email App':'Open Email App (Paste Message)';
+      google.textContent=googleURL?'Open in Gmail':'Open in Gmail (Paste Message)';
+      recipient.textContent='To: '+EMAIL;
+      intro.textContent='Choose your email application or copy your private inquiry. Your inquiry is not delivered until you send it yourself.';
+      needsCopy=!nativeURL||!googleURL;
+    } else {
+      native.href=method==='Text'?'sms:+'+PHONE:'https://wa.me/'+PHONE;
+      native.textContent=method==='Text'?'Open Text App':'Open WhatsApp';
+      if (method==='WhatsApp') {native.target='_blank';native.rel='noopener noreferrer';}
+      google.href='https://mail.google.com/';
+      recipient.textContent='To: (310) 600-3351';
+      intro.textContent='Copy your complete private inquiry, then open your selected application and paste it. Your inquiry is not delivered until you send it yourself.';
+      needsCopy=true;
+    }
+    area.value=body;
+    area.hidden=!needsCopy;
+    notice.textContent=needsCopy?'Your complete inquiry is shown below. For an application marked Paste Message, or for Text or WhatsApp here, copy the message before opening the application. No text has been shortened or copied automatically.':'';
+    notice.hidden=!needsCopy;
     panel.hidden=false;
-
-    focusQuietly(panel.querySelector('[data-native]'));
-
-    panel.scrollIntoView({
-      block:'nearest'
-    });
-
+    focusQuietly(needsCopy?panel.querySelector('[data-copy="message"]'):native);
+    panel.scrollIntoView({block:'nearest'});
+  }
+  function prepareEmail(panel,subject,body) {
+    preparePreview(panel,body,'Email',subject);
   }
 
-  /* Clipboard support with selectable text fallback */
-
+  /* Clipboard support: late success/failure must never change another preview. */
   document.querySelectorAll('[data-copy]').forEach(button=>{
-
     button.addEventListener('click',async()=>{
-
       const panel=button.closest('.email-fallback');
-
-      const text=button.dataset.copy==='address'
-        ? EMAIL
-        : (panel.dataset.message || '');
-
+      if (panel.hidden || !Object.prototype.hasOwnProperty.call(panel.dataset,'message')) return;
+      const state=stateFor(panel),version=state.inquiryVersion,request=++state.clipboardRequestId;
+      const text=button.dataset.copy==='address'?EMAIL:panel.dataset.message;
       const status=panel.querySelector('.copy-status');
-
+      const current=()=>!panel.hidden&&state.inquiryVersion===version&&state.clipboardRequestId===request;
+      status.textContent='';
       try {
-
         await navigator.clipboard.writeText(text);
-
+        if (!current()) return;
         status.textContent='Copied.';
-
-      } catch(e) {
-
-        const area=panel.querySelector('textarea');
-
+      } catch (_) {
+        if (!current()) return;
+        const area=panel.querySelector(button.dataset.copy==='address'?'[data-address-text]':'[data-inquiry-text]');
         area.value=text;
         area.hidden=false;
-        area.focus();
+        focusQuietly(area);
         area.select();
-
         status.textContent='Select and copy the text above.';
-
       }
-
     });
-
   });
 
   /* Founder email and displayed email address */
@@ -3313,36 +3426,21 @@ html body .signature-sheen-wrapper::after {
 
   });
 
-  /* SMS */
-
+  /* SMS and WhatsApp: preserve short direct launches; long messages
+     are offered in the local, explicit-copy preview before leaving the site. */
   document.getElementById('request-text').addEventListener('click',()=>{
-
-    if(!valid())return;
-
-    const apple=
-      /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-      (
-        navigator.platform==='MacIntel' &&
-        navigator.maxTouchPoints>1
-      );
-
-    location.href=
-      `sms:+${PHONE}${apple?'&':'?'}body=${encodeURIComponent(requestText('Text'))}`;
-
+    if (!valid()) return;
+    const body=requestText('Text');
+    const url=safeURL(()=>smsURL(body),URL_LIMITS.text);
+    if (url) {resetPreview(formPanel);location.href=url;}
+    else preparePreview(formPanel,body,'Text');
   });
-
-  /* WhatsApp */
-
   document.getElementById('request-whatsapp').addEventListener('click',()=>{
-
-    if(!valid())return;
-
-    window.open(
-      `https://wa.me/${PHONE}?text=${encodeURIComponent(requestText('WhatsApp'))}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
-
+    if (!valid()) return;
+    const body=requestText('WhatsApp');
+    const url=safeURL(()=>whatsappURL(body),URL_LIMITS.whatsapp);
+    if (url) {resetPreview(formPanel);window.open(url,'_blank','noopener,noreferrer');}
+    else preparePreview(formPanel,body,'WhatsApp');
   });
 
   /* Enable only after every inquiry handler has been registered. */
