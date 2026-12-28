@@ -2318,6 +2318,179 @@ html body #pursuit .ta-quote-text .ta-quote-line {animation:none !important;back
  /* Text must never expose an unpainted region of its clipped gradient. */
  html[data-ta-motion-ready]:not([data-ta-motion-paused]) body :is(#pursuit,#contact).is-active .ta-quote-line,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body #pursuit.is-active .ta-signature-caption,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body #contact.is-active .card .sig-role {background-repeat:repeat-x !important;}
 }
+
+/* Final signature correction: permanently visible original artwork.
+   Only the masked metallic reflection moves; no wrapper or image reveal
+   can erase the Christian Alexander signature at a loop boundary. */
+html body main>section .logo-sheen-wrapper > img {opacity:1 !important;visibility:visible !important;filter:none !important;animation:none !important;}
+html body main>section:is(#founder,#pursuit,#contact) .signature-sheen-wrapper {
+  opacity:1 !important;visibility:visible !important;filter:none !important;
+  -webkit-clip-path:none !important;clip-path:none !important;
+  -webkit-mask:none !important;mask:none !important;
+  background-image:none !important;background-color:transparent !important;
+  animation:none !important;
+}
+html body main>section:is(#founder,#pursuit,#contact) .signature-sheen-wrapper > img:is(.founder-signature,.ta-signature-art) {
+  opacity:1 !important;visibility:visible !important;filter:none !important;
+  -webkit-clip-path:none !important;clip-path:none !important;
+  -webkit-mask:none !important;mask:none !important;
+  animation:none !important;
+}
+/* Static first: no reflection before motion support or during pause,
+   reduced motion, forced colors, or a hidden/inactive section. */
+html body main>section:is(#founder,#pursuit,#contact) .signature-sheen-wrapper::after {
+  display:none !important;animation:none !important;pointer-events:none !important;
+}
+/* Pursuit and Contact retain the four-second cycle. The first two seconds
+   progressively reveal ONLY the metallic accent; the next two seconds
+   keep the complete accent mask while the reflection finishes its sweep.
+   The underlying original signature is fully visible at every phase. */
+@keyframes taSignatureAccent {
+  0% { -webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);background-position:133.33333333% center;opacity:0; }
+  5% { opacity:1; }
+  50% { -webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0);background-position:50% center;opacity:1; }
+  95% { opacity:1; }
+  100% { -webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0);background-position:-33.33333334% center;opacity:0; }
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  @supports ((mask-image:url("Signature-Clean.png")) or (-webkit-mask-image:url("Signature-Clean.png"))) {
+    html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section#founder.is-active .signature-sheen-wrapper::after {
+      display:block !important;animation:taGoldRhythm 3s linear 0s infinite !important;animation-play-state:running !important;
+    }
+    html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section:is(#pursuit,#contact).is-active .signature-sheen-wrapper::after {
+      display:block !important;animation:taSignatureAccent 4s linear 0s infinite !important;animation-play-state:running !important;
+    }
+  }
+}
+
+/* Independent founder portrait — completely isolated from signature/motion classes */
+.founder-portrait-block {
+  display: flex;
+  justify-content: center;
+  margin: 18px auto 22px;
+  max-width: 100%;
+}
+.founder-portrait {
+  display: block;
+  width: 224px;
+  max-width: min(224px, 72vw);
+  height: auto;
+  border: 1px solid #C5A059;
+  border-radius: 4px;
+  background: #0a170f;
+  /* Interactive affordance only when JS has enhanced the element */
+}
+.founder-portrait[data-portrait-ready] {
+  cursor: pointer;
+}
+.founder-portrait[data-portrait-ready]:focus-visible {
+  outline: 2px solid #D6B067;
+  outline-offset: 3px;
+}
+@media (max-width: 768px) {
+  .founder-portrait {
+    width: auto;
+    max-width: min(180px, 70vw);
+  }
+  .founder-portrait-block {
+    margin: 14px auto 18px;
+  }
+}
+
+/* Portrait enlarge viewer — independent of legal dialogs and signature system */
+.portrait-viewer {
+  border: 1px solid #C5A059;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 30%, #0F2B1D, #081A11 90%);
+  color: #FBF9F2;
+  padding: 0;
+  max-width: min(92vw, 640px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: auto;
+}
+.portrait-viewer::backdrop {
+  background: #040a06cc;
+  backdrop-filter: blur(4px);
+}
+.portrait-viewer-inner {
+  position: relative;
+  padding: 1.25rem 1.25rem 1.5rem;
+  text-align: center;
+}
+.portrait-viewer-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #C5A059;
+  border-radius: 8px;
+  background: rgba(10, 29, 19, 0.85);
+  color: #F5D98A;
+  font: 0.9rem/1.2 Georgia, serif;
+  cursor: pointer;
+}
+.portrait-viewer-close:focus-visible {
+  outline: 2px solid #FFF0B8;
+  outline-offset: 2px;
+}
+.portrait-viewer-img {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0.5rem auto 0;
+  border-radius: 4px;
+  border: 1px solid #C5A05955;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+@media (forced-colors: active) {
+  .founder-portrait,
+  .portrait-viewer,
+  .portrait-viewer-close,
+  .portrait-viewer-img {
+    border-color: CanvasText;
+  }
+  .portrait-viewer-close {
+    background: ButtonFace;
+    color: ButtonText;
+  }
+}
+/* Explicit closed/fallback state, including engines without native dialog support.
+   These rules do not alter the native viewer or any other dialog. */
+.portrait-viewer:not([open]) { display: none !important; }
+.portrait-viewer[data-portrait-fallback][open] {
+  display: block;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 640px);
+  height: fit-content;
+  z-index: 2147483647;
+  box-shadow: 0 0 0 100vmax #040a06cc;
+}
+html[data-portrait-modal], html[data-portrait-modal] body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html body [data-portrait-background] { pointer-events: none !important; }
+/* Portrait-only save/drag deterrents; never disable browser or pinch zoom. */
+.founder-portrait, .portrait-viewer-img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+/* Print: never show the enlarge viewer or its controls */
+@media print {
+  .portrait-viewer,
+  .portrait-viewer-close {
+    display: none !important;
+  }
+}
 </style>
 
 </head>
@@ -2384,6 +2557,16 @@ html body #pursuit .ta-quote-text .ta-quote-line {animation:none !important;back
     <div class="founder-crest" aria-hidden="true"></div>
     <div class="wrap">
       <h2 id="ta-founder-heading">Meet the Founder</h2>
+      <div class="founder-portrait-block">
+        <img class="founder-portrait"
+             src="founder-portrait-v1.webp"
+             width="600"
+             height="795"
+             alt="Christian Alexander, Founder of Trinitas Aeterna Trading LLC, seated in a light-filled conservatory"
+             decoding="async"
+             draggable="false"
+             data-portrait-trigger>
+      </div>
       <div class="signature-sheen-wrapper founder-main-sig"><img class="founder-signature" src="Signature-Clean.png" width="1474" height="340" alt="Christian Alexander" decoding="async"></div>
       <div id="founder-letter" role="region" aria-labelledby="ta-letter-heading" tabindex="-1">
         <h3 id="ta-letter-heading" class="ta-letter-title">An Enduring Legacy</h3>
@@ -2938,6 +3121,20 @@ html body #pursuit .ta-quote-text .ta-quote-line {animation:none !important;back
 <div class="policy-bottom-actions"><button class="btn" type="button" data-close-policy aria-label="Close Terms of Use">Close</button></div>
 </div></div></div></dialog>
 
+<!-- Independent founder portrait viewer (mutually exclusive with legal dialogs) -->
+<dialog class="portrait-viewer" id="portrait-viewer" aria-label="Enlarged portrait of Christian Alexander">
+  <div class="portrait-viewer-inner">
+    <button type="button" class="portrait-viewer-close" data-portrait-close aria-label="Close portrait">Close</button>
+    <img class="portrait-viewer-img"
+         src="founder-portrait-v1.webp"
+         width="600"
+         height="795"
+         alt="Christian Alexander, Founder of Trinitas Aeterna Trading LLC, seated in a light-filled conservatory"
+         decoding="async"
+         draggable="false">
+  </div>
+</dialog>
+
 <!-- Footer -->
 
 <footer>
@@ -3046,6 +3243,9 @@ html body #pursuit .ta-quote-text .ta-quote-line {animation:none !important;back
 
     if (!view) return;
     const changed = root.dataset.view !== view.id || !root.classList.contains('js');
+
+    // Close an enlarged founder portrait before changing page view.
+    if (changed && typeof window.__taClosePortrait === 'function') window.__taClosePortrait();
 
     views.forEach(v=>{
       const active = v === view;
@@ -3159,6 +3359,10 @@ html body #pursuit .ta-quote-text .ta-quote-line {animation:none !important;back
     if (activePolicy!==d || policyIsOpen(d)) return;
     activePolicy=null;
     unlockPolicyBackground();
+    /* Ensure portrait viewer cannot leave residual locks after legal dialog closes */
+    if (typeof window.__taClosePortrait === 'function') {
+      try { window.__taClosePortrait(); } catch (_) {}
+    }
     syncModalState();
     if (['#privacy','#privacy-dialog','#terms-dialog'].includes(location.hash)) {
       try { history.replaceState(history.state, '', '#' + (root.dataset.view || 'home')); synchronizedHash = location.hash; } catch (_) {}
@@ -3187,6 +3391,10 @@ html body #pursuit .ta-quote-text .ta-quote-line {animation:none !important;back
   function openPolicy(id, trigger) {
     const d=document.getElementById(id);
     if (!d || !policies.includes(d) || (activePolicy===d && policyIsOpen(d))) return;
+    /* Force-close portrait viewer before any legal dialog opens (mutual exclusion) */
+    if (typeof window.__taClosePortrait === 'function') {
+      try { window.__taClosePortrait(); } catch (_) {}
+    }
     if (!activePolicy) {
       legalOpener=trigger || document.activeElement;
       legalOrigin={view:root.dataset.view,x:window.scrollX,y:window.scrollY};
@@ -3566,6 +3774,208 @@ html body #pursuit .ta-quote-text .ta-quote-line {animation:none !important;back
  window.addEventListener('pageshow',sync);
  for(const query of ['(prefers-reduced-motion: reduce)','(forced-colors: active)'])matchMedia(query).addEventListener?.('change',sync);
  sync();
+})();
+</script>
+
+<script>
+(() => {
+  'use strict';
+  /* Independent founder portrait viewer.
+     - Progressive enhancement (interactive only when JS runs)
+     - Prefers native <dialog showModal> (browser manages inert)
+     - Fallback path locks/unlocks background with a private map and always restores
+     - Exposes window.__taClosePortrait so legal dialogs can force-close first
+     - Strict mutual exclusion with privacy/terms dialogs */
+  const trigger = document.querySelector('[data-portrait-trigger]');
+  const viewer = document.getElementById('portrait-viewer');
+  if (!trigger || !viewer) return;
+
+  const closeBtn = viewer.querySelector('[data-portrait-close]');
+  const portraitRoot = document.documentElement;
+  let portraitOpener = null;
+  let usingNative = false;
+  let portraitGeneration = 0; // ignores stale close events from a previous open
+  const backgroundState = new Map();
+
+  const legalOpen = () => Boolean(
+    document.querySelector('dialog.privacy-dialog[open], dialog.privacy-dialog[data-policy-fallback]')
+  );
+  const portraitOpen = () => Boolean(viewer.open || viewer.hasAttribute('open'));
+
+  const focusQuietly = (el) => {
+    if (!el || !el.isConnected) return;
+    try { el.focus({ preventScroll: true }); } catch (_) {
+      try { el.focus(); } catch (__) {}
+    }
+  };
+
+  const unlockBackground = () => {
+    for (const [el, state] of backgroundState) {
+      if (!el.isConnected) continue;
+      if (state.inert === null) el.removeAttribute('inert');
+      else el.setAttribute('inert', state.inert);
+      if (state.hidden === null) el.removeAttribute('aria-hidden');
+      else el.setAttribute('aria-hidden', state.hidden);
+      if (state.marker === null) el.removeAttribute('data-portrait-background');
+      else el.setAttribute('data-portrait-background', state.marker);
+    }
+    backgroundState.clear();
+  };
+
+  const lockBackground = () => {
+    unlockBackground(); // ensure clean slate
+    for (const el of document.body.children) {
+      if (el === viewer || ['SCRIPT','STYLE','NOSCRIPT','LINK','TEMPLATE'].includes(el.tagName)) continue;
+      if (backgroundState.has(el)) continue;
+      backgroundState.set(el, {
+        inert: el.getAttribute('inert'),
+        hidden: el.getAttribute('aria-hidden'),
+        marker: el.getAttribute('data-portrait-background')
+      });
+      el.setAttribute('inert', '');
+      el.setAttribute('aria-hidden', 'true');
+      el.setAttribute('data-portrait-background', '');
+    }
+  };
+
+  const closePortrait = () => {
+    if (!portraitOpen()) {
+      unlockBackground(); // defensive: never leave residual lock
+      portraitRoot.removeAttribute('data-portrait-modal');
+      viewer.removeAttribute('data-portrait-fallback');
+      return;
+    }
+    const gen = portraitGeneration; // capture generation at close time
+    if (usingNative && typeof viewer.close === 'function') {
+      try { viewer.close(); } catch (_) {
+        viewer.removeAttribute('open');
+        viewer.removeAttribute('aria-modal');
+      }
+    } else {
+      viewer.removeAttribute('open');
+      viewer.removeAttribute('aria-modal');
+    }
+    viewer.removeAttribute('data-portrait-fallback');
+    portraitRoot.removeAttribute('data-portrait-modal');
+    unlockBackground();
+    const opener = portraitOpener;
+    portraitOpener = null;
+    usingNative = false;
+    // Prefer returning focus to the portrait trigger for touch/click cases
+    if (!legalOpen()) {
+      if (opener && opener.isConnected) focusQuietly(opener);
+      else focusQuietly(trigger);
+    }
+    // Stale native 'close' events arriving after a re-open will see a newer generation
+    return gen;
+  };
+
+  // Global so legal-dialog code can force-close portrait before opening
+  window.__taClosePortrait = closePortrait;
+
+  const openPortrait = () => {
+    if (legalOpen()) return;          // never open while legal dialog is up
+    if (portraitOpen()) return;       // already open
+    portraitGeneration += 1;          // invalidate any pending stale close events
+    // Always record the trigger as the return target for reliable touch restoration
+    portraitOpener = trigger;
+    usingNative = false;
+    if (typeof viewer.showModal === 'function' && typeof viewer.close === 'function') {
+      try {
+        viewer.showModal();
+        usingNative = Boolean(viewer.open);
+      } catch (_) {}
+    }
+    if (!usingNative) {
+      viewer.setAttribute('data-portrait-fallback', '');
+      viewer.setAttribute('role', 'dialog');
+      viewer.setAttribute('open', '');
+      viewer.setAttribute('aria-modal', 'true');
+      lockBackground();
+    }
+    portraitRoot.setAttribute('data-portrait-modal', '');
+    focusQuietly(closeBtn || viewer);
+  };
+
+  /* Progressive enhancement — only when JS runs */
+  trigger.setAttribute('tabindex', '0');
+  trigger.setAttribute('role', 'button');
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', 'portrait-viewer');
+  trigger.setAttribute('data-portrait-ready', '');
+
+  trigger.addEventListener('click', (e) => {
+    e.preventDefault();
+    openPortrait();
+  });
+  trigger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openPortrait();
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closePortrait);
+
+  viewer.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    closePortrait();
+  });
+  viewer.addEventListener('close', () => {
+    // Ignore stale close events after a re-open or a completed synchronous close.
+    if (portraitOpen() || !portraitOpener) return;
+    viewer.removeAttribute('data-portrait-fallback');
+    viewer.removeAttribute('aria-modal');
+    portraitRoot.removeAttribute('data-portrait-modal');
+    unlockBackground();
+    const opener = portraitOpener;
+    portraitOpener = null;
+    usingNative = false;
+    if (!legalOpen()) {
+      if (opener && opener.isConnected) focusQuietly(opener);
+      else focusQuietly(trigger);
+    }
+  });
+
+  /* Focus trap — fallback path only */
+  document.addEventListener('focusin', (e) => {
+    if (!portraitOpen() || usingNative) return;
+    if (!viewer.contains(e.target)) focusQuietly(closeBtn || viewer);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!portraitOpen()) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closePortrait();
+      return;
+    }
+    if (e.key === 'Tab' && !usingNative) {
+      e.preventDefault();
+      focusQuietly(closeBtn || viewer);
+    }
+  });
+
+  /* Portrait-only download deterrents */
+  const deter = (el) => {
+    if (!el) return;
+    el.addEventListener('contextmenu', (ev) => ev.preventDefault());
+    el.addEventListener('dragstart', (ev) => ev.preventDefault());
+  };
+  deter(trigger);
+  deter(viewer.querySelector('.portrait-viewer-img'));
+
+  /* Close portrait the moment a legal dialog begins to open */
+  document.querySelectorAll('dialog.privacy-dialog').forEach((d) => {
+    new MutationObserver(() => {
+      if (d.hasAttribute('open') || d.open) closePortrait();
+    }).observe(d, { attributes: true, attributeFilter: ['open'] });
+  });
+
+  /* Also intercept the legal-dialog open triggers so portrait is closed first */
+  document.querySelectorAll('[data-open-policy]').forEach((btn) => {
+    btn.addEventListener('click', () => { closePortrait(); }, true); // capture phase
+  });
 })();
 </script>
 </body>
