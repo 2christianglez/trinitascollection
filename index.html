@@ -1104,10 +1104,10 @@ html body #home .site-identity {font:italic 500 17px/1.45 var(--heading-font);le
     background-size:250% 100%;background-position:150% 0;
     -webkit-mask:url("3LOGO.2026.png") center/contain no-repeat;
     mask:url("3LOGO.2026.png") center/contain no-repeat;
-    animation:taCrestSheen 1.8s ease-in-out .6s infinite;
+    animation:taCrestSheen 3.5s ease-in-out .6s infinite;
   }
 }
-@keyframes taCrestSheen {0%{background-position:150% 0;}55.55555556%,100%{background-position:-150% 0;}}
+@keyframes taCrestSheen {0%{background-position:150% 0;}42.8571429%,100%{background-position:-150% 0;}}
 /* All ghost buttons: unchanged resting treatment, single hover-only light sweep. */
 html body :is(.btn,.privacy-button,.modal-close) {
   position:relative;isolation:isolate;overflow:hidden;
@@ -1358,7 +1358,7 @@ html body #contact .card .signature-sheen-wrapper>.founder-signature {margin:0;}
     background-size:250% 100%;background-position:150% 0;
     -webkit-mask:url("Signature-Clean.png") center/contain no-repeat;
     mask:url("Signature-Clean.png") center/contain no-repeat;
-    animation:taCrestSheen 1.8s ease-in-out .6s infinite;
+    animation:taCrestSheen 3.5s ease-in-out .6s infinite;
   }
 }
 @keyframes taSignatureSweep {0%{background-position:150% 0;}100%{background-position:-150% 0;}}
@@ -1715,7 +1715,7 @@ html body .policy-reading a:focus-visible {outline-offset:3px;}
 }
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   #founder .signature-sheen-wrapper.signature-arrival-sheen::after {
-    animation:taCrestSheen 1.8s ease-in-out .6s infinite both paused;
+    animation:taCrestSheen 3.5s ease-in-out .6s infinite both paused;
   }
   #founder .signature-sheen-wrapper.sweep-active::after {animation-play-state:running;}
 }
@@ -1865,7 +1865,7 @@ html body .signature-sheen-wrapper > img {
     background-position: 150% 0;
     -webkit-mask: url("Signature-Clean.png") center / contain no-repeat;
     mask: url("Signature-Clean.png") center / contain no-repeat;
-    animation: taCrestSheen 1.8s ease-in-out .6s infinite;
+    animation: taCrestSheen 3.5s ease-in-out .6s infinite;
     z-index: 1;
   }
 }
@@ -1883,7 +1883,7 @@ html body #pursuit .ta-quote-text {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: taCrestSheen 1.8s ease-in-out .6s infinite;
+  animation: taCrestSheen 3.5s ease-in-out .6s infinite;
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   html body .ta-quote-text,
@@ -1966,7 +1966,7 @@ html body #about .ta-founder__copy h3 {
 /* ========== Forced continuous 24K Gold Shimmer ========== */
 @keyframes goldBarShimmer {
   0%   { background-position: 200% 0; }
-  55.55555556%,100% { background-position: -200% 0; }
+  100% { background-position: -200% 0; }
 }
 
 /* --- ALL Signatures: continuous infinite 24K gold metallic shimmer --- */
@@ -1981,7 +1981,7 @@ html body .signature-sheen-wrapper {
   mask-repeat: no-repeat !important;
   -webkit-mask-position: center !important;
   mask-position: center !important;
-  animation: goldBarShimmer 1.8s linear infinite !important;
+  animation: goldBarShimmer 3.2s linear infinite !important;
   position: relative !important;
 }
 html body .signature-sheen-wrapper > img {
@@ -1998,7 +1998,7 @@ html body .signature-sheen-wrapper::after {
   background-size: 200% 100% !important;
   -webkit-mask: url("Signature-Clean.png") center / contain no-repeat !important;
   mask: url("Signature-Clean.png") center / contain no-repeat !important;
-  animation: goldBarShimmer 1.8s linear infinite !important;
+  animation: goldBarShimmer 3.2s linear infinite !important;
   z-index: 1 !important;
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
@@ -2022,7 +2022,7 @@ html body .ta-quote-text p {
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   color: transparent !important;
-  animation: goldBarShimmer 1.8s linear infinite !important;
+  animation: goldBarShimmer 3.2s linear infinite !important;
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   html body .ta-quote-text,
@@ -2256,16 +2256,16 @@ html body :is(#pursuit,#contact) :is(.ta-quote-text,.contact-quote,.ta-quote-lin
 html body main>section .signature-sheen-wrapper {background-image:none !important;background-color:transparent !important;mask:none !important;-webkit-mask:none !important;animation:none !important;}
 html body main>section .signature-sheen-wrapper > img {opacity:1 !important;visibility:visible !important;}
 html body main>section .signature-sheen-wrapper::after,html body main>section .logo-sheen-wrapper::after,html body :is(.btn,.privacy-button,.modal-close)::before,html body :is(.btn,.privacy-button,.modal-close)::after {animation:none !important;display:none !important;}
-@keyframes taGoldRhythm {0%{background-position:133.33333333% center;}40.74074074%{background-position:50% center;}55.55555556%,100%{background-position:-33.33333334% center;}}
-@keyframes taButtonRhythm {0%{transform:translateX(-125%);}40.74074074%{transform:translateX(0%);}55.55555556%,100%{transform:translateX(125%);}}
+@keyframes taGoldRhythm {0%{background-position:133.33333333% center;}73.33333333%{background-position:50% center;}100%{background-position:-33.33333334% center;}}
+@keyframes taButtonRhythm {0%{transform:translateX(-125%);}73.33333333%{transform:translateX(0%);}100%{transform:translateX(125%);}}
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
  @supports ((background-clip:text) or (-webkit-background-clip:text)) {
- html[data-ta-motion-ready]:not([data-ta-motion-paused]) body :is(#pursuit,#contact).is-active .ta-quote-line,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body #pursuit.is-active .ta-signature-caption,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body #contact.is-active .card .sig-role {background-image:linear-gradient(110deg,#F7E28B 0%,#F7E28B 25%,#F1D28E 38%,#FDFBD8 50%,#F1D28E 62%,#F7E28B 75%,#F7E28B 100%) !important;background-size:250% 100% !important;background-repeat:no-repeat !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;animation:taGoldRhythm 1.8s linear 0s infinite !important;animation-play-state:running !important;}
+ html[data-ta-motion-ready]:not([data-ta-motion-paused]) body :is(#pursuit,#contact).is-active .ta-quote-line,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body #pursuit.is-active .ta-signature-caption,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body #contact.is-active .card .sig-role {background-image:linear-gradient(110deg,#F7E28B 0%,#F7E28B 25%,#F1D28E 38%,#FDFBD8 50%,#F1D28E 62%,#F7E28B 75%,#F7E28B 100%) !important;background-size:250% 100% !important;background-repeat:no-repeat !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;animation:taGoldRhythm 3s linear 0s infinite !important;animation-play-state:running !important;}
  }
  @supports ((mask-image:url("Signature-Clean.png")) or (-webkit-mask-image:url("Signature-Clean.png"))) {
- html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section.is-active .signature-sheen-wrapper::after,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section.is-active .logo-sheen-wrapper::after {display:block !important;animation:taGoldRhythm 1.8s linear 0s infinite !important;animation-play-state:running !important;}
+ html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section.is-active .signature-sheen-wrapper::after,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section.is-active .logo-sheen-wrapper::after {display:block !important;animation:taGoldRhythm 3s linear 0s infinite !important;animation-play-state:running !important;}
  }
- html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section.is-active :is(.btn,.privacy-button,.modal-close)::before,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body dialog[open] :is(.btn,.privacy-button,.modal-close)::before {display:block !important;content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:1;background:linear-gradient(115deg,transparent 32%,rgba(255,242,178,.45) 50%,transparent 68%);animation:taButtonRhythm 1.8s linear 0s infinite !important;}
+ html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section.is-active :is(.btn,.privacy-button,.modal-close)::before,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body dialog[open] :is(.btn,.privacy-button,.modal-close)::before {display:block !important;content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:1;background:linear-gradient(115deg,transparent 32%,rgba(255,242,178,.45) 50%,transparent 68%);animation:taButtonRhythm 3s linear 0s infinite !important;}
 }
 html body .ta-motion-toggle {font:inherit;font-size:.75rem;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer;padding:4px;}
 html body .ta-motion-toggle:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
@@ -2304,7 +2304,7 @@ html body #pursuit .ta-quote-text .ta-quote-line {animation:none !important;back
  html body #pursuit .ta-quote-text .ta-quote-line,html[data-ta-motion-paused] body #pursuit .ta-quote-line {color:CanvasText !important;-webkit-text-fill-color:CanvasText !important;}
  html body :is(.btn,.privacy-button,.modal-close,button.btn,a.btn):is(:hover,:active,:focus-visible),html body :is(.btn,.privacy-button,.modal-close,button.btn,a.btn) {color:ButtonText !important;border-color:ButtonText !important;background-color:ButtonFace !important;}
 }
-/* Metallic Gold V2: 1-second reflection, then 0.8 seconds at rest (1.8-second cycle). */
+/* Metallic Gold V2: continuous three-second reflection, no hold. */
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
  html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section.is-active :is(.signature-sheen-wrapper,.logo-sheen-wrapper)::after {
   background-image:linear-gradient(115deg,transparent 22%,rgba(82,60,30,.08) 30%,rgba(172,145,96,.22) 38%,rgba(241,210,142,.55) 46%,rgba(253,251,216,.78) 50%,rgba(241,210,142,.55) 54%,rgba(172,145,96,.22) 62%,rgba(82,60,30,.08) 70%,transparent 78%) !important;
@@ -2341,24 +2341,24 @@ html body main>section:is(#founder,#pursuit,#contact) .signature-sheen-wrapper >
 html body main>section:is(#founder,#pursuit,#contact) .signature-sheen-wrapper::after {
   display:none !important;animation:none !important;pointer-events:none !important;
 }
-/* Pursuit and Contact use a 1-second sweep, then 0.8 seconds at rest.
-   The first half of the sweep progressively reveals ONLY the metallic accent;
-   the second half finishes the reflection, which is transparent during rest.
+/* Pursuit and Contact retain the four-second cycle. The first two seconds
+   progressively reveal ONLY the metallic accent; the next two seconds
+   keep the complete accent mask while the reflection finishes its sweep.
    The underlying original signature is fully visible at every phase. */
 @keyframes taSignatureAccent {
   0% { -webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);background-position:133.33333333% center;opacity:0; }
-  2.77777778% { opacity:1; }
-  27.77777778% { -webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0);background-position:50% center;opacity:1; }
-  52.77777778% { opacity:1; }
-  55.55555556%,100% { -webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0);background-position:-33.33333334% center;opacity:0; }
+  5% { opacity:1; }
+  50% { -webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0);background-position:50% center;opacity:1; }
+  95% { opacity:1; }
+  100% { -webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0);background-position:-33.33333334% center;opacity:0; }
 }
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   @supports ((mask-image:url("Signature-Clean.png")) or (-webkit-mask-image:url("Signature-Clean.png"))) {
     html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section#founder.is-active .signature-sheen-wrapper::after {
-      display:block !important;animation:taGoldRhythm 1.8s linear 0s infinite !important;animation-play-state:running !important;
+      display:block !important;animation:taGoldRhythm 3s linear 0s infinite !important;animation-play-state:running !important;
     }
     html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section:is(#pursuit,#contact).is-active .signature-sheen-wrapper::after {
-      display:block !important;animation:taSignatureAccent 1.8s linear 0s infinite !important;animation-play-state:running !important;
+      display:block !important;animation:taSignatureAccent 4s linear 0s infinite !important;animation-play-state:running !important;
     }
   }
 }
@@ -2408,18 +2408,6 @@ html body main>section:is(#founder,#pursuit,#contact) .signature-sheen-wrapper::
   max-height: 90vh;
   max-height: 90dvh;
   overflow: auto;
-}
-/* Center the native enlarged portrait in the viewport; do not alter legal or fallback dialogs. */
-html body #portrait-viewer[open]:not([data-portrait-fallback]) {
-  margin: auto;
-}
-html body #portrait-viewer[open]:not([data-portrait-fallback]) .portrait-viewer-img {
-  width: auto;
-  max-width: min(100%, 560px);
-  max-height: max(80px, calc(90vh - 4rem));
-  max-height: max(80px, calc(90dvh - 4rem));
-  height: auto;
-  object-fit: contain;
 }
 .portrait-viewer::backdrop {
   background: #040a06cc;
@@ -2503,76 +2491,6 @@ html body [data-portrait-background] { pointer-events: none !important; }
     display: none !important;
   }
 }
-
-/* Founder letter only. All screen sizes share the same centered layout. */
-#founder #founder-letter,
-#founder #founder-letter .ta-letter-body {
-  width: 100%;
-  max-width: 710px;
-  margin-inline: auto;
-  overflow-wrap: anywhere;
-}
-#founder #founder-letter,
-#founder #founder-letter :is(h3, article, p, .ta-letter-signoff, .ta-signed-mark) {
-  text-align: center;
-}
-#founder #founder-letter .ta-letter-body p {
-  margin: 0;
-  line-height: 1.65;
-  text-wrap: pretty;
-}
-#founder #founder-letter .ta-letter-body p + p { margin-top: .9em; }
-#founder #founder-letter .ta-letter-body .ta-letter-question {
-  display: block;
-  color: var(--gold);
-  font-style: italic;
-  text-wrap: balance;
-  padding-block: .35em;
-}
-#founder #founder-letter .ta-letter-signoff { margin-top: 1.25em; }
-@media (forced-colors: active) {
-  #founder #founder-letter .ta-letter-body .ta-letter-question { color: CanvasText; }
-}
-html body #founder-letter .ta-letter-body strong.ta-letter-opening {
-  font-weight: 700;
-  font-style: normal;
-}
-html body #founder-letter .ta-letter-body strong.ta-letter-trinity,
-html body #founder-letter .ta-letter-body strong.ta-letter-trinity em {
-  font-weight: 700;
-  font-style: italic;
-}
-/* Static, readable subtitle is the default, including no JS, pause and reduced motion. */
-html body #founder-letter .ta-letter-subtitle {
-  font-size: 16.5px;
-  color: #F7E28B !important;
-  -webkit-text-fill-color: #F7E28B !important;
-  background-image: none !important;
-  animation: none !important;
-}
-@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-    html[data-ta-motion-ready]:not([data-ta-motion-paused]) body #founder.is-active #founder-letter .ta-letter-subtitle {
-      background-image: linear-gradient(110deg,#F7E28B 0%,#F7E28B 25%,#F1D28E 38%,#FDFBD8 50%,#F1D28E 62%,#F7E28B 75%,#F7E28B 100%) !important;
-      background-size: 250% 100% !important;
-      background-repeat: repeat-x !important;
-      -webkit-background-clip: text !important;
-      background-clip: text !important;
-      color: transparent !important;
-      -webkit-text-fill-color: transparent !important;
-      animation: taGoldRhythm 1.8s linear 0s infinite !important;
-      animation-play-state: running !important;
-    }
-  }
-}
-@media (forced-colors: active) {
-  html body #founder-letter .ta-letter-subtitle {
-    color: CanvasText !important;
-    -webkit-text-fill-color: CanvasText !important;
-    background-image: none !important;
-    animation: none !important;
-  }
-}
 </style>
 
 </head>
@@ -2654,28 +2572,15 @@ html body #founder-letter .ta-letter-subtitle {
         <h3 id="ta-letter-heading" class="ta-letter-title">An Enduring Legacy</h3>
         <p class="ta-letter-subtitle">A personal letter to you.</p>
         <article class="ta-letter-body" aria-labelledby="ta-letter-heading">
-          <p><strong class="ta-letter-opening">A remarkable timepiece does more than measure time.</strong> It honors the moments God grants us, celebrates the milestones we work hard to achieve, and carries a family’s story across generations.</p>
-          <p>For as long as I can remember, I have loved fine watches for their artistry, precision, and enduring beauty.</p>
-          <p>Wearing a thoughtfully crafted watch feels special in its own right, yet what moves me most is how deeply personal it becomes as it accompanies you through every season of life.</p>
-          <p>Over the years, that passion has grown into the joy of helping others discover a timepiece they truly connect with, one that reflects who they are and what they value.</p>
-          <p>Whenever someone asks me why I chose the name <em>Trinitas Aeterna</em>, I smile. It speaks to what matters most to me.</p>
-          <p>In the ancient Latin language, those two words mean:</p>
-          <p><strong class="ta-letter-trinity"><em>“Eternal Trinity.”</em></strong></p>
-          <p>Born in gratitude, the name reflects my commitment to honoring God the Father, Jesus Christ the Son, and the Holy Spirit. It’s a daily reminder to keep a humble heart, put God first, and treat others with the same kindness I would hope to receive.</p>
-          <p>That brings me to a question I love to ask:</p>
-          <p><em class="ta-letter-question">“What story will your timepiece tell?”</em></p>
-          <p>Behind every watch is a person, and behind every request is a wonderful story. Your story.</p>
-          <p>Perhaps you are celebrating a milestone, fulfilling a lifelong dream, or finally owning that special timepiece you have admired for so long.</p>
-          <p>You may be looking for your very first fine watch or adding to a collection you have built over the years.</p>
-          <p>I believe genuine relationships are built by listening first and understanding what truly matters to you. That is exactly how we will begin.</p>
-          <p>Whatever brings you here, finding the right watch should be exciting, never filled with guesswork or pressure.</p>
-          <p>Let me carry the weight of the search for you.</p>
-          <p>From our first conversation, you can expect the same honesty, care, and personal attention I would want for myself.</p>
-          <p>As we explore different timepieces together, I will research each watch, verify the details, and share clear photographs with you. I will tell you what I like about it, what concerns me, and whether I believe it is a good fit for you.</p>
-          <p>Sometimes, the best advice I can offer is to wait for the right one.</p>
-          <p>Keeping God at the center of all I do, I simply want to serve others well, act with integrity, and take good care of everything He has entrusted to me.</p>
-          <p>Thank you for taking a few minutes to get to know me. Whenever you’re ready, let me help you find a beautiful timepiece that becomes part of your story.</p>
-        </article>
+<p>A remarkable timepiece does more than measure time. It honors the moments God gives us, celebrates milestones of hard work and grace, and carries a family's story from one generation to the next.</p>
+<p>I have loved watches for as long as I can remember, drawn to their intricate craftsmanship, timeless beauty, and the stories they carry. That lifelong appreciation grew into a desire to help others discover timepieces that hold personal meaning for them.</p>
+<p>There is a deeply personal significance behind the name <em>Trinitas Aeterna</em>. Latin for <strong><em>Eternal Trinity</em></strong>, it reflects my desire to honor God the Father, Jesus Christ the Son, and the Holy Spirit. It stands as a daily commitment to put God first in all things.</p>
+<p>My vision extends beyond acquiring and selling fine watches. It is about serving others with purpose and building a name distinguished by unwavering integrity, quiet discretion, and personal accountability.</p>
+<p>Behind every watch is a person, and behind every inquiry is a story. It may be a milestone worth commemorating, a lifelong aspiration, or a timepiece you have pursued for years. Understanding what matters most to you is where a genuine relationship begins.</p>
+<p>Through careful research, thorough verification, and honest communication, my commitment is to approach your pursuit with the same care and attention I would expect for myself.</p>
+<p>Thank you for taking the time to learn about who I am and the purpose behind my work.</p>
+<p>With God at the center of all I do, my desire is to serve others faithfully, act with integrity, and be a good steward of all that He has entrusted to me.</p>
+</article>
         <div class="ta-letter-signoff">
           <p>With gratitude,</p>
           <div class="ta-signed-mark">
@@ -3649,7 +3554,7 @@ html body #founder-letter .ta-letter-subtitle {
 
     const ok=
       !field('email') ||
-      (emailField.validity.valid && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field('email')));
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field('email'));
 
     formAlert.hidden=ok;
 
@@ -3740,11 +3645,7 @@ html body #founder-letter .ta-letter-subtitle {
     preparePreview(panel,body,'Email',subject);
   }
 
-  /* Clipboard support: one browser write at a time across both previews.
-     A pending write cannot be canceled. Never queue another write automatically:
-     a fresh click after settlement preserves user activation and avoids stale commits. */
-  let clipboardWritePending=false;
-  const clipboardRetryNotices=new Map();
+  /* Clipboard support: late success/failure must never change another preview. */
   document.querySelectorAll('[data-copy]').forEach(button=>{
     button.addEventListener('click',async()=>{
       const panel=button.closest('.email-fallback');
@@ -3753,18 +3654,7 @@ html body #founder-letter .ta-letter-subtitle {
       const text=button.dataset.copy==='address'?EMAIL:panel.dataset.message;
       const status=panel.querySelector('.copy-status');
       const current=()=>!panel.hidden&&state.inquiryVersion===version&&state.clipboardRequestId===request;
-      if (clipboardWritePending) {
-        const area=panel.querySelector(button.dataset.copy==='address'?'[data-address-text]':'[data-inquiry-text]');
-        area.value=text;
-        area.hidden=false;
-        status.textContent='A previous copy is finishing. Please wait, then select Copy again.';
-        clipboardRetryNotices.set(panel,()=>{
-          if (current()) status.textContent='Ready. Select Copy again or copy the text above manually.';
-        });
-        return;
-      }
-      clipboardWritePending=true;
-      status.textContent='Copying...';
+      status.textContent='';
       try {
         await navigator.clipboard.writeText(text);
         if (!current()) return;
@@ -3777,10 +3667,6 @@ html body #founder-letter .ta-letter-subtitle {
         focusQuietly(area);
         area.select();
         status.textContent='Select and copy the text above.';
-      } finally {
-        clipboardWritePending=false;
-        for (const notify of clipboardRetryNotices.values()) notify();
-        clipboardRetryNotices.clear();
       }
     });
   });
@@ -3875,7 +3761,7 @@ html body #founder-letter .ta-letter-subtitle {
    root.toggleAttribute('data-ta-motion-ready',!document.hidden);
    if(document.hidden)return;
    for(const animation of document.getAnimations?.() || []){
-     if(['taGoldRhythm','taButtonRhythm','taSignatureAccent'].includes(animation.animationName)){
+     if(['taGoldRhythm','taButtonRhythm'].includes(animation.animationName)){
        if (animation.startTime !== 0) animation.startTime=0;
      }
    }
