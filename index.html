@@ -2046,7 +2046,7 @@ html.js body dialog.privacy-dialog[data-policy-fallback][open] {
 }
 html.js body [data-policy-background] { pointer-events:none!important; }
 </style>
-  <noscript><style>html body dialog.privacy-dialog{position:static;display:block;width:100%;height:auto;max-height:none;margin:20px auto;overflow:visible}html body dialog.privacy-dialog .privacy-dialog-inner,html body dialog.privacy-dialog .policy-scroll{height:auto;max-height:none;overflow:visible;display:block}html body .modal-close,html body .policy-bottom-actions{display:none!important}</style></noscript>
+  <noscript><style>html body dialog.privacy-dialog{position:static;display:block;width:100%;height:auto;max-height:none;margin:20px auto;overflow:visible}html body dialog.privacy-dialog .privacy-dialog-inner,html body dialog.privacy-dialog .policy-scroll{height:auto;max-height:none;overflow:visible;display:block}html body .modal-close,html body .policy-bottom-actions,html body .ta-motion-toggle,html body .ta-ql-doc-toc,html body .ta-ql-doc-top{display:none!important}</style></noscript>
 
   <link rel="canonical" href="https://trinitascollection.com/">
   <meta property="og:site_name" content="Trinitas Collection">
@@ -2260,14 +2260,25 @@ html body main>section .signature-sheen-wrapper::after,html body main>section .l
 @keyframes taButtonRhythm {0%{transform:translateX(-125%);}73.33333333%{transform:translateX(0%);}100%{transform:translateX(125%);}}
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
  @supports ((background-clip:text) or (-webkit-background-clip:text)) {
- html[data-ta-motion-ready]:not([data-ta-motion-paused]) body :is(#pursuit,#contact).is-active .ta-quote-line,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body #pursuit.is-active .ta-signature-caption,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body #contact.is-active .card .sig-role {background-image:linear-gradient(110deg,#F7E28B 0%,#F7E28B 25%,#F1D28E 38%,#FDFBD8 50%,#F1D28E 62%,#F7E28B 75%,#F7E28B 100%) !important;background-size:250% 100% !important;background-repeat:no-repeat !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;animation:taGoldRhythm 3s linear 0s infinite !important;animation-play-state:running !important;}
+ html[data-ta-motion-ready][data-motion="active"] body :is(#pursuit,#contact).is-active .ta-quote-line,html[data-ta-motion-ready][data-motion="active"] body #pursuit.is-active .ta-signature-caption,html[data-ta-motion-ready][data-motion="active"] body #contact.is-active .card .sig-role {background-image:linear-gradient(110deg,#F7E28B 0%,#F7E28B 25%,#F1D28E 38%,#FDFBD8 50%,#F1D28E 62%,#F7E28B 75%,#F7E28B 100%) !important;background-size:250% 100% !important;background-repeat:no-repeat !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;-webkit-text-fill-color:transparent !important;animation:taGoldRhythm 3s linear 0s infinite !important;animation-play-state:running !important;}
  }
  @supports ((mask-image:url("Signature-Clean.png")) or (-webkit-mask-image:url("Signature-Clean.png"))) {
- html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section.is-active .signature-sheen-wrapper::after,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section.is-active .logo-sheen-wrapper::after {display:block !important;animation:taGoldRhythm 3s linear 0s infinite !important;animation-play-state:running !important;}
+ html[data-ta-motion-ready][data-motion="active"] body main>section.is-active .signature-sheen-wrapper::after,html[data-ta-motion-ready][data-motion="active"] body main>section.is-active .logo-sheen-wrapper::after {display:block !important;animation:taGoldRhythm 3s linear 0s infinite !important;animation-play-state:running !important;}
  }
- html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section.is-active :is(.btn,.privacy-button,.modal-close)::before,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body dialog[open] :is(.btn,.privacy-button,.modal-close)::before {display:block !important;content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:1;background:linear-gradient(115deg,transparent 32%,rgba(255,242,178,.45) 50%,transparent 68%);animation:taButtonRhythm 3s linear 0s infinite !important;}
+ html[data-ta-motion-ready][data-motion="active"] body main>section.is-active :is(.btn,.privacy-button,.modal-close)::before,html[data-ta-motion-ready][data-motion="active"] body dialog[open] :is(.btn,.privacy-button,.modal-close)::before {display:block !important;content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:1;background:linear-gradient(115deg,transparent 32%,rgba(255,242,178,.45) 50%,transparent 68%);animation:taButtonRhythm 3s linear 0s infinite !important;}
 }
-html body .ta-motion-toggle {font:inherit;font-size:.75rem;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer;padding:4px;}
+/* Phase 2: reserved motion tokens; existing shimmer timings are unchanged. */
+:root {
+ --ease-luxury:cubic-bezier(.22,1,.36,1);
+ --dur-nav:350ms; --dur-menu-open:300ms; --dur-menu-close:200ms;
+ --dur-reveal:550ms; --dur-hover:250ms; --dur-press:120ms; --dur-dialog:250ms;
+ --stagger-acquire:90ms; --stagger-integrity:100ms;
+ --distance-nav:8px; --distance-reveal:14px; --distance-parallax-max:20px;
+ --scale-press:.985;
+}
+html[data-motion="paused"] {scroll-behavior:auto !important;}
+html[data-motion="paused"] :is(.btn,.privacy-button,.modal-close,.ta-motion-toggle) {transition:none !important;}
+html body .ta-motion-toggle {font:inherit;font-size:.75rem;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer;padding:0 6px;min-height:44px;vertical-align:middle;}
 html body .ta-motion-toggle:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
 @media (prefers-reduced-motion:reduce), (forced-colors:active) {html body .ta-motion-toggle {display:none !important;}}
 @media (forced-colors:active) {html body :is(#pursuit,#contact) :is(.ta-quote-text,.contact-quote,.ta-quote-line),html body #pursuit .ta-signature-caption,html body #contact .card .sig-role {color:CanvasText !important;-webkit-text-fill-color:CanvasText !important;}html body :is(.btn,.privacy-button,.modal-close) {color:ButtonText !important;border-color:ButtonText !important;background-color:ButtonFace !important;}html body :is(.btn,.privacy-button,.modal-close):focus-visible {outline-color:Highlight !important;}}
@@ -2292,7 +2303,7 @@ html body .policy-header .ta-motion-toggle {grid-column:3;grid-row:2;justify-sel
 }
 /* Correct pause state: prevent the legacy quote shimmer from resurfacing
    when the synchronized rhythm is disabled. Preserve static pale gold. */
-html[data-ta-motion-paused] body #pursuit .ta-quote-line {
+html[data-motion="paused"] body #pursuit .ta-quote-line {
   animation:none !important;
   background-image:none !important;background-color:transparent !important;
   color:#F7E28B !important;
@@ -2301,22 +2312,22 @@ html[data-ta-motion-paused] body #pursuit .ta-quote-line {
 /* Keep legacy quote rules suppressed in every static state. */
 html body #pursuit .ta-quote-text .ta-quote-line {animation:none !important;background-image:none !important;background-color:transparent !important;color:#F7E28B !important;-webkit-text-fill-color:#F7E28B !important;}
 @media (forced-colors:active) {
- html body #pursuit .ta-quote-text .ta-quote-line,html[data-ta-motion-paused] body #pursuit .ta-quote-line {color:CanvasText !important;-webkit-text-fill-color:CanvasText !important;}
+ html body #pursuit .ta-quote-text .ta-quote-line,html[data-motion="paused"] body #pursuit .ta-quote-line {color:CanvasText !important;-webkit-text-fill-color:CanvasText !important;}
  html body :is(.btn,.privacy-button,.modal-close,button.btn,a.btn):is(:hover,:active,:focus-visible),html body :is(.btn,.privacy-button,.modal-close,button.btn,a.btn) {color:ButtonText !important;border-color:ButtonText !important;background-color:ButtonFace !important;}
 }
 /* Metallic Gold V2: continuous three-second reflection, no hold. */
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
- html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section.is-active :is(.signature-sheen-wrapper,.logo-sheen-wrapper)::after {
+ html[data-ta-motion-ready][data-motion="active"] body main>section.is-active :is(.signature-sheen-wrapper,.logo-sheen-wrapper)::after {
   background-image:linear-gradient(115deg,transparent 22%,rgba(82,60,30,.08) 30%,rgba(172,145,96,.22) 38%,rgba(241,210,142,.55) 46%,rgba(253,251,216,.78) 50%,rgba(241,210,142,.55) 54%,rgba(172,145,96,.22) 62%,rgba(82,60,30,.08) 70%,transparent 78%) !important;
   background-size:250% 100% !important;
   background-repeat:repeat-x !important;
  }
- html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section.is-active :is(.btn,.privacy-button,.modal-close)::before,
- html[data-ta-motion-ready]:not([data-ta-motion-paused]) body dialog[open] :is(.btn,.privacy-button,.modal-close)::before {
+ html[data-ta-motion-ready][data-motion="active"] body main>section.is-active :is(.btn,.privacy-button,.modal-close)::before,
+ html[data-ta-motion-ready][data-motion="active"] body dialog[open] :is(.btn,.privacy-button,.modal-close)::before {
   background-image:linear-gradient(115deg,transparent 22%,rgba(82,60,30,.04) 30%,rgba(172,145,96,.08) 38%,rgba(241,210,142,.18) 46%,rgba(253,251,216,.25) 50%,rgba(241,210,142,.18) 54%,rgba(172,145,96,.08) 62%,rgba(82,60,30,.04) 70%,transparent 78%) !important;
  }
  /* Text must never expose an unpainted region of its clipped gradient. */
- html[data-ta-motion-ready]:not([data-ta-motion-paused]) body :is(#pursuit,#contact).is-active .ta-quote-line,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body #pursuit.is-active .ta-signature-caption,html[data-ta-motion-ready]:not([data-ta-motion-paused]) body #contact.is-active .card .sig-role {background-repeat:repeat-x !important;}
+ html[data-ta-motion-ready][data-motion="active"] body :is(#pursuit,#contact).is-active .ta-quote-line,html[data-ta-motion-ready][data-motion="active"] body #pursuit.is-active .ta-signature-caption,html[data-ta-motion-ready][data-motion="active"] body #contact.is-active .card .sig-role {background-repeat:repeat-x !important;}
 }
 
 /* Final signature correction: permanently visible original artwork.
@@ -2354,10 +2365,10 @@ html body main>section:is(#founder,#pursuit,#contact) .signature-sheen-wrapper::
 }
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   @supports ((mask-image:url("Signature-Clean.png")) or (-webkit-mask-image:url("Signature-Clean.png"))) {
-    html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section#founder.is-active .signature-sheen-wrapper::after {
+    html[data-ta-motion-ready][data-motion="active"] body main>section#founder.is-active .signature-sheen-wrapper::after {
       display:block !important;animation:taGoldRhythm 3s linear 0s infinite !important;animation-play-state:running !important;
     }
-    html[data-ta-motion-ready]:not([data-ta-motion-paused]) body main>section:is(#pursuit,#contact).is-active .signature-sheen-wrapper::after {
+    html[data-ta-motion-ready][data-motion="active"] body main>section:is(#pursuit,#contact).is-active .signature-sheen-wrapper::after {
       display:block !important;animation:taSignatureAccent 4s linear 0s infinite !important;animation-play-state:running !important;
     }
   }
@@ -2491,6 +2502,236 @@ html body [data-portrait-background] { pointer-events: none !important; }
     display: none !important;
   }
 }
+/* Phase 3: scoped native navigation transitions. */
+html[data-motion="active"] header {view-transition-name:site-header;}
+::view-transition-group(site-header) {z-index:100;animation:none;}
+::view-transition-old(site-header) {display:none;}
+::view-transition-new(site-header) {animation:none;mix-blend-mode:normal;}
+::view-transition-old(root) {animation:ta-ql-nav-out var(--dur-nav,350ms) var(--ease-luxury,cubic-bezier(.22,1,.36,1)) both;mix-blend-mode:normal;}
+::view-transition-new(root) {animation:ta-ql-nav-in var(--dur-nav,350ms) var(--ease-luxury,cubic-bezier(.22,1,.36,1)) both;mix-blend-mode:normal;}
+@keyframes ta-ql-nav-out {from{opacity:1}to{opacity:0}}
+@keyframes ta-ql-nav-in {from{opacity:0;transform:translateY(var(--distance-nav,8px))}to{opacity:1;transform:translateY(0)}}
+html[data-motion="paused"]::view-transition-old(root),html[data-motion="paused"]::view-transition-new(root) {animation:none;}
+
+/* Phase 4: secondary disclosure; Phase 11 header and drawer corrections. */
+html body > header {display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:44px;align-items:center;height:53px;padding:4px 22px;}
+html body > header > nav[aria-label="Primary"] {grid-column:2;grid-row:1;justify-self:center;flex-wrap:nowrap;width:max-content;max-width:100%;margin:0;}
+html body > header > .ta-ql-menu-btn {display:inline-flex;align-items:center;justify-content:center;gap:6px;grid-column:1;grid-row:1;justify-self:start;margin:0;min-height:44px;min-width:44px;color:#C5A059;background:transparent;border:0;font:inherit;font-size:14px;line-height:1.2;cursor:pointer;padding:0 4px;white-space:nowrap;}
+.ta-ql-menu-btn[hidden],.ta-ql-drawer[hidden],.ta-ql-links[hidden]{display:none!important;}
+.ta-ql-icon {display:inline-flex;vertical-align:middle;flex-direction:column;gap:4px;width:18px;flex:none;}
+.ta-ql-icon span {height:1px;background:currentColor;width:18px;}
+.ta-ql-menu-btn[aria-expanded="true"] .ta-ql-icon span:first-child{transform:translateY(5px) rotate(45deg);}
+.ta-ql-menu-btn[aria-expanded="true"] .ta-ql-icon span:nth-child(2){opacity:0;}
+.ta-ql-menu-btn[aria-expanded="true"] .ta-ql-icon span:last-child{transform:translateY(-5px) rotate(-45deg);}
+.ta-ql-drawer {position:absolute;top:100%;left:22px;right:auto;width:calc(100% - 44px);max-width:1000px;max-height:calc(100vh - var(--header-height, 53px));max-height:calc(100dvh - var(--header-height, 53px));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;pointer-events:none;background:#0B2820;color:#F7F4EC;border-bottom:1px solid #C5A059;display:block;opacity:0;}
+.ta-ql-drawer[data-open="true"]{opacity:1;pointer-events:auto;}
+.ta-ql-drawer-inner{min-height:0;overflow:visible;}
+.ta-ql-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:20px;max-width:1000px;margin:auto;text-align:left;}
+.ta-ql-category{min-width:0;}
+.ta-ql-heading,.ta-ql-category-btn{color:#C5A059;font:inherit;font-weight:600;}
+.ta-ql-category-btn{display:none;background:transparent;border:0;text-align:left;width:100%;min-height:44px;cursor:pointer;}
+.ta-ql-category-btn::after{content:"▾";display:inline-block;flex:none;color:#C5A059;transform:rotate(0deg);}
+.ta-ql-category-btn[aria-expanded="true"]::after{transform:rotate(180deg);}
+.ta-ql-links a{display:flex;align-items:center;min-height:44px;color:#F7F4EC;text-decoration:none;overflow-wrap:anywhere;}
+.ta-ql-links a[aria-current="page"]{color:#C5A059;text-decoration:underline;text-underline-offset:3px;}
+.ta-ql-menu-btn:focus-visible,.ta-ql-category-btn:focus-visible,.ta-ql-links a:focus-visible{outline:2px solid #F7F4EC;outline-offset:-2px;}
+html.menu-open {overscroll-behavior:none;}
+html.menu-open body {position:fixed;top:calc(-1 * var(--menu-scroll-y, 0px));left:0;right:0;width:100%;overflow:hidden;overscroll-behavior:none;padding-top:var(--header-height,95px);}
+html.menu-open body > header {position:fixed;top:0;left:0;right:0;}
+html[data-motion="active"] .ta-ql-drawer{transition:opacity var(--dur-menu-close,200ms) var(--ease-luxury,cubic-bezier(.22,1,.36,1));}
+html[data-motion="active"] .ta-ql-drawer[data-open="true"]{transition-duration:var(--dur-menu-open,300ms);}
+html[data-motion="active"] .ta-ql-icon span{transition:transform var(--dur-menu-open,300ms) var(--ease-luxury,cubic-bezier(.22,1,.36,1)),opacity var(--dur-menu-open,300ms);}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none){html[data-motion="active"] .ta-ql-category-btn::after{transition:transform var(--dur-menu-open,300ms) var(--ease-luxury,cubic-bezier(.22,1,.36,1));}}
+html[data-motion="paused"] .ta-ql-category-btn::after{transition:none;}
+@media(min-width:768px){html body > header > nav[aria-label="Primary"] a{min-width:44px;}}
+@media(min-width:768px) and (max-width:1040px){
+  html body > header{padding-inline:22px;}
+  html body > header > .ta-ql-menu-btn{font-size:12px;gap:4px;}
+  html body > header > nav[aria-label="Primary"]{gap:0 clamp(8px,1.2vw,13px);}
+  html body > header > nav[aria-label="Primary"] a,html body > header > nav[aria-label="Primary"] a[aria-current]{font-size:12px;letter-spacing:.06em;}
+}
+@media(max-width:1023px){.ta-ql-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:767px){
+  html body > header{height:95px;padding:3px 8px;grid-template-columns:auto minmax(0,1fr);grid-template-rows:repeat(2,44px);align-items:start;column-gap:4px;}
+  html body > header > .ta-ql-menu-btn{font-size:12px;gap:4px;padding:0 3px;}
+  .ta-ql-menu-btn .ta-ql-icon,.ta-ql-menu-btn .ta-ql-icon span{width:12px;}
+  html body > header > nav[aria-label="Primary"]{grid-column:2;grid-row:1 / span 2;justify-self:center;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,44px);gap:0;width:100%;max-width:540px;}
+  html body > header > .ta-ql-menu-btn[hidden] + nav[aria-label="Primary"]{grid-column:1 / -1;}
+  html body > header > nav[aria-label="Primary"] a,html body > header > nav[aria-label="Primary"] a[aria-current]{min-width:0;min-height:44px;padding:0 1px;font-size:clamp(10px,3.2vw,14px);letter-spacing:0;white-space:nowrap;overflow-wrap:normal;}
+  .ta-ql-drawer{left:0;right:0;width:100%;max-width:none;}
+  .ta-ql-grid{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 16px;}
+  .ta-ql-heading{display:none;}
+  .ta-ql-category-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .ta-ql-links{padding-left:12px;}
+}
+@media(prefers-reduced-motion:reduce){html[data-motion="active"] .ta-ql-drawer,html[data-motion="active"] .ta-ql-icon span,.ta-ql-category-btn::after{transition:none;}}
+@media(forced-colors:active){.ta-ql-drawer{background:Canvas;color:CanvasText;border:1px solid CanvasText;}.ta-ql-menu-btn,.ta-ql-category-btn,.ta-ql-category-btn::after,.ta-ql-heading,.ta-ql-links a{color:LinkText;}.ta-ql-links a[aria-current="page"]{color:LinkText;outline:1px solid Highlight;}.ta-ql-category-btn::after{transition:none;}}
+/* Phase 5: content-first, scoped quiet motion. No persistent hidden states. */
+@keyframes ta-ql-reveal-in {
+  from { opacity:0; transform:translateY(var(--distance-reveal,14px)); }
+  to { opacity:var(--ta-target-opacity,1); transform:none; }
+}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  html[data-motion="active"][data-ta-ql-ready] body :is(#about,#pursuit,#how-it-works,#authenticity,#contact).is-active .ta-ql-reveal.is-visible {
+    animation:ta-ql-reveal-in var(--dur-reveal,550ms) var(--ease-luxury,cubic-bezier(.22,1,.36,1)) var(--ta-ql-delay,0ms) backwards !important;
+  }
+  html[data-motion="active"][data-ta-ql-ready] body :is(#about,#pursuit,#how-it-works,#authenticity,#contact).is-active .ta-ql-reveal:is(.ta-ql-focus-now,:focus-within) {
+    animation:none !important; transition-delay:0ms !important;
+  }
+  /* Reuse the primary navigation's existing underline geometry. */
+  html[data-motion="active"] body header > nav[aria-label="Primary"] a::after {
+    content:"";position:absolute;left:0;right:.2em;bottom:2px;height:1px;background:#E6C56A;
+    transform:scaleX(0);transform-origin:left center;
+    transition:transform var(--dur-hover,250ms) var(--ease-luxury,cubic-bezier(.22,1,.36,1));
+    pointer-events:none;
+  }
+  html[data-motion="active"] body header > nav[aria-label="Primary"] a:is(:hover,:focus-visible,[aria-current])::after {transform:scaleX(1);}
+  /* Press only in permitted views; do not touch Home, Founder or modal controls. */
+  html[data-motion="active"] body main > section:is(#about,#pursuit,#concierge,#how-it-works,#authenticity,#request,#contact) :is(a.btn,button.btn):not(:disabled) {
+    transition:border-color .25s ease,color .25s ease,background-color .25s ease,transform var(--dur-press,120ms) var(--ease-luxury,cubic-bezier(.22,1,.36,1));
+  }
+  html[data-motion="active"] body main > section:is(#about,#pursuit,#concierge,#how-it-works,#authenticity,#request,#contact) :is(a.btn,button.btn):not(:disabled):active {transform:scale(var(--scale-press,.985));}
+  html body #request .field :is(input,select,textarea):focus:not([aria-invalid="true"]) {
+    box-shadow:0 0 0 2px rgba(245,217,138,.18),0 0 10px rgba(245,217,138,.12);
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  /* Layer over the original background only while pointer is on this card. */
+  html[data-motion="active"] body :is(#concierge,#how-it-works,#authenticity).is-active .ta-ql-bezel-active {
+    background-image:radial-gradient(circle at var(--ta-ql-x,50%) var(--ta-ql-y,50%),rgba(245,217,138,.10),transparent 65%),var(--ta-ql-base-image,none);
+  }
+}
+/* Decorative CSS check; preserve the original live-region text and clipboard handler. */
+html body :is(#request,#contact) .copy-status[data-ta-ql-copied]::before {
+  content:"";display:inline-block;width:.4em;height:.7em;margin-right:.55em;
+  border:solid #E5C158;border-width:0 2px 2px 0;transform:rotate(45deg);vertical-align:.08em;
+}
+@media (forced-colors:active) {
+  html body :is(#request,#contact) .copy-status[data-ta-ql-copied]::before {border-color:CanvasText;}
+}
+/* Phase 11: Pursuit decorative rings removed; Phase 6 missing-leaf guard retained. */
+/* Phase 7: content-only help views. Native disclosures, no additional motion. */
+html body main > section.ta-ql-help {justify-content:flex-start;}
+html body main > section.ta-ql-help > .wrap {max-width:860px;width:100%;min-width:0;}
+.ta-ql-help .ta-ql-help-intro {text-align:center;color:#F7F4EC;margin:0 0 24px;}
+.ta-ql-help .ta-ql-faq-list {width:100%;min-width:0;border-bottom:1px solid #C5A059;}
+.ta-ql-help .ta-ql-faq-item {border-top:1px solid #C5A059;}
+.ta-ql-help .ta-ql-faq-item summary {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:12px 4px;cursor:pointer;list-style:none;text-align:left;font-weight:600;color:#F7F4EC;overflow-wrap:anywhere;}
+.ta-ql-help .ta-ql-faq-item summary::-webkit-details-marker {display:none;}
+.ta-ql-help .ta-ql-faq-indicator {color:#C5A059;flex:0 0 18px;text-align:center;font-size:20px;line-height:1;}
+.ta-ql-help .ta-ql-faq-indicator::before {content:"+";}
+.ta-ql-help .ta-ql-faq-item[open] .ta-ql-faq-indicator::before {content:"−";}
+html body .ta-ql-help .ta-ql-faq-answer {padding:0 4px 14px;margin:0;text-align:left;line-height:1.65;color:#F7F4EC;overflow-wrap:anywhere;}
+html body .ta-ql-help .ta-ql-faq-answer a {color:#C5A059;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}
+.ta-ql-help .ta-ql-help-block {padding:12px 0;border-top:1px solid #C5A059;text-align:left;}
+html body .ta-ql-help .ta-ql-help-block h3 {font-size:1.1rem;color:#C5A059;margin:0 0 8px;text-align:left;}
+html body .ta-ql-help .ta-ql-help-block p {color:#F7F4EC;margin:0 0 8px;line-height:1.65;text-align:left;overflow-wrap:anywhere;}
+.ta-ql-help .ta-ql-help-contact {text-align:center;margin:16px auto 0;}
+.ta-ql-help .ta-ql-help-contact a {display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;color:#C5A059;text-decoration:underline;text-underline-offset:3px;}
+html body .ta-ql-help :is(summary,a):focus-visible,html body footer .ta-ql-accessibility-link:focus-visible {outline:2px solid #F7F4EC;outline-offset:2px;}
+.ta-ql-help :is(summary,a) {scroll-margin-top:calc(var(--header-h,72px) + 8px);}
+@media (max-width:1024px), (any-pointer:coarse) {
+  html body footer .legal-links {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;}
+  html body footer .legal-links a {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding-inline:3px;overflow-wrap:anywhere;text-align:center;}
+  html body footer .legal-links span {margin:0 2px;flex:none;}
+  html body footer .ta-motion-toggle {display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;}
+}
+@media (max-width:767px) {
+  html body footer .legal-links a {flex:1 1 0;}
+}
+@media (forced-colors:active) {
+  .ta-ql-help .ta-ql-faq-item,.ta-ql-help .ta-ql-help-block,.ta-ql-help .ta-ql-faq-list {border-color:CanvasText;}
+  html body .ta-ql-help :is(summary,.ta-ql-faq-answer,.ta-ql-help-block p,.ta-ql-help-block h3,.ta-ql-help-intro,.ta-ql-faq-indicator){color:CanvasText;}
+  html body .ta-ql-help a,html body .ta-ql-help .ta-ql-faq-answer a {color:LinkText;}
+  html body .ta-ql-help :is(summary,a):focus-visible,html body footer .ta-ql-accessibility-link:focus-visible{outline-color:Highlight;}
+}
+/* Phase 8: legal-only reading tools. No motion or stacking changes. */
+html body :is(#privacy-dialog,#terms-dialog) .policy-reading {max-width:754px;line-height:1.75;}
+html body :is(#privacy-dialog,#terms-dialog) .policy-reading :is(p,li),html body :is(#privacy-dialog,#terms-dialog) .policy-reading .wire p {font-size:19px;line-height:1.75;letter-spacing:0;}
+html body :is(#privacy-dialog,#terms-dialog) .policy-reading > :is(p,ul),html body :is(#privacy-dialog,#terms-dialog) .policy-reading .wire p {margin-bottom:14px;}
+html body :is(#privacy-dialog,#terms-dialog) .policy-reading .wire p:last-child {margin-bottom:0;}
+html body :is(#privacy-dialog,#terms-dialog) .policy-reading h3 {margin-block:24px 12px;}
+html body :is(#privacy-dialog,#terms-dialog) .policy-reading .wire h3 {margin-top:0;}
+html body :is(#privacy-dialog,#terms-dialog) .policy-reading .wire a {white-space:normal;overflow-wrap:anywhere;}
+html body :is(#privacy-dialog,#terms-dialog) .policy-reading a {overflow-wrap:anywhere;}
+html body :is(#privacy-dialog,#terms-dialog) .ta-ql-doc-toc {margin:0 0 20px;border-block:1px solid #C5A059;}
+html body :is(#privacy-dialog,#terms-dialog) .ta-ql-doc-toc summary {display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:12px;padding:8px 4px;cursor:pointer;color:#C5A059;font-size:18px;font-weight:600;list-style:none;overflow-wrap:anywhere;}
+html body :is(#privacy-dialog,#terms-dialog) .ta-ql-doc-toc summary::-webkit-details-marker {display:none;}
+html body :is(#privacy-dialog,#terms-dialog) .ta-ql-doc-indicator {flex:none;}
+html body :is(#privacy-dialog,#terms-dialog) .ta-ql-doc-indicator::before {content:"+";}
+html body :is(#privacy-dialog,#terms-dialog) .ta-ql-doc-toc[open] .ta-ql-doc-indicator::before {content:"−";}
+html body :is(#privacy-dialog,#terms-dialog) .ta-ql-doc-toc:not([open]) .ta-ql-doc-links {display:none;}
+html body :is(#privacy-dialog,#terms-dialog) .ta-ql-doc-links {padding:0 0 8px 12px;}
+html body :is(#privacy-dialog,#terms-dialog) .ta-ql-doc-links button,html body :is(#privacy-dialog,#terms-dialog) .ta-ql-doc-top {display:block;width:100%;min-height:44px;border:0;background:transparent;color:#F7F4EC;font:inherit;font-size:18px;line-height:1.45;text-align:left;padding:8px 4px;cursor:pointer;overflow-wrap:anywhere;}
+html body :is(#privacy-dialog,#terms-dialog) .ta-ql-doc-top {width:auto;color:#C5A059;margin:16px auto 0;text-decoration:underline;text-underline-offset:3px;}
+html body :is(#privacy-dialog,#terms-dialog) :is(.ta-ql-doc-toc[hidden],.ta-ql-doc-top[hidden]) {display:none!important;}
+html body :is(#privacy-dialog,#terms-dialog) :is(.ta-ql-doc-toc summary,.ta-ql-doc-links button,.ta-ql-doc-top):focus-visible,html body :is(#privacy-dialog,#terms-dialog) [data-ta-ql-doc-heading]:focus {outline:2px solid #F7F4EC;outline-offset:2px;}
+@media(max-width:1023px) {
+  html body :is(#privacy-dialog,#terms-dialog) .policy-reading :is(p,li),html body :is(#privacy-dialog,#terms-dialog) .policy-reading .wire p {font-size:18px;}
+}
+@media(max-height:420px) {
+  html body :is(#privacy-dialog,#terms-dialog) .policy-reading {padding-top:14px;}
+}
+@media(forced-colors:active) {
+  html body :is(#privacy-dialog,#terms-dialog) .ta-ql-doc-toc {border-color:CanvasText;}
+  html body :is(#privacy-dialog,#terms-dialog) :is(.ta-ql-doc-toc summary,.ta-ql-doc-links button,.ta-ql-doc-top) {color:LinkText;}
+  html body :is(#privacy-dialog,#terms-dialog) :is(.ta-ql-doc-toc summary,.ta-ql-doc-links button,.ta-ql-doc-top):focus-visible,html body :is(#privacy-dialog,#terms-dialog) [data-ta-ql-doc-heading]:focus {outline-color:Highlight;}
+}
+/* Phase 9: owner-approved editorial refinements; six views only. */
+html body :is(#about,#pursuit,#concierge,#how-it-works,#authenticity,#contact) {
+  --ta-ql-editorial-heading:clamp(1.4375rem,calc(1.26rem + .85vw),1.875rem);
+  --ta-ql-editorial-subheading:clamp(1.0625rem,calc(.99rem + .25vw),1.25rem);
+  --ta-ql-editorial-prose:clamp(1.0625rem,calc(1rem + .25vw),1.1875rem);
+  --ta-ql-editorial-card:clamp(1rem,calc(.94rem + .3vw),1.125rem);
+  --ta-ql-editorial-pursuit:clamp(1.0625rem,calc(.8rem + 1.2vw),1.875rem);
+  --ta-ql-editorial-contact:clamp(1.125rem,calc(1rem + .5vw),1.4375rem);
+  --ta-ql-editorial-contact-intro:clamp(1.0625rem,calc(1rem + .2vw),1.125rem);
+}
+html body #about #ta-about-heading,
+html body #pursuit #pursuit-heading,
+html body :is(#concierge,#how-it-works,#authenticity)>.wrap>h2 {
+  font-size:23px;font-size:var(--ta-ql-editorial-heading,23px);line-height:1.25;letter-spacing:.08em;
+  margin-bottom:18px;
+}
+html body #about .ta-founder__copy h3,
+html body #concierge .service-copy .concierge-pillar h3,
+html body :is(#how-it-works,#authenticity) .step-title {
+  font-size:17px;font-size:var(--ta-ql-editorial-subheading,17px);line-height:1.35;letter-spacing:.06em;
+}
+html body #about .ta-founder__copy h3 {margin:20px 0 8px;}
+html body #about .ta-founder__copy p,
+html body #about .ta-founder__copy > p:first-child,
+html body #concierge .service-copy > p {
+  font-size:17px;font-size:var(--ta-ql-editorial-prose,17px);line-height:1.7;letter-spacing:0;
+  max-width:70ch;margin-left:auto;margin-right:auto;margin-bottom:14px;
+}
+html body #concierge .page-subtitle {font-size:17px;font-size:var(--ta-ql-editorial-subheading,17px);line-height:1.4;letter-spacing:0;}
+html body #concierge .service-copy .concierge-pillar p,
+html body :is(#how-it-works,#authenticity) .step p {
+  font-size:16px;font-size:var(--ta-ql-editorial-card,16px);line-height:1.65;letter-spacing:0;
+}
+html body #pursuit .ta-quote-text {
+  font-size:17px;font-size:var(--ta-ql-editorial-pursuit,17px);line-height:1.4;letter-spacing:0;
+}
+html body #contact .card .contact-quote {
+  font-size:18px !important;font-size:var(--ta-ql-editorial-contact,18px) !important;line-height:1.45 !important;letter-spacing:0;
+}
+/* Keep both quotation lines; permit natural wrapping under enlarged text. */
+html body #contact .card .contact-quote .ta-quote-line {white-space:normal !important;max-width:100%;overflow-wrap:anywhere;}
+html body #contact .card .card-intro {
+  font-size:17px;font-size:var(--ta-ql-editorial-contact-intro,17px);line-height:1.6;letter-spacing:0;
+  max-width:70ch;
+}
+html body #about .ta-founder__copy .ta-ql-editorial-link {margin:12px auto 0;text-align:center;}
+html body #about .ta-ql-editorial-link > a {
+  display:inline-flex;align-items:center;min-height:44px;white-space:normal;line-height:1.4;
+  max-width:100%;overflow-wrap:anywhere;color:#F7E28B;text-decoration:underline;text-underline-offset:4px;
+}
+html body #about .ta-ql-editorial-link > a:focus-visible {outline:2px solid currentColor;outline-offset:3px;}
+@media (forced-colors:active) {
+  html body #about .ta-ql-editorial-link > a {color:LinkText;}
+  html body #about .ta-ql-editorial-link > a:focus-visible {outline-color:Highlight;}
+}
 </style>
 
 </head>
@@ -2498,6 +2739,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
 <body>
 
 <header>
+  <button type="button" class="ta-ql-menu-btn" aria-expanded="false" aria-controls="ta-secondary-nav" hidden><span class="ta-ql-icon" aria-hidden="true"><span></span><span></span><span></span></span> Menu</button>
   <nav aria-label="Primary">
     <a class="nav-home" href="#home">Home</a>
     <a href="#about">About</a>
@@ -2508,6 +2750,12 @@ html body [data-portrait-background] { pointer-events: none !important; }
     <a href="#request">Request</a>
     <a href="#contact">Contact</a>
   </nav>
+  <div id="ta-secondary-nav" class="ta-ql-drawer" role="navigation" aria-label="Secondary" hidden inert><div class="ta-ql-drawer-inner"><div class="ta-ql-grid">
+    <div class="ta-ql-category"><div class="ta-ql-heading">Discover</div><button type="button" class="ta-ql-category-btn" aria-expanded="false" aria-controls="ta-ql-links-0">Discover</button><div class="ta-ql-links" id="ta-ql-links-0"><a href="#home">Home</a><a href="#about">About</a><a href="#founder">Founder</a><a href="#pursuit">Pursuit</a></div></div>
+    <div class="ta-ql-category"><div class="ta-ql-heading">Private Acquisitions</div><button type="button" class="ta-ql-category-btn" aria-expanded="false" aria-controls="ta-ql-links-1">Private Acquisitions</button><div class="ta-ql-links" id="ta-ql-links-1"><a href="#concierge">Acquire</a><a href="#how-it-works">How It Works</a><a href="#authenticity">Integrity</a><a href="#request">Request a Watch</a></div></div>
+    <div class="ta-ql-category"><div class="ta-ql-heading">Client Assistance</div><button type="button" class="ta-ql-category-btn" aria-expanded="false" aria-controls="ta-ql-links-2">Client Assistance</button><div class="ta-ql-links" id="ta-ql-links-2"><a href="#contact">Contact</a><a href="#faq">Frequently Asked Questions</a></div></div>
+    <div class="ta-ql-category"><div class="ta-ql-heading">Website Policies</div><button type="button" class="ta-ql-category-btn" aria-expanded="false" aria-controls="ta-ql-links-3">Website Policies</button><div class="ta-ql-links" id="ta-ql-links-3"><a href="#accessibility">Accessibility Statement</a><a href="#privacy-dialog" data-open-policy="privacy-dialog">Privacy Policy</a><a href="#terms-dialog" data-open-policy="terms-dialog">Terms of Use</a></div></div>
+  </div></div></div>
 </header>
 
 <main>
@@ -2542,8 +2790,9 @@ html body [data-portrait-background] { pointer-events: none !important; }
         <p>Trinitas Aeterna Trading LLC is a privately owned firm dedicated to the sourcing and acquisition of fine timepieces. Working exclusively by private appointment, I take the time to understand your personal taste, your aspirations, and what makes a particular watch meaningful to you.</p>
         <h3>The Meaning Behind the Name</h3>
         <p><em>Trinitas Aeterna</em>, Latin for “Eternal Trinity,” honors God the Father, Jesus Christ, and the Holy Spirit. My faith is the cornerstone of my life and business, guiding how I serve you and the care I bring to every search.</p>
-        <h3>The Hallmark of Integrity</h3>
+        <h3>Our Commitment to Service</h3>
         <p>For me, the true measure of a successful acquisition goes far beyond the timepiece itself. It lives in the quiet confidence you feel throughout your search, the discretion with which your privacy is protected, and the enduring trust we build together long after the watch reaches your wrist.</p>
+        <p class="ta-ql-editorial-link"><a href="#concierge">Explore Private Watch Acquisition</a></p>
       </div>
     </div>
     <div class="actions foundation-actions">
@@ -2626,17 +2875,17 @@ html body [data-portrait-background] { pointer-events: none !important; }
 
   <!-- Concierge -->
 
-  <section id="concierge">
+  <section id="concierge" aria-label="Private Watch Acquisition">
     <div class="wrap">
       <h2>Private Watch Acquisition</h2>
-      <p class="page-subtitle">Your search deserves my personal attention.</p>
+      <p class="page-subtitle">You work directly with me, Christian Alexander, from your first inquiry through delivery.</p>
       <div class="showcase service-copy">
         <p>Perhaps you know the exact reference you want. Perhaps you have only a photograph, a memory, or an idea of what you would love to wear. Wherever your search begins, I will take the time to understand what matters most to you.</p>
         <div class="concierge-pillars">
           <article class="concierge-pillar">
             <h3>The Art of Acquisition</h3>
             <p>The smallest details make all the difference. A particular dial, the proportions of a case, or the subtle differences between two references.</p>
-            <p>I approach your search with patience, discretion, and genuine care for every detail that draws you to a watch.</p>
+            <p>My passion for horology informs the care I bring to your search. I approach every detail with patience, discretion, and respect for what makes a timepiece meaningful to you.</p>
           </article>
           <article class="concierge-pillar">
             <h3>Guidance Without Compromise</h3>
@@ -2653,7 +2902,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
 
   <!-- How It Works -->
 
-  <section id="how-it-works">
+  <section id="how-it-works" aria-label="How It Works">
     <div class="wrap">
 
       <h2>How It Works</h2>
@@ -2695,7 +2944,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
 
   <!-- Verification -->
 
-  <section id="authenticity"><div class="wrap">
+  <section id="authenticity" aria-label="Integrity in Every Acquisition"><div class="wrap">
       <h2>Integrity in Every Acquisition</h2>
       <ul class="steps verification-grid">
         <li class="step"><h3 class="step-title">Independent Authentication</h3><p>Every timepiece undergoes independent authentication before delivery. I will explain how your watch is authenticated and what documentation accompanies it.</p></li>
@@ -2712,14 +2961,14 @@ html body [data-portrait-background] { pointer-events: none !important; }
 
   <!-- Private Request -->
 
-  <section id="request">
+  <section id="request" aria-label="Begin Your Search">
     <div class="wrap">
 
       <h2>Begin Your Search</h2>
 
       <p class="response-note">Your inquiry comes straight to me. I read every message personally and respond within 24 hours.</p>
 
-      <p class="form-intro">Share only what you know, whether that is a specific reference or simply a style you admire. Every field is optional, and reaching out carries zero obligation.</p>
+      <p class="form-intro">Share only what you know, whether that is a specific reference or simply a style you admire. Name and Email are required. All other fields are optional, and reaching out carries zero obligation.</p>
 
       <form class="request-form plaque" id="watch-request-form" novalidate>
 
@@ -2737,7 +2986,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
                      type="text"
                      name="name" maxlength="100"
                      autocomplete="name"
-                     placeholder="Full name">
+                     placeholder="Full name" required aria-describedby="request-form-alert">
             </div>
 <div class="field">
               <label for="request-email">Email</label>
@@ -2746,7 +2995,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
                      type="email"
                      autocomplete="email"
                      inputmode="email"
-                     placeholder="Email address"
+                     placeholder="Email address" required
                      aria-describedby="request-form-alert">
             </div>
 <div class="field">
@@ -2873,6 +3122,10 @@ html body [data-portrait-background] { pointer-events: none !important; }
                  href="mailto:Christian@TrinitasCollection.com">Open Email App</a>
 
               <a class="btn"
+                 data-email-alternative hidden
+                 href="mailto:Christian@TrinitasCollection.com">Open Email App</a>
+
+              <a class="btn"
                  data-gmail
                  href="https://mail.google.com/"
                  target="_blank"
@@ -2893,7 +3146,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
 
         </fieldset>
 
-        <p class="form-note" id="request-form-unavailable" role="status">If the request form is unavailable, you can email <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a> directly.</p>
+        <p class="form-note" id="request-form-unavailable" role="status">If the request form is unavailable, you can email <a href="mailto:Christian@TrinitasCollection.com?subject=Private%20Inquiry%20%E2%80%94%20Trinitas%20Collection&amp;body=Hello%2C%20I%20would%20like%20to%20connect%20so%20we%20can%20talk%20watches.">Christian@TrinitasCollection.com</a> directly.</p>
 
         <p class="form-note">For your security, please do not include banking details, passwords, or identification documents. Read our <a href="#privacy-dialog" data-open-policy="privacy-dialog" aria-haspopup="dialog" aria-controls="privacy-dialog" style="text-decoration:underline;color:inherit">Privacy Policy</a>.</p>
 
@@ -2906,7 +3159,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
 
   <!-- Borderless founder contact profile -->
 
-  <section id="contact">
+  <section id="contact" aria-label="Contact">
 
     <div class="card">
 
@@ -2932,15 +3185,15 @@ html body [data-portrait-background] { pointer-events: none !important; }
 
       <div class="actions">
 
-        <a class="btn" id="contact-text" href="sms:+13106003351?body=Hello%20Christian%2C%20I%20would%20like%20to%20discuss%20a%20timepiece%20I%20have%20in%20mind.">Text</a>
+        <a class="btn" id="contact-text" href="sms:+13106003351?body=Hello%2C%20I%20would%20like%20to%20connect%20so%20we%20can%20talk%20watches.">Text</a>
 
         <a class="btn"
            id="card-email"
            data-consult-email
-           href="mailto:Christian@TrinitasCollection.com?subject=Private%20Watch%20Consultation&amp;body=Hello%20Christian%2C%20I%20would%20like%20to%20discuss%20a%20timepiece%20I%20have%20in%20mind.">Email</a>
+           href="mailto:Christian@TrinitasCollection.com?subject=Private%20Inquiry%20%E2%80%94%20Trinitas%20Collection&amp;body=Hello%2C%20I%20would%20like%20to%20connect%20so%20we%20can%20talk%20watches.">Email</a>
 
         <a class="btn"
-           href="https://wa.me/13106003351?text=Hello%20Christian%2C%20I%20would%20like%20to%20discuss%20a%20timepiece%20I%20have%20in%20mind."
+           href="https://wa.me/13106003351?text=Hello%2C%20I%20would%20like%20to%20connect%20so%20we%20can%20talk%20watches."
            target="_blank"
            rel="noopener noreferrer">WhatsApp</a>
 
@@ -2953,7 +3206,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
         <span class="contact-separator" aria-hidden="true">&bull;</span>
 
         <a data-consult-email
-           href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a>
+           href="mailto:Christian@TrinitasCollection.com?subject=Private%20Inquiry%20%E2%80%94%20Trinitas%20Collection&amp;body=Hello%2C%20I%20would%20like%20to%20connect%20so%20we%20can%20talk%20watches.">Christian@TrinitasCollection.com</a>
 
       </div>
 
@@ -2993,6 +3246,92 @@ html body [data-portrait-background] { pointer-events: none !important; }
 
   </section>
 
+  <!-- Phase 7: owner-approved help content -->
+  <section id="faq" class="ta-ql-help" aria-labelledby="ta-ql-faq-heading">
+    <div class="wrap">
+      <h2 id="ta-ql-faq-heading">Frequently Asked Questions</h2>
+      <p class="ta-ql-help-intro"><em>Private watch acquisition, made clear.</em></p>
+      <div class="ta-ql-faq-list">
+        <details class="ta-ql-faq-item">
+          <summary>What is Trinitas Collection?<span class="ta-ql-faq-indicator" aria-hidden="true"></span></summary>
+          <p class="ta-ql-faq-answer">Trinitas Collection is the official website of Trinitas Aeterna Trading LLC, an independent private watch sourcing and acquisition firm.</p>
+        </details>
+        <details class="ta-ql-faq-item">
+          <summary>How does private watch acquisition work?<span class="ta-ql-faq-indicator" aria-hidden="true"></span></summary>
+          <p class="ta-ql-faq-answer">I begin by understanding your preferences, research suitable timepieces, and present available options for your review. Independent authentication and delivery arrangements follow in accordance with our separately agreed acquisition terms.</p>
+        </details>
+        <details class="ta-ql-faq-item">
+          <summary>Do I need to know the exact watch reference?<span class="ta-ql-faq-indicator" aria-hidden="true"></span></summary>
+          <p class="ta-ql-faq-answer">No. You may begin with a brand, a photograph, a particular style, or simply an idea of the timepiece you would like to own.</p>
+        </details>
+        <details class="ta-ql-faq-item">
+          <summary>Does submitting an inquiry create an obligation?<span class="ta-ql-faq-indicator" aria-hidden="true"></span></summary>
+          <p class="ta-ql-faq-answer">No. Submitting an inquiry does not create a purchase obligation or require a financial commitment.</p>
+        </details>
+        <details class="ta-ql-faq-item">
+          <summary>How is authenticity verified?<span class="ta-ql-faq-indicator" aria-hidden="true"></span></summary>
+          <p class="ta-ql-faq-answer">Every timepiece undergoes independent authentication before delivery. I will explain the verification process and the available supporting documentation.</p>
+        </details>
+        <details class="ta-ql-faq-item">
+          <summary>How is the acquisition price determined?<span class="ta-ql-faq-indicator" aria-hidden="true"></span></summary>
+          <p class="ta-ql-faq-answer">You receive a written breakdown of the acquisition price, applicable taxes, fees and terms for review before making a financial commitment.</p>
+        </details>
+        <details class="ta-ql-faq-item">
+          <summary>How do I make a secure payment?<span class="ta-ql-faq-indicator" aria-hidden="true"></span></summary>
+          <p class="ta-ql-faq-answer">Direct payments must be made exclusively to the designated business account of Trinitas Aeterna Trading LLC. Always verify payment instructions by calling <a href="tel:+13106003351">(310) 600-3351</a>, using the number published on this website.</p>
+        </details>
+        <details class="ta-ql-faq-item">
+          <summary>How is my timepiece delivered?<span class="ta-ql-faq-indicator" aria-hidden="true"></span></summary>
+          <p class="ta-ql-faq-answer">Delivery arrangements, available transit insurance and applicable coverage limits are confirmed before dispatch. A signature is required upon delivery.</p>
+        </details>
+        <details class="ta-ql-faq-item">
+          <summary>What are your cancellation, return and warranty policies?<span class="ta-ql-faq-indicator" aria-hidden="true"></span></summary>
+          <p class="ta-ql-faq-answer">These matters are addressed in separately agreed acquisition terms and our <a href="#terms-dialog" data-open-policy="terms-dialog" aria-haspopup="dialog" aria-controls="terms-dialog">Terms of Use</a>. Applicable mandatory consumer rights remain unaffected. Independent marketplace transactions are subject to their applicable terms and protections.</p>
+        </details>
+        <details class="ta-ql-faq-item">
+          <summary>Do you have a retail showroom?<span class="ta-ql-faq-indicator" aria-hidden="true"></span></summary>
+          <p class="ta-ql-faq-answer">No. Trinitas Aeterna Trading LLC operates exclusively by private appointment and does not maintain a public retail showroom.</p>
+        </details>
+        <details class="ta-ql-faq-item">
+          <summary>Are you affiliated with watch manufacturers?<span class="ta-ql-faq-indicator" aria-hidden="true"></span></summary>
+          <p class="ta-ql-faq-answer">No. Trinitas Aeterna Trading LLC is independent and is not an authorized dealer of, affiliated with, or endorsed by any watch manufacturer.</p>
+        </details>
+        <details class="ta-ql-faq-item">
+          <summary>How can I begin my search?<span class="ta-ql-faq-indicator" aria-hidden="true"></span></summary>
+          <p class="ta-ql-faq-answer">Visit the <a href="#request">Request page</a> or <a href="#contact">contact me directly</a>. The website inquiry form requires your name and email address; all other fields are optional.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="accessibility" class="ta-ql-help" aria-labelledby="ta-ql-accessibility-heading">
+    <div class="wrap">
+      <h2 id="ta-ql-accessibility-heading">Accessibility Statement</h2>
+      <div class="ta-ql-help-block">
+        <h3>Our Commitment</h3>
+        <p>Trinitas Aeterna Trading LLC is committed to providing a welcoming and accessible online experience for all visitors, including people with disabilities.</p>
+      </div>
+      <div class="ta-ql-help-block">
+        <h3>Accessibility Standards</h3>
+        <p>We use the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA as our accessibility improvement target. Full conformance has not yet been independently established.</p>
+      </div>
+      <div class="ta-ql-help-block">
+        <h3>Accessibility Features</h3>
+        <p>Our website incorporates keyboard navigation, visible focus indicators, responsive layouts, reduced-motion preferences, and a Pause Motion control that allows visitors to reduce decorative movement.</p>
+      </div>
+      <div class="ta-ql-help-block">
+        <h3>Ongoing Improvements</h3>
+        <p>We continue to evaluate website accessibility and compatibility across browsers and devices. Some features, including external communication applications, may behave differently depending on your device and assistive technology.</p>
+      </div>
+      <div class="ta-ql-help-block">
+        <h3>Personal Assistance</h3>
+        <p>If you encounter an accessibility barrier or need assistance accessing information or submitting an inquiry, please contact me directly. I welcome your feedback and will work with you to provide an appropriate alternative.</p>
+      </div>
+      <div class="ta-ql-help-contact">
+        <p>Christian Alexander<br>Founder<br>Trinitas Aeterna Trading LLC</p>
+        <p><a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br><a href="tel:+13106003351">(310) 600-3351</a></p>
+      </div>
+    </div>
+  </section>
 </main>
 
 
@@ -3008,6 +3347,20 @@ html body [data-portrait-background] { pointer-events: none !important; }
 </div>
 <div class="policy-scroll" tabindex="0" role="region" aria-label="Privacy Policy document">
 <div class="policy-reading">
+<details class="ta-ql-doc-toc" hidden>
+<summary>Document Contents<span class="ta-ql-doc-indicator" aria-hidden="true"></span></summary>
+<div class="ta-ql-doc-links">
+<button type="button" data-ta-ql-jump="ta-ql-priv-sec-1">Wire Transfer Safety</button>
+<button type="button" data-ta-ql-jump="ta-ql-priv-sec-2">1. Purpose and Scope</button>
+<button type="button" data-ta-ql-jump="ta-ql-priv-sec-3">2. Information We May Receive</button>
+<button type="button" data-ta-ql-jump="ta-ql-priv-sec-4">3. How We Use Information</button>
+<button type="button" data-ta-ql-jump="ta-ql-priv-sec-5">4. Third Party Services and Transactions</button>
+<button type="button" data-ta-ql-jump="ta-ql-priv-sec-6">5. Payment Information and Financial Transactions</button>
+<button type="button" data-ta-ql-jump="ta-ql-priv-sec-7">6. Security and Information Retention</button>
+<button type="button" data-ta-ql-jump="ta-ql-priv-sec-8">7. Children's Privacy</button>
+<button type="button" data-ta-ql-jump="ta-ql-priv-sec-9">8. Privacy Inquiries and Policy Updates</button>
+</div>
+</details>
 <div class="wire"><h3>Wire Transfer Safety</h3><p>Official wire transfer instructions for direct transactions with Trinitas Aeterna Trading LLC are issued exclusively by Trinitas Aeterna Trading LLC through its authorized representatives. Send direct payments only to the designated business bank account held in the name of Trinitas Aeterna Trading LLC. Never send funds to an individual or a third party.</p><p>Before transferring funds, clients must verbally verify all payment instructions by calling the official business telephone number at <a href="tel:+13106003351">(310) 600-3351</a>, as published on TrinitasCollection.com.</p><p>Never rely solely on payment instructions received through email, text message, or WhatsApp. If payment details appear different or unexpected, do not transfer funds until the instructions have been independently verified.</p><p>Always obtain the verification telephone number directly from TrinitasCollection.com, rather than relying on a telephone number provided in a payment message. If you suspect a fraudulent transfer, contact your bank immediately and notify Trinitas Aeterna Trading LLC without delay.</p></div>
 <h3>1. Purpose and Scope</h3>
 <p>TrinitasCollection.com is owned and operated by Trinitas Aeterna Trading LLC, a Texas limited liability company. All business, transactions, and client communications are conducted solely under Trinitas Aeterna Trading LLC.</p>
@@ -3019,7 +3372,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
 <h4 class="policy-subheading">A. Information You Provide</h4>
 <p>When you contact us or engage in a transaction, we may receive information including:</p>
 <ul><li>Your name, email address, telephone number, city, state, country, and messaging details.</li><li>Timepiece preferences, including brand, model, reference number, preferred year, condition, box and papers, price range, and timeline, along with photographs, serial numbers, and related correspondence.</li><li>Transaction records, invoices, payment confirmations, shipping addresses, and delivery information.</li><li>Identification information when reasonably necessary for transaction verification, fraud prevention, or applicable legal requirements.</li></ul>
-<p>All fields within our website inquiry form are optional.</p>
+<p>Name and Email are required when using our website inquiry form. All other fields are optional.</p>
 <h4 class="policy-subheading">B. Website Inquiry Form</h4>
 <p>Our inquiry form prepares a message within your browser. The information entered is not submitted to or stored in a website database.</p>
 <p>When you choose to continue through email, text message, or WhatsApp, your selected communication provider may receive and process the prepared information under its own privacy practices.</p>
@@ -3068,6 +3421,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
 <p>You may contact Trinitas Aeterna Trading LLC with privacy questions or requests concerning personal information handled directly by our company, including requests for access, correction, or deletion. To make a request, email us with the subject line "Privacy Rights Request" or call us.</p>
 <p>Requests will be reviewed and addressed in accordance with applicable law, subject to appropriate identity verification and legitimate information retention requirements.</p><p><strong>Trinitas Aeterna Trading LLC</strong></p><p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br><strong>Telephone:</strong> <a href="tel:+13106003351">(310) 600-3351</a><br><strong>Website:</strong> <a href="https://trinitascollection.com">https://trinitascollection.com</a></p><p>We may update this Privacy Policy from time to time to reflect changes in our business practices, website operations, or applicable legal requirements. Revised versions will be published on this website with an updated effective date.</p><p>If we make material changes to how we collect, use, disclose, or protect personal information, we will provide prominent notice on our website before those changes take effect, unless otherwise required by applicable law. We encourage visitors to review this Privacy Policy periodically.</p><p>Nothing in this Privacy Policy is intended to waive or limit any rights or remedies that cannot lawfully be waived or limited.</p>
 
+<button type="button" class="ta-ql-doc-top" hidden>Back to Top</button>
 <div class="policy-bottom-actions"><button class="btn" type="button" data-close-policy aria-label="Close Privacy Policy">Close</button></div>
 </div></div></div></dialog>
 <dialog class="privacy-dialog" id="terms-dialog" aria-labelledby="terms-title"><div class="privacy-dialog-inner policy">
@@ -3080,10 +3434,23 @@ html body [data-portrait-background] { pointer-events: none !important; }
 </div>
 <div class="policy-scroll" tabindex="0" role="region" aria-label="Terms of Use document">
 <div class="policy-reading">
+<details class="ta-ql-doc-toc" hidden>
+<summary>Document Contents<span class="ta-ql-doc-indicator" aria-hidden="true"></span></summary>
+<div class="ta-ql-doc-links">
+<button type="button" data-ta-ql-jump="ta-ql-terms-sec-1">1. Purpose and Scope</button>
+<button type="button" data-ta-ql-jump="ta-ql-terms-sec-2">2. Inquiries and Acquisition Terms</button>
+<button type="button" data-ta-ql-jump="ta-ql-terms-sec-3">3. Professional Scope</button>
+<button type="button" data-ta-ql-jump="ta-ql-terms-sec-4">4. Intellectual Property and Brand Identity</button>
+<button type="button" data-ta-ql-jump="ta-ql-terms-sec-5">5. Manufacturer Non-Affiliation</button>
+<button type="button" data-ta-ql-jump="ta-ql-terms-sec-6">6. Website Use and External Services</button>
+<button type="button" data-ta-ql-jump="ta-ql-terms-sec-7">7. Website Availability and Applicable Law</button>
+<button type="button" data-ta-ql-jump="ta-ql-terms-sec-8">8. Contact and Updates</button>
+</div>
+</details>
 <h3>1. Purpose and Scope</h3>
 <p>TrinitasCollection.com is owned and operated by Trinitas Aeterna Trading LLC, a Texas limited liability company. All business, transactions, and client communications are conducted solely under Trinitas Aeterna Trading LLC.</p>
 <p>TrinitasCollection.com (the "Website") is an informational website dedicated to private timepiece sourcing and acquisitions. In these Terms of Use, "we," "us," and "our" refer to Trinitas Aeterna Trading LLC.</p>
-<p>These Terms of Use govern the use of the Website and should be read alongside our <a href="#privacy-dialog" data-open-policy="privacy-dialog">Privacy Policy</a>.</p>
+<p>These Terms of Use govern the use of the Website and should be read alongside our <a href="#privacy-dialog" data-open-policy="privacy-dialog" aria-haspopup="dialog" aria-controls="privacy-dialog">Privacy Policy</a>.</p>
 <p>Trinitas Aeterna Trading LLC operates exclusively by private appointment and does not maintain a public retail showroom.</p>
 <h3>2. Inquiries and Acquisition Terms</h3>
 <p>Information presented on this Website is provided for general informational purposes. Illustrative timepiece references and acquisition budgets do not constitute offers, guarantees of availability, or commitments regarding pricing.</p>
@@ -3118,6 +3485,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
 <p>These Terms of Use may be updated from time to time to reflect changes in our business practices, Website operations, or applicable legal requirements. Updates take effect upon publication with a revised effective date and do not modify previously agreed acquisition terms.</p>
 <p>Questions may be directed to:</p><p><strong>Trinitas Aeterna Trading LLC</strong></p><p><strong>Email:</strong> <a href="mailto:Christian@TrinitasCollection.com">Christian@TrinitasCollection.com</a><br><strong>Telephone:</strong> <a href="tel:+13106003351">(310) 600-3351</a><br><strong>Website:</strong> <a href="https://trinitascollection.com">https://trinitascollection.com</a></p>
 
+<button type="button" class="ta-ql-doc-top" hidden>Back to Top</button>
 <div class="policy-bottom-actions"><button class="btn" type="button" data-close-policy aria-label="Close Terms of Use">Close</button></div>
 </div></div></div></dialog>
 
@@ -3139,10 +3507,10 @@ html body [data-portrait-background] { pointer-events: none !important; }
 
 <footer>
   <p class="tag">The official website of Trinitas Aeterna Trading LLC.</p>
-  <p>&copy; <span id="year">2026</span> Trinitas Aeterna Trading LLC. All rights reserved.</p>
+  <p>&copy; <span id="year">2027</span> Trinitas Aeterna Trading LLC. All rights reserved.</p>
   <p class="small">An independent private watch sourcing and acquisition firm. Not affiliated with, sponsored by, or an authorized dealer for any watch brand or manufacturer.</p>
-  <p class="legal-links"><a href="#privacy-dialog" data-open-policy="privacy-dialog" aria-haspopup="dialog" aria-controls="privacy-dialog">Privacy Policy</a><span aria-hidden="true"> | </span><a href="#terms-dialog" data-open-policy="terms-dialog" aria-haspopup="dialog" aria-controls="terms-dialog">Terms of Use</a></p>
-<button type="button" class="ta-motion-toggle" aria-pressed="false">Pause shimmer</button>
+  <p class="legal-links"><a href="#privacy-dialog" data-open-policy="privacy-dialog" aria-haspopup="dialog" aria-controls="privacy-dialog">Privacy Policy</a><span aria-hidden="true"> | </span><a href="#terms-dialog" data-open-policy="terms-dialog" aria-haspopup="dialog" aria-controls="terms-dialog">Terms of Use</a><span aria-hidden="true"> | </span><a class="ta-ql-accessibility-link" href="#accessibility">Accessibility Statement</a></p>
+<button type="button" class="ta-motion-toggle">Pause Motion</button>
 </footer>
 
 <script>
@@ -3171,10 +3539,54 @@ html body [data-portrait-background] { pointer-events: none !important; }
   /* Dedicated views and browser history */
 
   const views=[...document.querySelectorAll('main>section[id]')];
-  const nav=[...document.querySelectorAll('header nav a')];
+  const nav=[...document.querySelectorAll('header > nav[aria-label="Primary"] a')];
 
   const header=document.querySelector('header');
-  const measureHeader=()=>root.style.setProperty('--nav-height',header.offsetHeight+'px');
+  const measureHeader=()=>{const height=header.offsetHeight+'px';root.style.setProperty('--nav-height',height);root.style.setProperty('--header-h',height);root.style.setProperty('--header-height',height);};
+  const menuBtn=document.querySelector('.ta-ql-menu-btn'), drawer=document.getElementById('ta-secondary-nav');
+  const mobileMenu=matchMedia('(max-width:767px)');
+  let menuTimer=0, menuScrollY=0;
+  function menuMotion(){return root.dataset.motion==='active'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;}
+  function syncMenuScrollLock(restoreScroll=true){
+    const lock=menuBtn.getAttribute('aria-expanded')==='true'&&mobileMenu.matches;
+    if(lock&&!root.classList.contains('menu-open')){
+      menuScrollY=window.scrollY;
+      root.style.setProperty('--menu-scroll-y',menuScrollY+'px');
+      root.classList.add('menu-open');
+    }else if(!lock&&root.classList.contains('menu-open')){
+      root.classList.remove('menu-open');
+      root.style.removeProperty('--menu-scroll-y');
+      if(restoreScroll)window.scrollTo({top:menuScrollY,left:0,behavior:'instant'});
+      menuScrollY=0;
+    }
+  }
+  function closeMenu(immediate,restore,restoreScroll=true){
+    clearTimeout(menuTimer);
+    const wasOpen=menuBtn.getAttribute('aria-expanded')==='true';
+    menuBtn.setAttribute('aria-expanded','false');drawer.setAttribute('data-open','false');drawer.setAttribute('inert','');syncMenuScrollLock(restoreScroll);
+    if(immediate||!menuMotion()||!wasOpen){drawer.hidden=true;}else{menuTimer=setTimeout(()=>{drawer.hidden=true;},200);}
+    if(restore&&wasOpen)focusQuietly(menuBtn);
+  }
+  function syncMenuCategories(){drawer.querySelectorAll('.ta-ql-category-btn').forEach(btn=>{document.getElementById(btn.getAttribute('aria-controls')).hidden=mobileMenu.matches&&btn.getAttribute('aria-expanded')!=='true';});syncMenuScrollLock();}
+  menuBtn.hidden=false;syncMenuCategories();
+  menuBtn.addEventListener('click',()=>{
+    if(menuBtn.getAttribute('aria-expanded')==='true'){closeMenu(false,true);return;}
+    if(document.querySelector('dialog[open]'))return;
+    try {window.__taClosePortrait?.();} catch (_) {}
+    if(document.querySelector('dialog[open]'))return;
+    clearTimeout(menuTimer);drawer.hidden=false;drawer.removeAttribute('inert');void drawer.offsetHeight;drawer.scrollTop=0;drawer.setAttribute('data-open','true');menuBtn.setAttribute('aria-expanded','true');syncMenuScrollLock();
+  });
+  drawer.querySelectorAll('.ta-ql-category-btn').forEach(btn=>btn.addEventListener('click',()=>{btn.setAttribute('aria-expanded',String(btn.getAttribute('aria-expanded')!=='true'));syncMenuCategories();}));
+  drawer.addEventListener('click',e=>{
+    const link=e.target.closest('.ta-ql-links a');
+    if(!link||link.hasAttribute('data-open-policy')||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    closeMenu(true,true,false);
+  });
+  window.addEventListener('resize',syncMenuCategories);
+  document.addEventListener('click',e=>{if(!drawer.contains(e.target)&&!menuBtn.contains(e.target)&&menuBtn.getAttribute('aria-expanded')==='true')closeMenu(false,drawer.contains(document.activeElement));});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuBtn.getAttribute('aria-expanded')==='true'&&!document.querySelector('dialog[open]')){e.preventDefault();e.stopImmediatePropagation();closeMenu(false,true);}},true);
+  new MutationObserver(()=>{if(!menuMotion())closeMenu(true,drawer.contains(document.activeElement));}).observe(root,{attributes:true,attributeFilter:['data-motion']});
+  window.__taCloseSecondaryMenu=()=>closeMenu(true,drawer.contains(document.activeElement));
   if(typeof ResizeObserver==='function')new ResizeObserver(measureHeader).observe(header);
   window.addEventListener('resize',measureHeader);
   if('scrollRestoration' in history)history.scrollRestoration='manual';
@@ -3232,10 +3644,19 @@ html body [data-portrait-background] { pointer-events: none !important; }
   forced.addEventListener?.('change',refreshSignatures);
 
   let lastViewHash = null;
+  let activeVT = null, navToken = 0;
+  const skipNavigationTransition = () => {
+    if (activeVT && typeof activeVT.skipTransition === 'function') {
+      try { activeVT.skipTransition(); } catch (_) {}
+    }
+  };
+  new MutationObserver(() => {
+    if (root.dataset.motion === 'paused') skipNavigationTransition();
+  }).observe(root,{attributes:true,attributeFilter:['data-motion']});
   const showView=(focus=false,forceTop=false)=>{
+    closeMenu(true,drawer.contains(document.activeElement),false);
     const hash = location.hash.slice(1);
     const previousHash = lastViewHash;
-    lastViewHash = hash;
     const letterLink = hash === 'founder-letter';
     const legalHash = ['privacy','privacy-dialog','terms-dialog'].includes(hash);
     const viewId = legalHash ? (root.dataset.view || 'home') : letterLink ? 'founder' : hash;
@@ -3244,6 +3665,15 @@ html body [data-portrait-background] { pointer-events: none !important; }
     if (!view) return;
     const changed = root.dataset.view !== view.id || !root.classList.contains('js');
 
+    if (changed && typeof window.__taQLParallaxLeave === 'function') window.__taQLParallaxLeave();
+    const token = ++navToken;
+    skipNavigationTransition();
+    activeVT = null;
+    let applied = false;
+    const applyView = () => {
+      if (token !== navToken || applied) return;
+      applied = true;
+      lastViewHash = hash;
     // Close an enlarged founder portrait before changing page view.
     if (changed && typeof window.__taClosePortrait === 'function') window.__taClosePortrait();
 
@@ -3289,6 +3719,14 @@ html body [data-portrait-background] { pointer-events: none !important; }
 
     });
 
+    window.__taSyncSecondaryCurrent = activeId => {
+      drawer.querySelectorAll('.ta-ql-links a').forEach(a=>{
+        const key=a.getAttribute('href').slice(1);
+        if(key===activeId)a.setAttribute('aria-current','page');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    window.__taSyncSecondaryCurrent(activePolicy && policyIsOpen(activePolicy) ? activePolicy.id : view.id);
     measureHeader();
     const samePageAnchorChanged = previousHash !== hash && (hash === 'about' || letterLink);
     if (changed || forceTop || samePageAnchorChanged) {
@@ -3298,14 +3736,31 @@ html body [data-portrait-background] { pointer-events: none !important; }
         focusQuietly(destination);
       }
       if (letterLink) {
-        requestAnimationFrame(()=>{
-          if(location.hash==='#'+hash)destination.scrollIntoView({block:'start',behavior:'auto'});
-        });
+        destination.scrollIntoView({block:'start',behavior:'instant'});
       } else {
         window.scrollTo({top:0,left:0,behavior:"instant"});
       }
     }
 
+    if (changed && typeof window.__taQLViewChanged === 'function') {
+      window.__taQLViewChanged(view);
+    }
+    if (typeof window.__taQLParallaxView === 'function') window.__taQLParallaxView();
+    };
+    const eligible = previousHash !== null && changed && !legalHash &&
+      !document.querySelector('dialog[open]') && root.dataset.motion === 'active' &&
+      !reduced.matches && !forced.matches && !document.hidden &&
+      typeof document.startViewTransition === 'function';
+    if (!eligible) { applyView(); return; }
+    try {
+      const vt = document.startViewTransition(applyView);
+      activeVT = vt;
+      if (vt && vt.ready) Promise.resolve(vt.ready).catch(()=>{});
+      if (vt && vt.updateCallbackDone) Promise.resolve(vt.updateCallbackDone).catch(()=>{applyView();});
+      if (vt && vt.finished) Promise.resolve(vt.finished).catch(()=>{applyView();}).then(()=>{
+        if (activeVT === vt) activeVT = null;
+      });
+    } catch (_) { applyView(); }
   };
 
   document.addEventListener('click',e=>{
@@ -3364,6 +3819,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
       try { window.__taClosePortrait(); } catch (_) {}
     }
     syncModalState();
+    window.__taSyncSecondaryCurrent?.(root.dataset.view || 'home');
     if (['#privacy','#privacy-dialog','#terms-dialog'].includes(location.hash)) {
       try { history.replaceState(history.state, '', '#' + (root.dataset.view || 'home')); synchronizedHash = location.hash; } catch (_) {}
     }
@@ -3389,6 +3845,8 @@ html body [data-portrait-background] { pointer-events: none !important; }
     if (!switching) finishPolicyClose(d);
   }
   function openPolicy(id, trigger) {
+    if(trigger && drawer.contains(trigger))trigger=menuBtn;
+    closeMenu(true,false,false);
     const d=document.getElementById(id);
     if (!d || !policies.includes(d) || (activePolicy===d && policyIsOpen(d))) return;
     /* Force-close portrait viewer before any legal dialog opens (mutual exclusion) */
@@ -3418,6 +3876,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
       d.setAttribute('open','');
     }
     syncModalState();
+    window.__taSyncSecondaryCurrent?.(d.id);
     focusQuietly(d.querySelector('[data-close-policy]'));
     d.querySelector('.policy-scroll').scrollTop=policyScroll.get(d)||0;
     if (!native) lockPolicyBackground();
@@ -3427,6 +3886,47 @@ html body [data-portrait-background] { pointer-events: none !important; }
     e.preventDefault();
     openPolicy(trigger.dataset.openPolicy,trigger);
   }));
+  /* Phase 8: enhance the existing policy readers, not the router or modal lifecycle. */
+  policies.forEach(function(d) {
+    var toc=d.querySelector('.ta-ql-doc-toc'), top=d.querySelector('.ta-ql-doc-top');
+    var scroll=d.querySelector('.policy-scroll'), header=d.querySelector('.policy-header');
+    var title=d.querySelector('.policy-title-block h2'), reading=d.querySelector('.policy-reading');
+    if (!toc || !top || !scroll || !header || !title || !reading) return;
+    var headings=reading.querySelectorAll('h3'), jumps=toc.querySelectorAll('button[data-ta-ql-jump]');
+    if (headings.length!==jumps.length) return;
+    var targets={}, i, key;
+    for (i=0;i<headings.length;i++) {
+      key=jumps[i].getAttribute('data-ta-ql-jump');
+      if (!key || document.getElementById(key) || headings[i].textContent.trim()!==jumps[i].textContent.trim()) return;
+      targets[key]=headings[i];
+    }
+    for (i=0;i<headings.length;i++) {
+      key=jumps[i].getAttribute('data-ta-ql-jump');
+      headings[i].id=key;
+      headings[i].setAttribute('tabindex','-1');
+      headings[i].setAttribute('data-ta-ql-doc-heading','');
+    }
+    title.setAttribute('tabindex','-1');
+    function jump(e) {
+      e.preventDefault();e.stopPropagation();
+      if (activePolicy!==d || !policyIsOpen(d)) return;
+      var target=targets[e.currentTarget.getAttribute('data-ta-ql-jump')];
+      if (!target || !reading.contains(target)) return;
+      var viewport=scroll.getBoundingClientRect(), head=header.getBoundingClientRect();
+      var reserved=Math.max(0,head.bottom-viewport.top);
+      var y=scroll.scrollTop+target.getBoundingClientRect().top-viewport.top-scroll.clientTop-reserved-16;
+      try {target.focus({preventScroll:true});} catch (_) {target.focus();}
+      scroll.scrollTop=Math.max(0,y);
+    }
+    for (i=0;i<jumps.length;i++) jumps[i].addEventListener('click',jump);
+    top.addEventListener('click',function(e) {
+      e.preventDefault();e.stopPropagation();
+      if (activePolicy!==d || !policyIsOpen(d)) return;
+      try {title.focus({preventScroll:true});} catch (_) {title.focus();}
+      scroll.scrollTop=0;
+    });
+    toc.hidden=false;top.hidden=false;
+  });
   policies.forEach(d=>{
     d.querySelectorAll('[data-close-policy]').forEach(button=>button.addEventListener('click',()=>closePolicy(d)));
     d.addEventListener('cancel',e=>{e.preventDefault();closePolicy(d);});
@@ -3443,10 +3943,11 @@ html body [data-portrait-background] { pointer-events: none !important; }
     if (!policyIsOpen(d)) return;
     if (e.key==='Escape') {e.preventDefault();closePolicy(d);return;}
     if (e.key!=='Tab') return;
-    const items=[...d.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')]
-      .filter(el=>el.getClientRects().length);
+    const items=[...d.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"],.ta-ql-doc-toc summary')]
+      .filter(el=>el.getClientRects().length && (!el.closest('.ta-ql-doc-toc:not([open])') || el.tagName==='SUMMARY'));
     if (!items.length) return;
     const first=items[0],last=items[items.length-1],focused=document.activeElement;
+    if (focused && d.contains(focused) && focused.hasAttribute('data-ta-ql-doc-heading')) return;
     if (!items.includes(focused) || (e.shiftKey && focused===first) || (!e.shiftKey && focused===last)) {
       e.preventDefault();
       const next=e.shiftKey?last:first;
@@ -3463,6 +3964,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
   // A history traversal may fire popstate and hashchange for the same URL.
   let synchronizedHash;
   const syncRoute = (focus=false) => {
+    closeMenu(true,drawer.contains(document.activeElement),false);
     if (synchronizedHash === location.hash) return;
     synchronizedHash = location.hash;
     showView(focus && !['#privacy','#privacy-dialog','#terms-dialog'].includes(location.hash));
@@ -3475,12 +3977,16 @@ html body [data-portrait-background] { pointer-events: none !important; }
   /* Private inquiry */
 
   const form=document.getElementById('watch-request-form');
+  const INQUIRY_GREETING='Hello, I would like to connect so we can talk watches.';
+  const INQUIRY_SUBJECT='Private Inquiry — Trinitas Collection';
 
   const field=name=>
     String(new FormData(form).get(name)||'').trim();
 
   // WEB-07: version and request identity are scoped to each independent preview.
   const previewState=new WeakMap();
+  let clipboardWritePending=false;
+  const clipboardRetryNotices=new Map();
   function stateFor(panel) {
     if (!previewState.has(panel)) previewState.set(panel,{inquiryVersion:0,clipboardRequestId:0});
     return previewState.get(panel);
@@ -3489,6 +3995,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
     const state=stateFor(panel);
     state.inquiryVersion++;
     state.clipboardRequestId++;
+    clipboardRetryNotices.delete(panel);
   }
   const formPanel=document.getElementById('form-email-fallback');
   function resetPreview(panel) {
@@ -3503,6 +4010,11 @@ html body [data-portrait-background] { pointer-events: none !important; }
     panel.querySelector('[data-length-notice]').hidden=true;
     panel.querySelector('[data-native]').href='mailto:'+EMAIL;
     panel.querySelector('[data-gmail]').href='https://mail.google.com/';
+    const alternative=panel.querySelector('[data-email-alternative]');
+    if (alternative) {
+      alternative.hidden=true;
+      alternative.href='mailto:'+EMAIL;
+    }
   }
   function onInquiryEdit(e) {
     if (!formPanel.contains(e.target)) resetPreview(formPanel);
@@ -3533,56 +4045,49 @@ html body [data-portrait-background] { pointer-events: none !important; }
       .filter(([,name])=>field(name))
       .map(([label,name])=>`${label}: ${field(name)}`);
 
-    const greeting=field('watch')
-      ? 'Hello Christian, I would like help sourcing a watch.'
-      : 'Hello Christian, I would like a complimentary watch sourcing consultation.';
-
     return [
-      greeting,
+      INQUIRY_GREETING,
       details.join('\n'),
       `Preferred Reply Method: ${method}`
     ].filter(Boolean).join('\n\n');
 
   };
 
-  /* Validate email only when voluntarily provided */
+  /* Validate the required Name and Email before preparing any Request. */
 
+  const nameField=document.getElementById('request-name');
   const emailField=document.getElementById('request-email');
   const formAlert=document.getElementById('request-form-alert');
 
+  function clearFormError() {
+    formAlert.hidden=true;
+    formAlert.textContent='';
+    nameField.removeAttribute('aria-invalid');
+    emailField.removeAttribute('aria-invalid');
+  }
+
   const valid=()=>{
+    const nameOK=Boolean(field('name'));
+    const emailOK=Boolean(field('email')) &&
+      emailField.validity.valid && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field('email'));
 
-    const ok=
-      !field('email') ||
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field('email'));
+    clearFormError();
+    if (nameOK && emailOK) return true;
 
-    formAlert.hidden=ok;
-
-    formAlert.textContent=ok
-      ? ''
-      : 'Please check your email address or leave it blank.';
-
-    if(ok) {
-
-      emailField.removeAttribute('aria-invalid');
-
-    } else {
-
-      emailField.setAttribute('aria-invalid','true');
-      emailField.focus();
-
-    }
-
-    return ok;
-
+    resetPreview(formPanel);
+    if (!nameOK) nameField.setAttribute('aria-invalid','true');
+    if (!emailOK) emailField.setAttribute('aria-invalid','true');
+    formAlert.textContent=!nameOK && !emailOK
+      ? 'Please enter your name and a valid email address.'
+      : !nameOK ? 'Please enter your name.' : 'Please enter a valid email address.';
+    formAlert.hidden=false;
+    (!nameOK ? nameField : emailField).focus();
+    return false;
   };
 
-  emailField.addEventListener('input',()=>{
-
-    formAlert.hidden=true;
-    emailField.removeAttribute('aria-invalid');
-
-  });
+  nameField.addEventListener('input',clearFormError);
+  emailField.addEventListener('input',clearFormError);
+  form.addEventListener('reset',clearFormError);
 
   /* WEB-08: conservative limits on the full encoded URL, not field lengths.
      A long or unencodable message stays intact in a selectable local preview.
@@ -3592,14 +4097,14 @@ html body [data-portrait-background] { pointer-events: none !important; }
     try {const url=build();return url.length<=limit?url:null;} catch (_) {return null;}
   };
   const mailto=(subject,body)=>
-    `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g,'\r\n'))}`;
   const gmail=(subject,body)=>'https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:EMAIL,su:subject,body});
   const isApple=()=>/iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
   const smsURL=body=>`sms:+${PHONE}${isApple()?'&':'?'}body=${encodeURIComponent(body)}`;
   const whatsappURL=body=>`https://wa.me/${PHONE}?text=${encodeURIComponent(body)}`;
 
-  function preparePreview(panel,body,method,subject='Private Watch Consultation') {
+  function preparePreview(panel,body,method,subject=INQUIRY_SUBJECT) {
     invalidatePreview(panel);
     panel.dataset.message=body;
     const native=panel.querySelector('[data-native]'),google=panel.querySelector('[data-gmail]');
@@ -3611,6 +4116,11 @@ html body [data-portrait-background] { pointer-events: none !important; }
     panel.querySelector('.copy-status').textContent='';
     native.removeAttribute('target');native.removeAttribute('rel');
     const email=method==='Email';
+    const alternative=panel.querySelector('[data-email-alternative]');
+    if (alternative) {
+      alternative.hidden=true;
+      alternative.href='mailto:'+EMAIL;
+    }
     google.hidden=!email;address.hidden=!email;
     let needsCopy=false;
     if (email) {
@@ -3628,9 +4138,19 @@ html body [data-portrait-background] { pointer-events: none !important; }
       native.href=method==='Text'?'sms:+'+PHONE:'https://wa.me/'+PHONE;
       native.textContent=method==='Text'?'Open Text App':'Open WhatsApp';
       if (method==='WhatsApp') {native.target='_blank';native.rel='noopener noreferrer';}
-      google.href='https://mail.google.com/';
-      recipient.textContent='To: (310) 600-3351';
-      intro.textContent='Copy your complete private inquiry, then open your selected application and paste it. Your inquiry is not delivered until you send it yourself.';
+      const nativeEmailURL=safeURL(()=>mailto(subject,body),URL_LIMITS.native);
+      const googleURL=safeURL(()=>{encodeURIComponent(body);return gmail(subject,body);},URL_LIMITS.gmail);
+      if (alternative) {
+        alternative.href=nativeEmailURL||mailto(subject,'');
+        alternative.textContent=nativeEmailURL?'Open Email App Instead':'Open Email App Instead (Paste Message)';
+        alternative.hidden=false;
+      }
+      google.href=googleURL||gmail(subject,'');
+      google.textContent=googleURL?'Open in Gmail Instead':'Open in Gmail Instead (Paste Message)';
+      google.hidden=false;
+      address.hidden=false;
+      recipient.textContent='To: (310) 600-3351 or '+EMAIL;
+      intro.textContent='Copy your complete private inquiry, then open Text or WhatsApp and paste it, or choose an email alternative. Your inquiry is not delivered until you send it yourself.';
       needsCopy=true;
     }
     area.value=body;
@@ -3645,7 +4165,8 @@ html body [data-portrait-background] { pointer-events: none !important; }
     preparePreview(panel,body,'Email',subject);
   }
 
-  /* Clipboard support: late success/failure must never change another preview. */
+  /* One pending browser clipboard write across both previews and copy actions.
+     No automatic queue or timeout unlock; a fresh click is required after settlement. */
   document.querySelectorAll('[data-copy]').forEach(button=>{
     button.addEventListener('click',async()=>{
       const panel=button.closest('.email-fallback');
@@ -3654,7 +4175,18 @@ html body [data-portrait-background] { pointer-events: none !important; }
       const text=button.dataset.copy==='address'?EMAIL:panel.dataset.message;
       const status=panel.querySelector('.copy-status');
       const current=()=>!panel.hidden&&state.inquiryVersion===version&&state.clipboardRequestId===request;
-      status.textContent='';
+      if (clipboardWritePending) {
+        const area=panel.querySelector(button.dataset.copy==='address'?'[data-address-text]':'[data-inquiry-text]');
+        area.value=text;
+        area.hidden=false;
+        status.textContent='A previous copy is finishing. Select the text manually or wait, then select Copy again.';
+        clipboardRetryNotices.set(panel,()=>{
+          if (current()) status.textContent='Ready. Select Copy again to copy the current text.';
+        });
+        return;
+      }
+      clipboardWritePending=true;
+      status.textContent='Copying...';
       try {
         await navigator.clipboard.writeText(text);
         if (!current()) return;
@@ -3667,6 +4199,10 @@ html body [data-portrait-background] { pointer-events: none !important; }
         focusQuietly(area);
         area.select();
         status.textContent='Select and copy the text above.';
+      } finally {
+        clipboardWritePending=false;
+        for (const notify of clipboardRetryNotices.values()) notify();
+        clipboardRetryNotices.clear();
       }
     });
   });
@@ -3685,8 +4221,8 @@ html body [data-portrait-background] { pointer-events: none !important; }
 
       prepareEmail(
         document.getElementById('card-email-fallback'),
-        'Private Watch Consultation',
-        'Hello Christian, I would like to discuss a timepiece I have in mind.'
+        INQUIRY_SUBJECT,
+        INQUIRY_GREETING
       );
 
     });
@@ -3698,7 +4234,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
   const appleContact = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (contactText) contactText.href =
-    `sms:+${PHONE}${appleContact?'&':'?'}body=${encodeURIComponent('Hello Christian, I would like to discuss a timepiece I have in mind.')}`;
+    `sms:+${PHONE}${appleContact?'&':'?'}body=${encodeURIComponent(INQUIRY_GREETING)}`;
 
   /* Request form email */
 
@@ -3708,7 +4244,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
 
     if(!valid())return;
 
-    const subject='Private Watch Consultation';
+    const subject=INQUIRY_SUBJECT;
 
     prepareEmail(
       document.getElementById('form-email-fallback'),
@@ -3752,9 +4288,18 @@ html body [data-portrait-background] { pointer-events: none !important; }
    if(!close)return;
    const button=controls[0].cloneNode(true); close.insertAdjacentElement('afterend',button); controls.push(button);
  });
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const forced=matchMedia('(forced-colors: active)');
+ let userPaused=false;
+ const applyMotion=()=>{
+   const paused=userPaused || reduced.matches || forced.matches;
+   root.dataset.motion=paused?'paused':'active';
+   controls.forEach(item=>{item.textContent=paused?'Resume Motion':'Pause Motion';});
+ };
  controls.forEach(button=>button.addEventListener('click',()=>{
-   const paused=root.toggleAttribute('data-ta-motion-paused');
-   controls.forEach(item=>{item.setAttribute('aria-pressed',String(paused));item.textContent=paused?'Resume shimmer':'Pause shimmer';});
+   if(reduced.matches || forced.matches)return;
+   userPaused=!userPaused;
+   applyMotion();
  }));
  // Align CSS animations to the document timeline, without a recurring timer.
  const sync=()=>{
@@ -3769,10 +4314,14 @@ html body [data-portrait-background] { pointer-events: none !important; }
  const observer=new MutationObserver(sync);
  document.querySelectorAll('main>section').forEach(section=>observer.observe(section,{attributes:true,attributeFilter:['class']}));
  document.querySelectorAll('dialog').forEach(dialog=>observer.observe(dialog,{attributes:true,attributeFilter:['open']}));
- observer.observe(root,{attributes:true,attributeFilter:['data-ta-motion-paused']});
+ observer.observe(root,{attributes:true,attributeFilter:['data-motion']});
  document.addEventListener('visibilitychange',sync);
  window.addEventListener('pageshow',sync);
- for(const query of ['(prefers-reduced-motion: reduce)','(forced-colors: active)'])matchMedia(query).addEventListener?.('change',sync);
+ for(const query of [reduced,forced]){
+   if(query.addEventListener)query.addEventListener('change',applyMotion);
+   else query.addListener?.(applyMotion);
+ }
+ applyMotion();
  sync();
 })();
 </script>
@@ -3874,6 +4423,7 @@ html body [data-portrait-background] { pointer-events: none !important; }
   window.__taClosePortrait = closePortrait;
 
   const openPortrait = () => {
+    if(typeof window.__taCloseSecondaryMenu==='function')window.__taCloseSecondaryMenu();
     if (legalOpen()) return;          // never open while legal dialog is up
     if (portraitOpen()) return;       // already open
     portraitGeneration += 1;          // invalidate any pending stale close events
@@ -3977,6 +4527,244 @@ html body [data-portrait-background] { pointer-events: none !important; }
     btn.addEventListener('click', () => { closePortrait(); }, true); // capture phase
   });
 })();
+</script>
+<script>
+/* Phase 5: independent, finite, fail-open enhancement. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var targets = [], cards = [], current = null, observer = null, generation = 0;
+  var pointerCard = null, pointerFrame = 0, point = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var forced = window.matchMedia('(forced-colors: active)');
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  function motion() { return root.dataset.motion === 'active' && !reduce.matches && !forced.matches && !document.hidden; }
+  function list(selector) { return Array.prototype.slice.call(document.querySelectorAll(selector)); }
+  function stopPointer() {
+    if (pointerFrame) { window.cancelAnimationFrame(pointerFrame); pointerFrame = 0; }
+    if (pointerCard) {
+      pointerCard.classList.remove('ta-ql-bezel-active');
+      ['--ta-ql-x','--ta-ql-y','--ta-ql-base-image'].forEach(function (name) { pointerCard.style.removeProperty(name); });
+    }
+    pointerCard = null; point = null;
+  }
+  function stopReveals() {
+    generation += 1;
+    if (observer) { observer.disconnect(); observer = null; }
+    targets.forEach(function (el) { el.classList.remove('is-visible','ta-ql-focus-now'); });
+  }
+  function visibleNow(el) {
+    el.classList.add('ta-ql-focus-now','is-visible');
+    if (observer) observer.unobserve(el);
+  }
+  function enterView(view) {
+    stopReveals(); stopPointer(); current = view;
+    if (!view || !motion() || typeof window.IntersectionObserver !== 'function') return;
+    var local = targets.filter(function (el) { return view.contains(el); });
+    if (!local.length) return;
+    var token = generation;
+    try {
+      observer = new IntersectionObserver(function (entries) {
+        if (token !== generation || !motion()) return;
+        try {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting || !current || !current.contains(entry.target)) return;
+            if (entry.target.contains(document.activeElement)) visibleNow(entry.target);
+            else { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+          });
+        } catch (_) { stopReveals(); }
+      }, {threshold:0.12});
+      root.setAttribute('data-ta-ql-ready','');
+      var top = document.querySelector('header').getBoundingClientRect().bottom;
+      local.forEach(function (el) {
+        var rect = el.getBoundingClientRect();
+        if (el.contains(document.activeElement)) visibleNow(el);
+        else if (rect.height > 0 && rect.bottom > top && rect.top < window.innerHeight) el.classList.add('is-visible');
+        else observer.observe(el);
+      });
+    } catch (_) { stopReveals(); root.removeAttribute('data-ta-ql-ready'); }
+  }
+  function setupGroup(selector, stagger) {
+    list(selector).forEach(function (el, i) {
+      el.classList.add('ta-ql-reveal');
+      if (stagger) el.style.setProperty('--ta-ql-delay','calc(' + i + ' * ' + stagger + ')');
+      targets.push(el);
+    });
+  }
+  function listenMedia(query, handler) {
+    if (typeof query.addEventListener === 'function') query.addEventListener('change',handler);
+    else if (typeof query.addListener === 'function') query.addListener(handler);
+  }
+  try {
+    setupGroup('#how-it-works .steps > .step','var(--stagger-acquire,90ms)');
+    setupGroup('#authenticity .verification-grid > .step','var(--stagger-integrity,100ms)');
+    setupGroup('#about .ta-founder__copy, #pursuit .ta-quote-text, #contact .card-intro', null);
+    list('#contact .card-intro').forEach(function (el) { el.style.setProperty('--ta-target-opacity','0.95'); });
+    document.addEventListener('focusin',function (event) {
+      targets.forEach(function (el) { if (el.contains(event.target)) visibleNow(el); });
+    });
+    /* Called after showView has synchronously updated the active view and scroll. */
+    window.__taQLViewChanged = function (view) {
+      try { enterView(view); } catch (_) { stopReveals(); stopPointer(); }
+    };
+    function resetMotion() {
+      if (!motion()) { stopReveals(); stopPointer(); }
+      else if (!fine.matches) stopPointer();
+      /* Resuming motion does not hide already-read content. Next view may reveal. */
+    }
+    if (typeof window.MutationObserver === 'function') {
+      new MutationObserver(resetMotion).observe(root,{attributes:true,attributeFilter:['data-motion']});
+    }
+    listenMedia(reduce,resetMotion); listenMedia(forced,resetMotion); listenMedia(fine,resetMotion);
+    document.addEventListener('visibilitychange',resetMotion);
+    cards = list('#concierge .concierge-pillar, #how-it-works .steps > .step, #authenticity .verification-grid > .step');
+    if (typeof window.PointerEvent === 'function' && typeof window.requestAnimationFrame === 'function' && typeof window.cancelAnimationFrame === 'function') {
+      cards.forEach(function (card) {
+        card.addEventListener('pointermove',function (event) {
+          if (!motion() || !fine.matches || event.pointerType === 'touch' || !current || !current.contains(card)) return;
+          if (pointerCard !== card) {
+            stopPointer(); pointerCard = card;
+            card.style.setProperty('--ta-ql-base-image',window.getComputedStyle(card).backgroundImage);
+          }
+          point = {x:event.clientX,y:event.clientY};
+          if (!pointerFrame) pointerFrame = window.requestAnimationFrame(function () {
+            pointerFrame = 0;
+            if (!motion() || !fine.matches || !point || pointerCard !== card) { stopPointer(); return; }
+            var r = card.getBoundingClientRect();
+            if (!r.width || !r.height) { stopPointer(); return; }
+            card.style.setProperty('--ta-ql-x', Math.max(0,Math.min(100,100*(point.x-r.left)/r.width))+'%');
+            card.style.setProperty('--ta-ql-y', Math.max(0,Math.min(100,100*(point.y-r.top)/r.height))+'%');
+            card.classList.add('ta-ql-bezel-active');
+          });
+        });
+        card.addEventListener('pointerleave',function () { if (pointerCard === card) stopPointer(); });
+        card.addEventListener('pointercancel',function () { if (pointerCard === card) stopPointer(); });
+      });
+    }
+    if (typeof window.MutationObserver === 'function') {
+      list('#request .copy-status, #contact .copy-status').forEach(function (status) {
+        function syncCopy() {
+          if (status.textContent.trim() === 'Copied.') status.setAttribute('data-ta-ql-copied','');
+          else status.removeAttribute('data-ta-ql-copied');
+        }
+        new MutationObserver(syncCopy).observe(status,{childList:true,characterData:true,subtree:true});
+        syncCopy();
+      });
+    }
+    enterView(document.querySelector('main > section.is-active'));
+  } catch (_) {
+    stopReveals(); stopPointer(); root.removeAttribute('data-ta-ql-ready');
+  }
+}());
+</script>
+<script>
+/* Phase 6: one scroll-driven decoration, no idle animation or new routing. */
+(function () {
+  'use strict';
+  var root=document.documentElement, view=document.getElementById('pursuit');
+  var leaf=view && document.querySelector('#pursuit > .ta-ql-parallax-depth');
+  if (!leaf) return;
+  var io=null, frame=0, ticking=false, listening=false, generation=0, origin=0, limit=6;
+  var reduced,forced,watch,navigating=false;
+  function allowed() {
+    return !navigating && root.dataset.view==='pursuit' && view.classList.contains('is-active') &&
+      root.dataset.motion==='active' && !document.hidden && !reduced.matches && !forced.matches &&
+      !document.querySelector('dialog[open], #ta-secondary-nav:not([hidden]), .ta-ql-menu-btn[aria-expanded="true"]');
+  }
+  function intersects() {
+    var r=view.getBoundingClientRect();
+    var h=document.querySelector('header').getBoundingClientRect().bottom;
+    return r.height>16 && r.bottom>Math.max(0,h) && r.top<window.innerHeight;
+  }
+  function scrollY() {return window.pageYOffset || root.scrollTop || 0;}
+  function reset() {
+    generation++;
+    if (listening) window.removeEventListener('scroll',onScroll,false);
+    listening=false;
+    if (frame) window.cancelAnimationFrame(frame);
+    ticking=false; frame=0;
+    leaf.style.setProperty('--ta-py','0px');
+    leaf.removeAttribute('data-ta-py-active');
+  }
+  function stop() {reset(); if(io){io.disconnect();io=null;}}
+  function onScroll() {
+    if (!allowed() || !intersects()) {reset();return;}
+    if (ticking) return;
+    ticking=true;
+    var ticket=generation;
+    try {
+      frame=window.requestAnimationFrame(function () {
+        if(ticket!==generation)return;
+        frame=0;ticking=false;
+        try {
+          if(!listening || !allowed() || !intersects()){reset();return;}
+          var offset=Math.max(-limit,Math.min(limit,(scrollY()-origin)*-.06));
+          leaf.style.setProperty('--ta-py',offset.toFixed(3)+'px');
+        } catch (_) {stop();}
+      });
+    } catch (_) {stop();}
+  }
+  function start() {
+    if(listening || !allowed() || !intersects()) return;
+    var token=window.getComputedStyle(root).getPropertyValue('--distance-parallax-max').trim();
+    var max=/^\d+(?:\.\d+)?px$/.test(token)?parseFloat(token):20;
+    limit=Math.min(6,max); origin=scrollY();
+    if(limit<=0)return;
+    leaf.style.setProperty('--ta-py','0px');
+    leaf.setAttribute('data-ta-py-active','');
+    window.addEventListener('scroll',onScroll,{passive:true});
+    listening=true;
+  }
+  function sync() {
+    stop();
+    if (!allowed()) return;
+    try {
+      // Observe stationary section geometry, never the transformed leaf.
+      var local=new IntersectionObserver(function(entries) {
+        // Ignore stale observers by identity; reset may advance frame generation.
+        if(io!==local)return;
+        try {
+          entries.forEach(function(entry){
+            if(entry.target!==view)return;
+            if(entry.isIntersecting && allowed() && intersects())start();
+            else reset();
+          });
+        } catch (_) {stop();}
+      },{threshold:0,rootMargin:'-'+Math.max(0,document.querySelector('header').offsetHeight)+'px 0px 0px 0px'});
+      io=local;
+      io.observe(view);
+    } catch (_) {stop();}
+  }
+  function listenMedia(q) {
+    if(typeof q.addEventListener==='function')q.addEventListener('change',sync);
+    else if(typeof q.addListener==='function')q.addListener(sync);
+    else throw Error('media events unavailable');
+  }
+  try {
+    if(typeof window.IntersectionObserver!=='function'||typeof window.MutationObserver!=='function'||
+       typeof window.requestAnimationFrame!=='function'||typeof window.cancelAnimationFrame!=='function'||
+       typeof window.matchMedia!=='function')return;
+    reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+    forced=window.matchMedia('(forced-colors: active)');
+    // Navigation calls the first hook before any outgoing snapshot and the second after applyView.
+    window.__taQLParallaxLeave=function(){navigating=true;stop();};
+    window.__taQLParallaxView=function(){navigating=false;try{sync();}catch(_){stop();}};
+    watch=new MutationObserver(function(){try{sync();}catch(_){stop();}});
+    watch.observe(root,{attributes:true,attributeFilter:['data-motion']});
+    Array.prototype.forEach.call(document.querySelectorAll('dialog'),function(d){
+      watch.observe(d,{attributes:true,attributeFilter:['open']});
+    });
+    var menu=document.querySelector('.ta-ql-menu-btn');
+    if(menu)watch.observe(menu,{attributes:true,attributeFilter:['aria-expanded']});
+    var drawer=document.getElementById('ta-secondary-nav');
+    if(drawer)watch.observe(drawer,{attributes:true,attributeFilter:['hidden']});
+    listenMedia(reduced);listenMedia(forced);
+    document.addEventListener('visibilitychange',sync);
+    window.addEventListener('pageshow',sync);
+    window.addEventListener('resize',sync);
+    sync();
+  } catch (_) {stop();}
+}());
 </script>
 </body>
 </html>
